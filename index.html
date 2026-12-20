@@ -1,0 +1,2668 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Enquadraí — Diagnóstico Tributário · enquadrai.app</title>
+<meta name="description" content="Enquadraí (enquadrai.app) — diagnóstico tributário preliminar para todo empresário: triagem pelo CNPJ, perguntas adaptadas ao setor e comparação explicável de regimes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6; --surface:#ffffff; --surface2:#f4f2ec; --input-bg:#fdfcfa;
+  --ink:#17122b; --muted:#5d5a6e; --faint:#8a8698;
+  --line:#e5e1ec; --line-strong:#cfc9dd;
+  --accent:#4c2fbf; --accent-hover:#3d24a3; --brand:#4c2fbf; --brand-hover:#3d24a3;
+  --cobalt:#2447d6; --soft:#f0edf9; --soft2:#eef1fc;
+  --warn:#8a5a12; --warn-bg:#faf1de; --bad:#a83226; --bad-bg:#faf0ee;
+  --ok:#4c2fbf; --ok-bg:#f0edf9;
+  --track:#e3def0; --bar-idle:#d8d2e8;
+  --header-bg:#faf9f6; --footer-bg:#f3f1ea;
+  --verdict-bg:#1b1436; --verdict-ink:#f4f2fb; --verdict-muted:#b9b3d4; --verdict-accent:#b7a6ff;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100e1a; --surface:#17142a; --surface2:#1e1a36; --input-bg:#141126;
+    --ink:#f0eef8; --muted:#a49eb8; --faint:#7e7896;
+    --line:#2a2547; --line-strong:#3d3663;
+    --accent:#b3a1ff; --accent-hover:#c6b8ff; --brand:#5b3df0; --brand-hover:#6a4ef5;
+    --cobalt:#8aa2ff; --soft:#241d4d; --soft2:#1c2450;
+    --warn:#e3b45e; --warn-bg:#33270f; --bad:#f0a49a; --bad-bg:#381a16;
+    --ok:#b3a1ff; --ok-bg:#241d4d;
+    --track:#2e2852; --bar-idle:#3a3468;
+    --header-bg:#100e1a; --footer-bg:#0c0a16;
+    --verdict-bg:#221a45; --verdict-ink:#f4f2fb; --verdict-muted:#b9b3d4; --verdict-accent:#b7a6ff;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{margin:0;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 18px}}
+
+/* ---------- topo ---------- */
+.topbar{background:var(--header-bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .mark{width:36px;height:36px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
+@media (prefers-color-scheme: dark){.brand .mark{background:var(--brand)}}
+.brand .mark svg{display:block}
+.brand .word{font-size:1.18rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.brand .word b{font-weight:700}
+.brand .word i{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.proto-tag{margin-left:auto;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.proto-tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+
+/* ---------- etapas ---------- */
+.stepper{position:sticky;top:0;z-index:20;background:var(--header-bg);border-bottom:1px solid var(--line)}
+.stepper .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.stepper .wrap::-webkit-scrollbar{display:none}
+.step-btn{flex:1 0 auto;display:flex;align-items:baseline;gap:9px;border:0;background:transparent;color:var(--faint);
+  padding:13px 12px 11px;border-bottom:2px solid transparent;margin-bottom:-1px;
+  font-size:.88rem;font-weight:550;min-height:46px;text-align:left;transition:color .15s,border-color .15s}
+.step-btn .n{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.step-btn:hover:not(:disabled){color:var(--ink)}
+.step-btn[aria-current="step"]{color:var(--ink);font-weight:650;border-bottom-color:var(--accent)}
+.step-btn[aria-current="step"] .n{color:var(--accent)}
+.step-btn.done{color:var(--muted)}
+.step-btn.done .n{color:var(--accent)}
+.step-btn:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:640px){.step-btn span.lbl{display:none}.step-btn{flex:0 0 auto}.step-btn[aria-current="step"] span.lbl{display:inline}}
+
+main.wrap{padding-top:52px;padding-bottom:16px}
+@media (max-width:640px){main.wrap{padding-top:34px}}
+.screen{display:none}
+.screen.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.screen.active{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- abertura ---------- */
+.hero{display:grid;grid-template-columns:1.18fr .82fr;gap:64px;align-items:start}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:40px}}
+.eyebrow{font-size:.72rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 20px}
+.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:clamp(2.35rem,4.8vw,3.55rem);
+  line-height:1.06;letter-spacing:-.012em;max-width:13.5em}
+.hero h1 .hl{font-style:italic;font-weight:520;color:var(--accent)}
+.lead{font-size:1.07rem;line-height:1.65;color:var(--muted);margin:22px 0 0;max-width:35em}
+.promise-list{list-style:none;padding:0;margin:38px 0 0}
+.promise-list li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:18px 0;border-top:1px solid var(--line)}
+.promise-list li:last-child{border-bottom:1px solid var(--line)}
+.promise-list .ic{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
+.promise-list b{color:var(--ink);font-weight:650}
+.promise-list span{color:var(--muted)}
+
+/* ---------- cartões e formulários ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+@media (max-width:640px){.card{padding:22px}}
+.hero .card{border-top:2px solid var(--ink);padding-top:28px}
+.card h2{font-size:1.13rem;font-weight:680;letter-spacing:-.01em;margin-bottom:6px}
+.card .sub{color:var(--muted);margin:0 0 20px;font-size:.94rem;line-height:1.6}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:0 0 8px;color:var(--ink)}
+.hint{font-size:.85rem;color:var(--muted);margin:7px 0 0;line-height:1.55}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:8px;
+  background:var(--input-bg);color:var(--ink);font-size:1rem;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,input[type=number]:focus,select:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);outline:none}
+input[aria-invalid="true"]{border-color:var(--bad)}
+input:disabled{opacity:.5}
+.cnpj-input{font-family:"IBM Plex Mono",monospace;font-size:1.06rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.err{display:none;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);border-radius:8px;padding:11px 14px;font-size:.9rem;font-weight:600;margin-top:14px}
+.err.show{display:block}
+.note{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:.88rem;line-height:1.6;margin-top:18px;color:var(--ink)}
+.note b{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:8px;
+  padding:13px 22px;min-height:50px;font-weight:620;font-size:.96rem;letter-spacing:.005em;text-decoration:none;
+  transition:background .15s,border-color .15s,color .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-deep{background:var(--ink);color:var(--bg)}
+.btn-deep:hover{opacity:.88}
+@media (prefers-color-scheme: dark){.btn-deep{background:#f0eef8;color:#17122b}}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.navrow{display:flex;gap:12px;justify-content:space-between;margin-top:34px;flex-wrap:wrap}
+.navrow .spacer{flex:1}
+
+/* ---------- estrutura ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.sec-head{max-width:44em;margin-bottom:34px}
+.sec-head h2{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:clamp(1.8rem,3.6vw,2.45rem);line-height:1.12;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.01rem;line-height:1.65}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;background:var(--soft);color:var(--accent);vertical-align:2px}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.best-tag{background:var(--brand);color:#fff}
+
+/* ---------- empresa ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,1fr);column-gap:28px;margin:6px 0 0}
+@media (max-width:640px){.kv{grid-template-columns:1fr}}
+.kv>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-size:.68rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 3px}
+.kv dd{margin:0;font-weight:600;color:var(--ink)}
+.kv dd small{display:block;font-weight:450;color:var(--muted);font-size:.87rem}
+.cnae-list{list-style:none;margin:4px 0 0;padding:0}
+.cnae-list li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.cnae-list li:last-child{border-bottom:0}
+.cnae-list .code{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:500;color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+.cnae-list .main{margin-left:auto;flex:none}
+
+/* ---------- triagem ---------- */
+.triage{border-top:1px solid var(--line-strong)}
+.triage article{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:26px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.triage article{grid-template-columns:40px 1fr}}
+.triage .ic{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.5rem;line-height:1.2;color:var(--accent)}
+.triage h3{font-size:1.06rem;font-weight:680;letter-spacing:-.01em;margin-bottom:5px}
+.triage p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.65;max-width:52em}
+.triage p b{color:var(--ink);font-weight:620}
+
+/* ---------- questionário ---------- */
+.progress{height:2px;background:var(--track);overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--muted);font-weight:550;margin-bottom:20px}
+.qmeta #q-count{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums}
+.qcard{max-width:720px;margin:0 auto}
+.qcard .card h2{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:1.65rem;line-height:1.18;letter-spacing:-.01em;margin-bottom:10px}
+.qcard .eyebrow{margin-bottom:14px}
+.money{position:relative}
+.money .prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:650;pointer-events:none}
+.money input{padding-left:46px;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.money .suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.87rem;pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:8px;
+  padding:11px 18px;min-height:48px;font-weight:580;transition:border-color .15s,background .15s,color .15s}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-color-scheme: dark){.pill[aria-pressed="true"]{background:#f0eef8;color:#17122b;border-color:#f0eef8}}
+.checkline{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:15px 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:48px;background:var(--input-bg)}
+.checkline:hover{border-color:var(--line-strong)}
+.checkline input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.checkline span{font-size:.93rem;line-height:1.55}
+.checkline small{display:block;color:var(--muted)}
+.mixrow{display:grid;grid-template-columns:1fr 118px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mixrow:last-of-type{border-bottom:0}
+.mixrow .ml b{color:var(--ink);display:block;font-weight:620}
+.mixrow .ml span{font-size:.85rem;color:var(--muted)}
+.mixrow .pct{position:relative}
+.mixrow .pct input{padding-right:34px;text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.mixrow .pct i{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--accent);font-weight:600}
+.mix-total{display:flex;justify-content:space-between;font-weight:680;padding:15px 2px 0;color:var(--ink);font-variant-numeric:tabular-nums;border-top:1px solid var(--line-strong);margin-top:-1px}
+.mix-total.bad{color:var(--bad)}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:var(--surface);
+  border:2px solid var(--accent);margin-top:-8px}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--track)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.slider-row{margin:18px 0}
+.slider-row .sl-head{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.93rem;color:var(--ink)}
+.slider-row .sl-head output{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.range-marks{display:flex;justify-content:space-between;gap:10px;font-size:.76rem;color:var(--faint)}
+
+/* ---------- resultado: veredito ---------- */
+.verdict{background:var(--verdict-bg);color:var(--verdict-ink);border-radius:12px;padding:40px}
+@media (max-width:640px){.verdict{padding:26px 22px}}
+.verdict .eyebrow{color:var(--verdict-accent);margin-bottom:16px}
+.verdict h2{font-family:"Newsreader",Georgia,serif;font-weight:540;color:#fff;
+  font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.14;letter-spacing:-.01em;max-width:21em}
+.verdict .v-sub{color:var(--verdict-muted);margin:16px 0 0;max-width:46em;line-height:1.65}
+.verdict .v-sub strong{color:#fff;font-weight:620}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+@media (max-width:760px){.verdict-grid{grid-template-columns:1fr;gap:22px}}
+.vstat{border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
+.vstat .k{font-size:.68rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--verdict-muted)}
+.vstat .v{font-size:1.42rem;font-weight:680;letter-spacing:-.015em;color:#fff;margin-top:7px;font-variant-numeric:tabular-nums}
+.vstat .v.accent{color:var(--verdict-accent)}
+.vstat .d{font-size:.87rem;color:var(--verdict-muted);margin-top:5px;line-height:1.55}
+.conf{display:inline-flex;gap:4px;vertical-align:middle;margin-left:10px}
+.conf i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
+.conf i.on{background:var(--verdict-accent)}
+
+/* ---------- cenários ---------- */
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+@media (max-width:960px){.scen-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.scen-grid{grid-template-columns:1fr}}
+.scen{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.scen.best{border-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+.scen.current{border-color:var(--line-strong)}
+.scen h3{font-size:.98rem;font-weight:660;letter-spacing:-.01em;line-height:1.4;padding-right:6px;min-height:2.7em}
+.scen .flags{position:absolute;top:20px;right:20px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.scen .amount{font-size:1.58rem;font-weight:720;letter-spacing:-.02em;color:var(--ink);margin:14px 0 0;font-variant-numeric:tabular-nums}
+.scen.best .amount{color:var(--accent)}
+.scen .amount small{font-size:.8rem;font-weight:550;color:var(--muted);letter-spacing:0}
+.scen .per{font-size:.87rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+.scen .delta{font-weight:640;font-size:.89rem;margin-top:10px;font-variant-numeric:tabular-nums}
+.scen .delta.up{color:var(--bad)} .scen .delta.down{color:var(--cobalt)} .scen .delta.flat{color:var(--muted)}
+.scen ul{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:7px;font-size:.87rem;color:var(--muted)}
+.scen ul li{display:flex;justify-content:space-between;gap:12px}
+.scen ul li b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:.84rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scen .caveat{font-size:.83rem;color:var(--warn);margin-top:13px;line-height:1.55}
+
+/* ---------- gráfico ---------- */
+.chart-card{margin-top:24px}
+.bars{display:grid;gap:15px;margin-top:22px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 118px;gap:16px;align-items:center;font-size:.9rem}
+@media (max-width:640px){.bar-row{grid-template-columns:1fr 96px;gap:6px 12px}.bar-row .bl{grid-column:1/-1}}
+.bar-row .bl{font-weight:580;color:var(--ink);line-height:1.4}
+.bar-track{height:9px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;background:var(--bar-idle);min-width:3px;transition:width .35s}
+.bar-fill.best{background:var(--accent)}
+.bar-fill.current{background:var(--cobalt)}
+.bar-row .bv{font-family:"IBM Plex Mono",monospace;font-size:.87rem;font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- medidor e linhas de relatório ---------- */
+.meter{margin:22px 0 8px}
+.meter-track{position:relative;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--warn-bg) 0%,var(--warn-bg) 46.6%,var(--soft) 46.6%,var(--soft) 100%)}
+.meter .thresh{position:absolute;left:46.6%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.meter .dot{position:absolute;top:50%;width:17px;height:17px;border-radius:50%;background:var(--surface);
+  border:3px solid var(--accent);transform:translate(-50%,-50%);transition:left .3s}
+.meter-labels{position:relative;height:22px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.meter-labels .t28{position:absolute;left:46.6%;transform:translateX(-50%);font-weight:650;color:var(--ink);white-space:nowrap}
+.big-num{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:2.7rem;line-height:1;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:6px}
+.statline{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.statline:last-child{border-bottom:0}
+.statline b{font-family:"IBM Plex Mono",monospace;font-size:.88rem;font-weight:550;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.statline span{color:var(--muted)}
+ul.risks{list-style:none;margin:8px 0 0;padding:0}
+ul.risks li{display:grid;grid-template-columns:30px 1fr;gap:4px;padding:15px 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.6}
+ul.risks li:last-child{border-bottom:0;padding-bottom:2px}
+ul.risks .ric{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.35;color:var(--warn)}
+ul.risks li.ok .ric{color:var(--accent)}
+ul.risks b{color:var(--ink);font-weight:640}
+ul.risks span{color:var(--muted)}
+ol.steps{margin:10px 0 0;padding-left:26px;display:grid;gap:16px;font-size:.97rem;line-height:1.6}
+ol.steps li::marker{color:var(--accent);font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.05rem}
+ol.steps b{color:var(--ink);font-weight:640}
+ol.steps span{color:var(--muted);display:block;font-size:.9rem;margin-top:2px}
+.formula{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:.84rem;line-height:1.7;color:var(--ink);overflow-x:auto;white-space:nowrap;margin-top:18px}
+
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.lead-grid{grid-template-columns:1fr}}
+.success{display:none;background:var(--ok-bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:15px 17px;font-weight:580;line-height:1.6;margin-top:16px}
+.success.show{display:block}
+
+/* ---------- perfis de exemplo ---------- */
+.profiles{margin-top:56px;border-top:1px solid var(--line-strong);padding-top:34px}
+.profiles h2{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:1.55rem;letter-spacing:-.01em}
+.profiles .sub{color:var(--muted);margin:8px 0 22px;max-width:44em;line-height:1.6}
+.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:960px){.profile-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.profile-grid{grid-template-columns:1fr}}
+.profile-btn{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;min-height:104px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s}
+.profile-btn:hover{border-color:var(--accent)}
+.profile-btn b{font-size:.98rem;font-weight:660;letter-spacing:-.01em;color:var(--ink)}
+.profile-btn span{font-size:.87rem;color:var(--muted);line-height:1.55}
+.profile-btn .tag{font-size:.6rem}
+
+.err-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.err-actions[hidden]{display:none}
+.err-actions .btn{min-height:44px;padding:9px 16px;font-size:.9rem}
+.manual-panel{border:1px solid var(--line-strong);border-radius:10px;padding:18px;margin-top:16px;background:var(--soft)}
+.manual-panel[hidden]{display:none}
+.manual-panel h3{font-size:1rem;font-weight:680;margin:0 0 6px}
+.manual-panel .sub{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0 0 16px}
+.manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.manual-grid .full{grid-column:1/-1}
+@media (max-width:560px){.manual-grid{grid-template-columns:1fr}}
+.manual-panel textarea{min-height:84px;resize:vertical;font-family:"IBM Plex Mono",monospace;font-size:.82rem;line-height:1.5}
+.manual-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.manual-actions .btn{min-height:46px;padding:10px 18px;font-size:.92rem}
+.source-line{font-size:.85rem;color:var(--muted);margin-top:16px;line-height:1.55}
+.source-line b{color:var(--ink);font-weight:630}
+.btn[aria-busy="true"]{opacity:.75;cursor:wait}
+
+/* ---------- cronograma, transição e bases legais ---------- */
+.calendar-card{margin-top:28px}
+.calendar-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.calendar-list li{display:grid;grid-template-columns:190px 1fr auto;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.calendar-list .when{font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:550;color:var(--accent);line-height:1.55}
+.calendar-list b{color:var(--ink);font-weight:650}
+.calendar-list p{margin:3px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.calendar-list .basis{font-size:.82rem;color:var(--faint)}
+.calendar-list a,.legal-list a{color:var(--accent);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.calendar-list a:hover,.legal-list a:hover{color:var(--accent-hover)}
+.status{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 8px;border-radius:4px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.status.urgent{background:var(--warn-bg);color:var(--warn)}
+.status.done{background:var(--surface2);color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:22px;border-top:1px solid var(--line-strong)}
+.timeline div{padding:16px 14px 4px 0;border-right:1px solid var(--line);margin-right:14px}
+.timeline div:last-child{border-right:0;margin-right:0}
+.timeline b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:560;color:var(--ink)}
+.timeline span{display:block;color:var(--muted);font-size:.86rem;line-height:1.55;margin-top:4px}
+.legal-list{list-style:none;margin:14px 0 0;padding:0}
+.legal-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.legal-list li:last-child{border-bottom:0}
+.legal-list b{color:var(--ink);font-weight:650}
+.legal-list p{margin:3px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.legal-list .validity{font-size:.82rem;color:var(--faint)}
+footer .legal-list li{padding:10px 0}
+footer .legal-list p{font-size:.86rem}
+.validation-line{font-size:.85rem;color:var(--muted);margin-top:14px}
+.validation-line b{color:var(--accent)}
+@media (max-width:760px){
+  .calendar-list li{grid-template-columns:1fr;gap:6px}
+  .calendar-list .status{justify-self:start}
+  .timeline{grid-template-columns:1fr}
+  .timeline div{border-right:0;border-bottom:1px solid var(--line);margin-right:0;padding:14px 0}
+  .timeline div:last-child{border-bottom:0}
+}
+
+/* ---------- rodapé ---------- */
+footer{margin-top:72px;border-top:1px solid var(--line);background:var(--footer-bg)}
+footer .wrap{padding-top:44px;padding-bottom:48px}
+footer h3{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+footer p,footer li{color:var(--muted);font-size:.89rem;line-height:1.65}
+footer ul{margin:0;padding-left:17px;display:grid;gap:6px}
+footer strong{color:var(--ink);font-weight:630}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr;gap:30px}}
+.print-only{display:none}
+
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface2:#f4f2ec;--input-bg:#fff;--ink:#17122b;--muted:#4c4960;--faint:#6e6a80;
+    --line:#ddd8e8;--line-strong:#bdb4d4;--accent:#4c2fbf;--brand:#4c2fbf;--cobalt:#2447d6;
+    --soft:#f0edf9;--soft2:#eef1fc;--ok:#4c2fbf;--ok-bg:#f0edf9;
+    --warn:#8a5a12;--warn-bg:#faf1de;--bad:#a83226;--bad-bg:#faf0ee;
+    --track:#e3def0;--bar-idle:#d8d2e8;--header-bg:#fff;--footer-bg:#fff}
+  .stepper,.navrow,.no-print{display:none!important}
+  .screen{display:none!important}
+  #screen-result.active{display:block!important}
+  body{background:#fff}
+  .card,.scen{break-inside:avoid}
+  .verdict{background:#fff;color:var(--ink);border:1.5px solid var(--ink);break-inside:avoid}
+  .verdict h2{color:var(--ink)} .verdict .v-sub,.verdict .v-sub strong{color:var(--muted)}
+  .verdict .eyebrow{color:var(--accent)}
+  .vstat{border-top-color:var(--line-strong)}
+  .vstat .k{color:var(--muted)} .vstat .v{color:var(--ink)} .vstat .v.accent{color:var(--accent)} .vstat .d{color:var(--muted)}
+  .conf i{background:var(--line)} .conf i.on{background:var(--accent)}
+  .print-only{display:block}
+  main{padding-top:12px}
+  footer{margin-top:40px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="7" width="4.5" height="8" rx="1" fill="#ffffff"/><rect x="10.5" y="3" width="4.5" height="12" rx="1" fill="#b7a6ff"/></svg></span>
+      <span class="word"><b>Enquadra</b><i>í</i><small>Diagnóstico tributário · enquadrai.app</small></span>
+    </div>
+    <span class="proto-tag">enquadrai.app · Protótipo</span>
+  </div>
+</header>
+
+<nav class="stepper" aria-label="Etapas do diagnóstico">
+  <div class="wrap" id="stepper"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1 · LANDING ============ -->
+<section class="screen" id="screen-landing" aria-labelledby="h-landing">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Comércio · Indústria · Serviços · Tecnologia · Construção · Alimentação · Transporte · Saúde · Educação · MEI</p>
+      <h1 id="h-landing">Seu regime tributário provavelmente está certo? <span class="hl">Descubra quanto pode estar em jogo.</span></h1>
+      <p class="lead">Informe o CNPJ — ou escolha um perfil de exemplo — e responda a poucas perguntas adaptadas ao seu setor. O diagnóstico mostra se o regime atual provavelmente está certo, quanto pode estar em jogo e qual variável decide a comparação. Sem prometer veredito definitivo só pelo CNPJ.</p>
+      <ul class="promise-list">
+        <li><span class="ic" aria-hidden="true">01</span><div><b>Triagem pelo CNPJ e pelo setor.</b> <span>Anexo provável (I a V), Fator R quando se aplica, CPP fora do DAS no Anexo IV, ST/monofásico, limite do MEI.</span></div></li>
+        <li><span class="ic" aria-hidden="true">02</span><div><b>Perguntas adaptativas, poucos minutos.</b> <span>Faturamento, folha e pró-labore, mix de receita, custo, compras com nota, clientes, margem. “Não sei” é uma resposta válida.</span></div></li>
+        <li><span class="ic" aria-hidden="true">03</span><div><b>Comparação explicável.</b> <span>DAS integral × híbrido IBS/CBS, Presumido com presunção ponderada por parcela do mix e teste do Real — com premissas visíveis e grau de confiança.</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Começar pelo CNPJ</h2>
+      <p class="sub">Consultamos de verdade fontes públicas de CNPJ — <strong>BrasilAPI</strong>, com <strong>Minha Receita</strong> e <strong>CNPJ.ws</strong> como alternativas automáticas se a primeira falhar. Dados abertos da Receita Federal, base mensal, sem chave. Digite o CNPJ da sua empresa para começar.</p>
+      <form id="form-cnpj" novalidate>
+        <label class="f" for="cnpj">CNPJ da empresa</label>
+        <input class="cnpj-input" id="cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="00.000.000/0000-00" aria-describedby="cnpj-hint cnpj-err" maxlength="18">
+        <p class="hint" id="cnpj-hint">Formato 00.000.000/0000-00. Validamos os dígitos no navegador e consultamos as fontes públicas — só o CNPJ é enviado.</p>
+        <div class="err" id="cnpj-err" role="alert" tabindex="-1"></div>
+        <div class="err-actions" id="cnpj-err-actions" hidden>
+          <button class="btn btn-ghost" type="button" id="cnpj-retry">Tentar de novo</button>
+          <button class="btn btn-ghost" type="button" id="cnpj-manual-open">Informar dados manualmente</button>
+          <button class="btn btn-ghost" type="button" id="cnpj-use-example">Seguir com perfil de exemplo ↓</button>
+        </div>
+        <div style="height:16px"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="cnpj-submit">Consultar CNPJ e ver triagem →</button>
+      </form>
+      <div class="manual-panel" id="cnpj-manual" hidden>
+        <h3>Informar os dados da empresa manualmente</h3>
+        <p class="sub">Se a consulta automática estiver bloqueada neste navegador, preencha o essencial abaixo — ou cole o JSON da consulta feita em outro lugar (BrasilAPI, Minha Receita ou CNPJ.ws). Os dados ficam só nesta tela e são rotulados como informados por você.</p>
+        <div class="manual-grid">
+          <div class="full"><label class="f" for="m-razao">Razão social</label>
+            <input type="text" id="m-razao" autocomplete="organization" placeholder="Ex.: Minha Empresa LTDA"></div>
+          <div><label class="f" for="m-cnae">CNAE principal</label>
+            <input type="text" id="m-cnae" inputmode="numeric" placeholder="Ex.: 5611-2/03"></div>
+          <div><label class="f" for="m-cnae-desc">Descrição da atividade (opcional)</label>
+            <input type="text" id="m-cnae-desc" placeholder="Ex.: Lanchonetes e similares"></div>
+          <div><label class="f" for="m-cidade">Município</label>
+            <input type="text" id="m-cidade" placeholder="Ex.: Sorocaba"></div>
+          <div><label class="f" for="m-uf">UF</label>
+            <input type="text" id="m-uf" maxlength="2" placeholder="SP" style="text-transform:uppercase"></div>
+          <div><label class="f" for="m-porte">Porte</label>
+            <select id="m-porte"><option value="">Não sei / não informado</option><option value="MICRO EMPRESA">ME — Microempresa</option><option value="EMPRESA DE PEQUENO PORTE">EPP — Empresa de pequeno porte</option><option value="DEMAIS">Demais portes</option></select></div>
+          <div><label class="f" for="m-situacao">Situação cadastral</label>
+            <select id="m-situacao"><option value="ATIVA">Ativa</option><option value="BAIXADA">Baixada</option><option value="INAPTA">Inapta</option><option value="SUSPENSA">Suspensa</option><option value="">Não sei</option></select></div>
+          <div><label class="f" for="m-simples">Optante pelo Simples Nacional?</label>
+            <select id="m-simples"><option value="">Não sei</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
+          <div><label class="f" for="m-mei">Optante pelo MEI?</label>
+            <select id="m-mei"><option value="nao">Não</option><option value="sim">Sim</option><option value="">Não sei</option></select></div>
+          <div class="full"><label class="f" for="m-json">Ou cole o JSON da consulta (opcional)</label>
+            <textarea id="m-json" placeholder="{&quot;razao_social&quot;: &quot;…&quot;, &quot;cnae_fiscal&quot;: …}" spellcheck="false"></textarea>
+            <p class="hint">Aceita a resposta da BrasilAPI, da Minha Receita ou da CNPJ.ws. Dados de sócios (QSA), se vierem no JSON, são ignorados.</p></div>
+        </div>
+        <div class="err" id="m-err" role="alert" tabindex="-1"></div>
+        <div class="manual-actions">
+          <button class="btn btn-primary" type="button" id="m-submit">Usar estes dados e ver triagem →</button>
+          <button class="btn btn-ghost" type="button" id="m-cancel">Voltar</button>
+        </div>
+      </div>
+      <div class="note"><b>Fonte e limites</b><span><strong>BrasilAPI, Minha Receita ou CNPJ.ws — dados abertos da Receita Federal, base mensal.</strong> Tentamos as três, nessa ordem, até uma responder; a tela da empresa mostra qual fonte respondeu. Razão social, CNAEs, situação e opção pelo Simples/MEI vêm da consulta; faturamento e folha, não — entram nas perguntas. O regime regular de IBS/CBS atual também não vem dessa fonte e é confirmado com você na tela da empresa. Os perfis abaixo são demonstração rotulada.</span></div>
+      <p class="hint" style="margin-top:14px">Diagnóstico preliminar. Não substitui a análise do seu contador sobre documentos e apurações reais.</p>
+    </div>
+  </div>
+  <div class="profiles">
+    <h2>Ou comece por um perfil de exemplo</h2>
+    <p class="sub">Cada perfil pré-preenche empresa, CNAE ilustrativo, faturamento, folha, mix, margem, compras e clientes com números plausíveis e editáveis. Todos os perfis são fictícios e rotulados como exemplo.</p>
+    <div class="profile-grid" id="profile-grid"></div>
+  </div>
+</section>
+
+<!-- ============ 2 · EMPRESA ============ -->
+<section class="screen" id="screen-company" aria-labelledby="h-company">
+  <div class="sec-head">
+    <p class="eyebrow">Etapa 2 · Empresa encontrada</p>
+    <h2 id="h-company">Confira os dados cadastrais</h2>
+    <p id="company-intro"></p>
+  </div>
+  <div id="company-body"></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" data-go="landing">← Trocar CNPJ</button>
+    <span class="spacer"></span>
+    <button class="btn btn-primary" data-go="triage">Ver triagem automática →</button>
+  </div>
+</section>
+
+<!-- ============ 3 · TRIAGEM ============ -->
+<section class="screen" id="screen-triage" aria-labelledby="h-triage">
+  <div class="sec-head">
+    <p class="eyebrow">Etapa 3 · Triagem automática</p>
+    <h2 id="h-triage">O que o CNPJ já revela — e o que ele não decide</h2>
+    <p>Estas leituras vêm do setor, dos CNAEs e da situação cadastral de exemplo. Elas indicam onde olhar; os números das próximas perguntas é que decidem a comparação.</p>
+  </div>
+  <div class="triage" id="triage-body"></div>
+  <div id="triage-calendar"></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" data-go="company">← Empresa</button>
+    <span class="spacer"></span>
+    <button class="btn btn-primary" data-go="quiz">Responder às perguntas →</button>
+  </div>
+</section>
+
+<!-- ============ 4 · QUESTIONÁRIO ============ -->
+<section class="screen" id="screen-quiz" aria-labelledby="h-quiz">
+  <div class="qcard">
+    <div class="progress" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="10" id="q-progressbar"><i id="q-progress" style="width:12.5%"></i></div>
+    <div class="qmeta"><span id="q-count">Pergunta 1 de 10</span><span>Valores de exemplo editáveis</span></div>
+    <div class="card" id="q-body"></div>
+    <div class="err" id="q-err" role="alert"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="q-back">← Voltar</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="q-next">Continuar →</button>
+    </div>
+  </div>
+  <h2 id="h-quiz" class="print-only">Questionário</h2>
+</section>
+
+<!-- ============ 5 · RESULTADO ============ -->
+<section class="screen" id="screen-result" aria-labelledby="h-result">
+  <p class="print-only"><strong>Enquadraí · enquadrai.app — Diagnóstico Tributário, relatório preliminar.</strong></p>
+  <div class="sec-head no-print">
+    <p class="eyebrow">Etapa 5 · Resultado</p>
+    <h2 id="h-result">Diagnóstico preliminar</h2>
+    <p>Todos os cenários usam a mesma receita, folha elegível estimada e mix de receitas do setor, no ano de transição selecionado. Ajuste a sensibilidade e veja o recálculo imediato.</p>
+  </div>
+
+  <div id="result-body" aria-live="polite"></div>
+
+  <!-- sensibilidade (fora do bloco recalculado, para não perder o foco) -->
+  <div class="card chart-card no-print" id="sensitivity-card">
+    <h2>Sensibilidade — o que mudaria a conclusão?</h2>
+    <p class="sub">Mova os controles: veredito, cartões, gráfico e variáveis decisivas recalculam na hora. Os valores partem das suas respostas.</p>
+    <div class="slider-row">
+      <div class="sl-head"><label for="s-revenue">Faturamento de 12 meses</label><output id="s-revenue-out" for="s-revenue"></output></div>
+      <input type="range" id="s-revenue" min="12000" max="8000000" step="10000">
+      <div class="range-marks"><span>R$ 12 mil</span><span>MEI 81k/110k · Simples 4,8 mi · presunção 5 mi</span></div>
+    </div>
+    <div class="slider-row">
+      <div class="sl-head"><label for="s-payroll">Folha formal de empregados mensal</label><output id="s-payroll-out" for="s-payroll"></output></div>
+      <input type="range" id="s-payroll" min="0" max="150000" step="500">
+      <div class="range-marks"><span>R$ 0</span><span>R$ 150 mil/mês</span></div>
+    </div>
+    <div class="slider-row">
+      <div class="sl-head"><label for="s-prolabore">Pró-labore declarado mensal</label><output id="s-prolabore-out" for="s-prolabore"></output></div>
+      <input type="range" id="s-prolabore" min="0" max="80000" step="500">
+      <div class="range-marks"><span>R$ 0</span><span>R$ 80 mil/mês</span></div>
+    </div>
+    <div class="slider-row">
+      <div class="sl-head"><label for="s-exams" id="s-exams-label">Parcela da receita principal no faturamento</label><output id="s-exams-out" for="s-exams"></output></div>
+      <input type="range" id="s-exams" min="0" max="100" step="1">
+      <div class="range-marks"><span>0%</span><span>o restante mantém a proporção informada</span><span>100%</span></div>
+    </div>
+    <div class="lead-grid">
+      <div>
+        <label class="f" for="s-phase">Ano de referência da transição IBS/CBS</label>
+        <select id="s-phase">
+          <option value="2027">2027 · CBS + IBS residual</option>
+          <option value="2028">2028 · CBS + IBS residual</option>
+          <option value="2029">2029 · ICMS/ISS a 90%</option>
+          <option value="2030">2030 · ICMS/ISS a 80%</option>
+          <option value="2031">2031 · ICMS/ISS a 70%</option>
+          <option value="2032">2032 · ICMS/ISS a 60%</option>
+          <option value="2033">2033 · IBS/CBS plenos</option>
+        </select>
+        <p class="hint" id="s-phase-hint">Trocar o ano ajusta as premissas abaixo; você pode editá-las depois.</p>
+      </div>
+      <div>
+        <label class="f" for="s-iss" id="s-local-label">ISS/ICMS predominante (premissa editável)</label>
+        <div class="money"><input type="number" id="s-iss" min="0" max="25" step="0.1" value="3" inputmode="decimal"><span class="suffix">% s/ receita</span></div>
+        <p class="hint">Alíquota antes do fator de transição do ano. Confira benefício real do município/estado.</p>
+      </div>
+      <div>
+        <label class="f" for="s-ibsshare">Parcela IBS/CBS dentro do DAS (premissa)</label>
+        <div class="money"><input type="number" id="s-ibsshare" min="0" max="60" step="0.1" value="16.6" inputmode="decimal"><span class="suffix">% do DAS</span></div>
+        <p class="hint">Varia por anexo, faixa e ano; 16,60% é uma premissa de referência para 2027 (Anexo III, 3ª faixa) — ajuste à repartição do seu DAS.</p>
+      </div>
+      <div>
+        <label class="f" for="s-regular">Alíquota regular IBS/CBS do ano (premissa)</label>
+        <div class="money"><input type="number" id="s-regular" min="0" max="40" step="0.1" value="10.5" inputmode="decimal"><span class="suffix">% s/ receita</span></div>
+        <p class="hint">2027: referência de 10,5% (CBS de 10,4% + IBS de 0,1%). Anos seguintes são cenário editável, não alíquota legal fechada.</p>
+      </div>
+      <div>
+        <label class="f" for="s-thirteenth">13º estimado no Fator R</label>
+        <div class="money"><input type="number" id="s-thirteenth" min="0" max="20" step="0.01" value="8.33" inputmode="decimal"><span class="suffix">% da folha anual</span></div>
+        <p class="hint">Padrão: um salário anualizado (8,33% da folha de empregados de 12 meses).</p>
+      </div>
+      <div>
+        <label class="f" for="s-fgts">FGTS elegível estimado no Fator R</label>
+        <div class="money"><input type="number" id="s-fgts" min="0" max="20" step="0.1" value="8" inputmode="decimal"><span class="suffix">% s/ salários + 13º</span></div>
+        <p class="hint">Só entra FGTS efetivamente recolhido; ajuste se houver verbas não elegíveis.</p>
+      </div>
+      <div>
+        <label class="f" for="s-fatorr-cpp">CPP elegível estimada no Fator R</label>
+        <div class="money"><input type="number" id="s-fatorr-cpp" min="0" max="40" step="0.1" value="20" inputmode="decimal"><span class="suffix">% s/ folha + 13º + pró-labore</span></div>
+        <p class="hint">Piso de 20%, sem RAT/terceiros. Só entra CPP efetivamente recolhida.</p>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="s-reset" type="button">↺ Voltar às respostas do questionário</button>
+  </div>
+
+  <!-- lead fictício -->
+  <div class="card chart-card no-print" id="lead-card">
+    <h2>Receber o relatório completo</h2>
+    <p class="sub">No produto real: PDF completo mediante cadastro, envio ao contador e monitoramento de Fator R, limite do MEI, faixa do Simples e prazos. <strong>Neste protótipo, nada é enviado a servidor algum</strong> — o formulário só demonstra a tela.</p>
+    <form id="form-lead" novalidate>
+      <div class="lead-grid">
+        <div><label class="f" for="lead-name">Nome</label><input type="text" id="lead-name" autocomplete="name" placeholder="Seu nome"></div>
+        <div><label class="f" for="lead-email">E-mail</label><input type="email" id="lead-email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+        <div><label class="f" for="lead-phone">WhatsApp (opcional)</label><input type="tel" id="lead-phone" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+        <div><label class="f" for="lead-want">O que você quer?</label>
+          <select id="lead-want">
+            <option>Relatório completo em PDF</option>
+            <option>Enviar para meu contador</option>
+            <option>Revisão com contador parceiro</option>
+            <option>Monitorar Fator R / limite do MEI e prazos do híbrido</option>
+          </select></div>
+      </div>
+      <label class="checkline" for="lead-consent">
+        <input type="checkbox" id="lead-consent">
+        <span>Autorizo o contato sobre este diagnóstico e o monitoramento de prazos.
+        <small>Consentimento registrado com finalidade, data e canal; cancelável a qualquer momento. (Demonstração — nenhum dado sai do navegador.)</small></span>
+      </label>
+      <div class="err" id="lead-err" role="alert"></div>
+      <div class="success" id="lead-ok" role="status"></div>
+      <div style="height:16px"></div>
+      <button class="btn btn-deep" type="submit">Solicitar relatório (demonstração)</button>
+    </form>
+  </div>
+
+  <div class="navrow no-print">
+    <button class="btn btn-ghost" data-go="quiz">← Revisar respostas</button>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" id="btn-download" type="button">Baixar resumo (.txt)</button>
+    <button class="btn btn-primary" id="btn-print" type="button">Imprimir / salvar PDF</button>
+  </div>
+  <div class="note no-print" id="print-note" hidden><b>Nota</b><span>Relatório preparado para impressão: use <strong>Ctrl+P</strong> (ou o menu ⋯ → Imprimir / Salvar como PDF) do navegador. Só o resultado e as premissas entram na página impressa.</span></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Enquadraí · enquadrai.app</h3>
+        <p><strong>Enquadraí</strong> é o diagnóstico tributário para todo empresário, em <strong>enquadrai.app</strong>.</p>
+        <h3 style="margin-top:26px">Limites deste diagnóstico</h3>
+        <p>Diagnóstico <strong>preliminar</strong>: o cadastro vem da consulta real a uma fonte pública de CNPJ (BrasilAPI, Minha Receita ou CNPJ.ws — dados abertos da Receita Federal, base mensal) quando um CNPJ é informado; os perfis de exemplo são fictícios e rotulados, e faturamento/folha são declarados nas perguntas. Ele não é parecer contábil/jurídico, não apura tributos e não troca regime. A decisão final exige documentos, apurações reais e validação do contador.</p>
+        <p><strong>Pagamentos sem documento não entram</strong> em folha do Fator R, custo dedutível ou crédito de IBS/CBS — aqui eles só apareceriam como risco a regularizar.</p>
+      </div>
+      <div>
+        <h3>Como ler cada número</h3>
+        <ul>
+          <li><strong>Fato público:</strong> cadastro, CNAEs, situação e Simples/MEI da consulta à fonte pública indicada na tela da empresa (base mensal) — ou do perfil de exemplo, quando rotulado.</li>
+          <li><strong>Dado declarado:</strong> respostas do questionário (editáveis).</li>
+          <li><strong>Estimativa:</strong> DAS, híbrido, Presumido e piso do Real calculados no navegador.</li>
+          <li><strong>A validar:</strong> presunção por atividade, segregação ST/monofásico e exportação, equiparação/redução de saúde quando elegível, ISS/ICMS e benefícios locais.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bases legais por regra</h3>
+        <div id="legal-basis-footer"></div>
+        <p>Regras conferidas em <strong>20/12/2026</strong> e versionadas por vigência. Antes de decidir, confira se houve regulamentação posterior.</p>
+        <p class="validation-line" id="golden-status"></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ================================================================
+   MOTOR DE REGRAS (protótipo) — funções puras, separadas da tela.
+   Tabelas completas do Simples Nacional, Anexos I a V (LC 123/2006).
+   ================================================================ */
+var OFFICIAL = {
+  lc123:"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+  cgsn140:"http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?visao=anotado&idAto=92278",
+  lc214:"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm?utm_source=chatgpt.com",
+  lei9249:"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm",
+  lei8212:"https://portaldalegislacao.presidencia.gov.br/ccivil_03/leis/l8212cons.htm",
+  lc224:"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm",
+  lc239:"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
+  lc238:"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+  cgsn194:"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade",
+  cgsn190:"https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo",
+  cgsn196:"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria",
+  meiPrazos:"https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro"
+};
+var RULES = {
+  version: "protótipo-0.3 · regras conferidas em 20/12/2026 · referência 2027",
+  asOf: "2026-12-20",
+  fatorRLimiar: 0.28,
+  tabelas: {
+    I:   [[180000,.040,0],[360000,.073,5940],[720000,.095,13860],[1800000,.107,22500],[3600000,.143,87300],[4800000,.190,378000]],
+    II:  [[180000,.045,0],[360000,.078,5940],[720000,.100,13860],[1800000,.112,22500],[3600000,.147,85500],[4800000,.300,720000]],
+    III: [[180000,.060,0],[360000,.112,9360],[720000,.135,17640],[1800000,.160,35640],[3600000,.210,125640],[4800000,.330,648000]],
+    IV:  [[180000,.045,0],[360000,.090,8100],[720000,.102,12420],[1800000,.140,39780],[3600000,.220,183780],[4800000,.330,828000]],
+    V:   [[180000,.155,0],[360000,.180,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.230,62100],[4800000,.305,540000]]
+  },
+  ibscbsHealthReduction: 0.60,  // redução só p/ serviços de saúde elegíveis (a validar por NBS)
+  creditUseFactor: 0.70,        // aproveitamento estimado dos créditos das compras
+  cppRate: 0.20,                // INSS patronal s/ folha formal (sem RAT/terceiros)
+  simplesLimite: 4800000,
+  presumidoUpliftThreshold: 5000000,
+  mei: {
+    limites: {2026:81000, 2027:110000, 2028:140000},
+    salarioMinimo2026: 1621,
+    inss2026: 81.05,             // 5% de R$ 1.621
+    icmsFixo: 1,
+    issFixo: 5
+  },
+  /* Premissas por ano: fatores de ICMS/ISS são a transição legal; alíquota
+     regular e parcela do DAS são cenários editáveis (2027 ancorado em 10,5%). */
+  transition: {
+    2026:{label:"2026 · teste", regularRate:1.0, localFactor:1, dasShareFactor:0,
+      note:"CBS de teste de 0,9% + IBS de 0,1%; optante do Simples fora das alíquotas de teste."},
+    2027:{label:"2027 · CBS + IBS residual", regularRate:10.5, localFactor:1, dasShareFactor:1,
+      note:"Referência editável: CBS de 10,4% + IBS de 0,1%; ICMS/ISS ainda integrais."},
+    2028:{label:"2028 · CBS + IBS residual", regularRate:10.5, localFactor:1, dasShareFactor:1.05,
+      note:"Mesma referência editável de 2027; ICMS/ISS ainda integrais."},
+    2029:{label:"2029 · transição local", regularRate:13.0, localFactor:.90, dasShareFactor:1.35,
+      note:"ICMS/ISS a 90%. Alíquota regular e parcela do DAS: cenário editável."},
+    2030:{label:"2030 · transição local", regularRate:15.5, localFactor:.80, dasShareFactor:1.65,
+      note:"ICMS/ISS a 80%. Alíquota regular e parcela do DAS: cenário editável."},
+    2031:{label:"2031 · transição local", regularRate:18.0, localFactor:.70, dasShareFactor:1.95,
+      note:"ICMS/ISS a 70%. Alíquota regular e parcela do DAS: cenário editável."},
+    2032:{label:"2032 · transição local", regularRate:20.5, localFactor:.60, dasShareFactor:2.25,
+      note:"ICMS/ISS a 60%. Alíquota regular e parcela do DAS: cenário editável."},
+    2033:{label:"2033 · sistema pleno", regularRate:26.5, localFactor:0, dasShareFactor:2.60,
+      note:"ICMS/ISS extintos. Alíquota combinada e parcela do DAS: cenário editável."}
+  },
+  calendar: [
+    {audience:"simples", when:"01/09 a 15/10/2026", start:"2026-09-01", end:"2026-10-15",
+     title:"Opção pelo Simples Nacional para 2027",
+     desc:"Janela excepcional para o ano-calendário de 2027; efeitos a partir de 01/01/2027. Empresas abertas no fim de 2026 têm regra própria de início de atividade.",
+     basis:"Resolução CGSN nº 186/2026, com prazos alterados pela nº 194/2026", url:OFFICIAL.cgsn194},
+    {audience:"simples", when:"até 30/10/2026", start:"2026-09-01", end:"2026-10-30",
+     title:"Regularização de pendências impeditivas",
+     desc:"Prazo para sanar pendências que impediriam o ingresso ou a permanência no Simples em 2027.",
+     basis:"Resolução CGSN nº 194/2026", url:OFFICIAL.cgsn194},
+    {audience:"simples", when:"01/09 a 30/10/2026", start:"2026-09-01", end:"2026-10-30",
+     title:"Opção pelo regime regular de IBS/CBS — 1º semestre de 2027",
+     desc:"Escolha do chamado Simples híbrido para janeiro a junho de 2027. Quem não optou recolhe IBS/CBS dentro do DAS nesse semestre.",
+     basis:"LC nº 123/2006, art. 13, §§ 9º a 11; Resoluções CGSN nº 186 e 194/2026", url:OFFICIAL.cgsn194},
+    {audience:"simples", when:"03/11 a 20/12/2026", start:"2026-11-03", end:"2026-12-20",
+     title:"Cancelamento das opções para 2027",
+     desc:"Cancelamento irretratável da opção pelo Simples e/ou pelo regime regular de IBS/CBS. Em 20/12/2026, é o último dia.",
+     basis:"Resolução CGSN nº 194/2026, alterando a nº 186/2026", url:OFFICIAL.cgsn194},
+    {audience:"simples", when:"01 a 31/03/2027", start:"2027-03-01", end:"2027-03-31",
+     title:"Nova janela do híbrido — 2º semestre de 2027",
+     desc:"Opção ou renúncia ao regime regular de IBS/CBS com efeitos de 01/07 a 31/12/2027; cancelamento de 01 a 31/05/2027.",
+     basis:"Resolução CGSN nº 140/2018, art. 40-D (regra permanente)", url:OFFICIAL.cgsn190},
+    {audience:"simples", when:"dia 20 de cada mês", recurring:true,
+     title:"PGDAS-D e pagamento do DAS",
+     desc:"Apuração mensal e vencimento do DAS no dia 20 do mês seguinte à receita, com prorrogação quando não houver expediente bancário.",
+     basis:"Resolução CGSN nº 140/2018, arts. 38 e 40", url:OFFICIAL.cgsn140},
+    {audience:"simples", when:"até 31/03/2027", start:"2027-01-01", end:"2027-03-31",
+     title:"DEFIS referente a 2026",
+     desc:"Entrega pelo módulo PGDAS-D 2018. Depois, as informações anuais passam a integrar o PGDAS-D, sem DEFIS separada.",
+     basis:"Resolução CGSN nº 140/2018, art. 72; transição nas Resoluções nº 190 e 196/2026", url:OFFICIAL.cgsn196},
+    {audience:"mei", when:"2026 → 2027", start:"2027-01-01", end:"2027-12-31",
+     title:"Limite do MEI: R$ 81 mil em 2026; R$ 110 mil em 2027",
+     desc:"Em 2027, início de atividade usa limite proporcional de R$ 9.166,67 por mês. O limite permanente de R$ 140 mil produz efeitos a partir de 2028.",
+     basis:"LC nº 123/2006, art. 18-A; LC nº 238/2026, arts. 2º e 10", url:OFFICIAL.lc238},
+    {audience:"mei", when:"até 29/01/2027", start:"2027-01-01", end:"2027-01-29",
+     title:"Opção ou retorno ao SIMEI",
+     desc:"Janela de janeiro para enquadramento/retorno ao MEI, se atendidos atividade, receita e demais requisitos.",
+     basis:"LC nº 123/2006, arts. 18-A e 18-C; calendário oficial de janeiro", url:OFFICIAL.meiPrazos},
+    {audience:"mei", when:"dia 20 de cada mês", recurring:true,
+     title:"DAS-MEI mensal",
+     desc:"Em 2026: R$ 82,05 (comércio/indústria), R$ 86,05 (serviços) ou R$ 87,05 (ambos) — INSS de R$ 81,05 + ICMS/ISS fixos.",
+     basis:"LC nº 123/2006, art. 18-A, § 3º, V; Resolução CGSN nº 140/2018, arts. 101 e 104", url:OFFICIAL.cgsn140},
+    {audience:"mei", when:"até 31/05/2027", start:"2027-01-01", end:"2027-05-31",
+     title:"DASN-SIMEI referente a 2026",
+     desc:"Declaração anual do MEI até o último dia de maio do ano seguinte.",
+     basis:"Resolução CGSN nº 140/2018, art. 109", url:OFFICIAL.cgsn140}
+  ],
+  legalBasis: [
+    {topic:"DAS e Anexos I a V", norm:"LC nº 123/2006, art. 18 e Anexos I a V",
+     validity:"Tabelas vigentes; repartição do DAS adaptada para 2027 pela Resolução CGSN nº 196/2026",
+     desc:"Alíquota efetiva = (RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12. Anexo IV soma CPP patronal fora do DAS.",
+     url:OFFICIAL.lc123},
+    {topic:"Fator R", norm:"LC nº 123/2006, art. 18, §§ 5º-J a 5º-M; Resolução CGSN nº 140/2018, arts. 25 e 26",
+     validity:"Vigente; limiar de 28% entre Anexos III e V",
+     desc:"Folha elegível inclui remunerações, pró-labore, CPP e FGTS efetivamente recolhidos. O protótipo estima 13º, FGTS e CPP com premissas editáveis.",
+     url:OFFICIAL.lc123},
+    {topic:"Segregação de receitas", norm:"Resolução CGSN nº 140/2018, art. 25, §§ 6º e 8º",
+     validity:"Vigente, com adaptações de repartição a partir de 01/01/2027",
+     desc:"Receitas monofásicas/ST e demais parcelas com tratamento próprio devem ser segregadas por atividade/produto, não por percentual genérico.",
+     url:OFFICIAL.cgsn140},
+    {topic:"Calendário excepcional de 2027", norm:"Resoluções CGSN nº 186/2026 e nº 194/2026",
+     validity:"Opções em set/out/2026; cancelamentos até 20/12/2026",
+     desc:"Simples 2027, regularização, regime regular do 1º semestre e cancelamentos têm datas próprias, exibidas no cronograma.",
+     url:OFFICIAL.cgsn194},
+    {topic:"Simples híbrido e créditos", norm:"LC nº 123/2006, art. 13, §§ 9º a 11; LC nº 214/2025, arts. 41 e 47",
+     validity:"Efeitos a partir de 01/01/2027; opção semestral em março/setembro",
+     desc:"No regime regular, IBS/CBS saem do DAS, há débito e crédito próprios e o cliente regular pode creditar-se do imposto destacado/apurado.",
+     url:OFFICIAL.lc214},
+    {topic:"Redução de saúde no IBS/CBS", norm:"LC nº 214/2025, arts. 128, II, e 130, c/c Anexo III",
+     validity:"Regime regular a partir de 2027",
+     desc:"Redução de 60% apenas para serviços de saúde listados no Anexo III, identificados por NBS — não decorre só do CNAE.",
+     url:OFFICIAL.lc214},
+    {topic:"Transição IBS/CBS", norm:"LC nº 214/2025, arts. 343 a 348",
+     validity:"2026 teste; 2027–2028 CBS/IBS residual; 2029–2032 redução de ICMS/ISS; 2033 pleno",
+     desc:"O seletor de ano aplica o fator legal de ICMS/ISS e premissas editáveis de alíquota regular/parcela do DAS.",
+     url:OFFICIAL.lc214},
+    {topic:"Lucro Presumido por atividade", norm:"Lei nº 9.249/1995, arts. 3º, 15 e 20",
+     validity:"Vigente; atividades diversificadas usam o percentual de cada receita",
+     desc:"Comércio/indústria e construção com material: 8%/12%; passageiros: 16%/12%; serviços e construção sem material: 32%/32%. Equiparação de saúde é hipótese condicionada.",
+     url:OFFICIAL.lei9249},
+    {topic:"Acréscimo acima de R$ 5 milhões", norm:"LC nº 224/2025, art. 4º, §§ 4º e 5º, alterada pela LC nº 239/2026, art. 4º",
+     validity:"10% em 2026; 20% a partir de 2027, observadas as datas de efeitos de IRPJ/CSLL",
+     desc:"O acréscimo incide só sobre a parcela da receita anual acima de R$ 5 milhões, proporcionalmente às atividades.",
+     url:OFFICIAL.lc224},
+    {topic:"CPP patronal", norm:"Lei nº 8.212/1991, art. 22, I e III",
+     validity:"Vigente",
+     desc:"Modelo usa piso de 20% sobre empregados, 13º estimado e pró-labore, sem RAT e contribuições a terceiros.",
+     url:OFFICIAL.lei8212},
+    {topic:"MEI: limite, DAS e empregados", norm:"LC nº 123/2006, arts. 18-A e 18-C; LC nº 238/2026, arts. 2º e 10",
+     validity:"R$ 81 mil em 2026; R$ 110 mil em 2027; R$ 140 mil a partir de 2028",
+     desc:"DAS-MEI de 2026 por atividade: R$ 82,05, R$ 86,05 ou R$ 87,05. Até dois empregados a partir de 2027, confirmando regulamentação/alcance antes de contratar o segundo.",
+     url:OFFICIAL.lc238},
+    {topic:"Obrigações e prazos recorrentes", norm:"Resolução CGSN nº 140/2018, arts. 38, 40, 40-D, 72, 101, 104 e 109",
+     validity:"DAS dia 20; DEFIS de 2026 até 31/03/2027; DASN-SIMEI até 31/05",
+     desc:"A DEFIS deixa de ser declaração separada após a transição; informações anuais passam ao PGDAS-D.",
+     url:OFFICIAL.cgsn140}
+  ]
+};
+function faixaSimples(table, rbt12){
+  for (var i=0;i<table.length;i++){ if (rbt12 <= table[i][0]) return {idx:i, nominal:table[i][1], ded:table[i][2]}; }
+  var last = table[table.length-1];
+  return {idx:table.length-1, nominal:last[1], ded:last[2]};
+}
+/* Alíquota efetiva = (RBT12 × nominal − parcela a deduzir) ÷ RBT12 */
+function aliquotaEfetiva(table, rbt12){
+  if (rbt12 <= 0) return {rate:0, faixa:0, nominal:0, ded:0};
+  var f = faixaSimples(table, rbt12);
+  return { rate: Math.max(0,(rbt12*f.nominal - f.ded)/rbt12), faixa:f.idx+1, nominal:f.nominal, ded:f.ded };
+}
+function irpj(lucroAnual){
+  var base = Math.max(0, lucroAnual);
+  return 0.15*base + 0.10*Math.max(0, base - 240000); // adicional s/ excedente de R$ 20 mil/mês
+}
+
+/* ---------- setores: enquadramento provável (premissa editável) ---------- */
+var SECTORS = {
+  comercio:    {label:"Comércio / varejo", anexo:"I", fatorR:false, localType:"ICMS", goods:true,
+                mix:[["Mercadorias p/ revenda","venda de produtos comprados prontos",8,12],["Serviços acessórios","instalação, assistência, entrega",32,32],["Locação / outros","aluguel de bens e demais receitas",32,32],["Exportação","vendas ao exterior",8,12]]},
+  industria:   {label:"Indústria", anexo:"II", fatorR:false, localType:"ICMS", goods:true,
+                mix:[["Produtos industrializados","fabricação própria",8,12],["Revenda de mercadorias","produtos de terceiros",8,12],["Serviços","industrialização p/ terceiros, manutenção",32,32],["Exportação","vendas ao exterior",8,12]]},
+  alimentacao: {label:"Alimentação / restaurante", anexo:"I", fatorR:false, localType:"ICMS/ISS", goods:true,
+                mix:[["Refeições e alimentos","consumo no local e delivery",8,12],["Bebidas","inclui itens monofásicos/ST",8,12],["Eventos e serviços","buffet, locação de espaço",32,32],["Outros","demais receitas",32,32]]},
+  servicos:    {label:"Serviços em geral", anexo:"III", fatorR:false, localType:"ISS", goods:false,
+                mix:[["Serviço principal","atividade-fim da empresa",32,32],["Serviços secundários","outras prestações",32,32],["Locação de bens móveis","equipamentos e veículos",32,32],["Outros","demais receitas",32,32]]},
+  intelectual: {label:"Tecnologia / serviços intelectuais", anexo:"V", fatorR:true, localType:"ISS", goods:false,
+                mix:[["Software / SaaS","assinaturas e licenças",32,32],["Consultoria e projetos","serviços intelectuais",32,32],["Suporte e manutenção","contratos recorrentes",32,32],["Outros","treinamentos e demais",32,32]]},
+  liberal:     {label:"Profissional liberal / sociedade profissional", anexo:"V", fatorR:true, localType:"ISS", goods:false,
+                mix:[["Honorários principais","atividade regulamentada",32,32],["Consultoria / pareceres","serviços intelectuais",32,32],["Outros serviços","demais prestações",32,32],["Outros","demais receitas",32,32]]},
+  construcao:  {label:"Construção civil", anexo:"IV", fatorR:false, localType:"ISS", goods:false,
+                mix:[["Obras com material","empreitada com fornecimento",8,12],["Obras só mão de obra","empreitada de serviços",32,32],["Reformas e manutenção","serviços prediais; sem material relevante, 32%/32%",32,32],["Outros","demais receitas",32,32]]},
+  saude:       {label:"Saúde / SST", anexo:"III", fatorR:true, localType:"ISS", goods:false,
+                mix:[["Exames e diagnóstico","laboratoriais, imagem, ECG/EEG, audiometria…",32,32],["Consultas","atendimento médico/ocupacional consultivo",32,32],["PGR, PCMSO, perícias e consultoria SST","programas, laudos, perícias, consultoria",32,32],["Treinamentos e outros serviços","cursos, palestras e demais receitas",32,32]]},
+  transporte:  {label:"Transporte", anexo:"III", fatorR:false, localType:"ICMS/ISS", goods:false,
+                mix:[["Transporte de cargas","fretes intermunicipais/interestaduais",8,12],["Transporte de passageiros","fretamento e linhas",16,12],["Logística e armazenagem","serviços acessórios",32,32],["Outros","demais receitas",32,32]]},
+  educacao:    {label:"Educação", anexo:"III", fatorR:false, localType:"ISS", goods:false,
+                mix:[["Mensalidades / cursos","ensino regular e livre",32,32],["Treinamentos corporativos","capacitação de equipes",32,32],["Material e outros","venda de material; eventos a segregar",8,12],["Outros","demais receitas",32,32]]},
+  mei:         {label:"MEI", anexo:"III", fatorR:false, localType:"ISS", goods:false,
+                mix:[["Serviços","prestação de serviços",32,32],["Comércio","venda de mercadorias",8,12],["Indústria artesanal","produção própria",8,12],["Outros","demais receitas; natureza a validar",32,32]]}
+};
+var REVENUE_TYPES = [["mercadorias","Mercadorias"],["industrializados","Produtos industrializados"],
+  ["servicos","Serviços"],["locacao","Locação"],["misto","Misto"]];
+
+/* ---------- perfis de exemplo (todos fictícios) ---------- */
+var PROFILES = [
+ {id:"clinica", label:"Clínica / SST", desc:"Exemplo fictício: exames + PGR/PCMSO, Fator R decisivo.",
+  sector:"saude", revenueType:"servicos", fictitious:true,
+  company:{name:"Clínica Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"8630-5/03", cnaeDesc:"Atividade médica ambulatorial restrita a consultas (CNAE ilustrativo)"},
+  revenue:600000, payrollMonthly:15000, prolabore:5000, mix:[80,0,20,0], b2b:80, clientProfile:"maioria",
+  purchasesMonthly:10000, cmvPct:10, margin:20, growthRevenue:10, growthPayroll:5,
+  localRate:3, stPct:0, exportPct:0, ibsShareDAS:16.6, regularRate:10.5},
+ {id:"varejo", label:"Loja de varejo", desc:"Comércio no Anexo I: margem, custo da mercadoria e ST mandam.",
+  sector:"comercio", revenueType:"mercadorias", fictitious:true,
+  company:{name:"Loja Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"4781-4/00", cnaeDesc:"Comércio varejista de artigos do vestuário"},
+  revenue:1200000, payrollMonthly:18000, prolabore:6000, mix:[85,10,5,0], b2b:20, clientProfile:"poucos",
+  purchasesMonthly:62000, cmvPct:62, margin:12, growthRevenue:10, growthPayroll:5,
+  localRate:4, stPct:25, exportPct:0, ibsShareDAS:22, regularRate:10.5},
+ {id:"industria", label:"Pequena indústria", desc:"Anexo II, vendas B2B: créditos de IBS/CBS pesam na decisão.",
+  sector:"industria", revenueType:"industrializados", fictitious:true,
+  company:{name:"Indústria Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"2511-0/00", cnaeDesc:"Fabricação de estruturas metálicas"},
+  revenue:2400000, payrollMonthly:45000, prolabore:10000, mix:[80,10,5,5], b2b:85, clientProfile:"maioria",
+  purchasesMonthly:96000, cmvPct:48, margin:15, growthRevenue:12, growthPayroll:8,
+  localRate:5, stPct:10, exportPct:5, ibsShareDAS:22, regularRate:10.5},
+ {id:"tecnologia", label:"Tecnologia / intelectual", desc:"Sujeita ao Fator R: folha elegível define Anexo III ou V.",
+  sector:"intelectual", revenueType:"servicos", fictitious:true,
+  company:{name:"Tech Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"6201-5/01", cnaeDesc:"Desenvolvimento de programas de computador sob encomenda"},
+  revenue:900000, payrollMonthly:20000, prolabore:5000, mix:[55,30,10,5], b2b:95, clientProfile:"maioria",
+  purchasesMonthly:6000, cmvPct:5, margin:28, growthRevenue:25, growthPayroll:15,
+  localRate:2, stPct:0, exportPct:10, ibsShareDAS:16.6, regularRate:10.5},
+ {id:"construtora", label:"Construtora", desc:"Anexo IV: CPP patronal fica fora do DAS — some os dois.",
+  sector:"construcao", revenueType:"servicos", fictitious:true,
+  company:{name:"Construtora Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"4120-4/00", cnaeDesc:"Construção de edifícios"},
+  revenue:1800000, payrollMonthly:60000, prolabore:10000, mix:[60,25,10,5], b2b:70, clientProfile:"metade",
+  purchasesMonthly:45000, cmvPct:35, margin:14, growthRevenue:8, growthPayroll:5,
+  localRate:3, stPct:0, exportPct:0, ibsShareDAS:14, regularRate:10.5},
+ {id:"restaurante", label:"Restaurante", desc:"Alimentação no Anexo I: CMV, bebidas monofásicas e folha.",
+  sector:"alimentacao", revenueType:"misto", fictitious:true,
+  company:{name:"Restaurante Exemplo LTDA (fictício)", city:"Cidade/UF", cnae:"5611-2/01", cnaeDesc:"Restaurantes e similares"},
+  revenue:720000, payrollMonthly:16000, prolabore:5000, mix:[70,20,5,5], b2b:10, clientProfile:"poucos",
+  purchasesMonthly:20000, cmvPct:32, margin:10, growthRevenue:10, growthPayroll:6,
+  localRate:3, stPct:15, exportPct:0, ibsShareDAS:22, regularRate:10.5},
+ {id:"mei", label:"MEI", desc:"Triagem própria: DAS por atividade, R$ 81 mil em 2026 e R$ 110 mil em 2027.",
+  sector:"mei", revenueType:"servicos", fictitious:true,
+  company:{name:"Prestador Exemplo MEI (fictício)", city:"Cidade/UF", cnae:"8219-9/99", cnaeDesc:"Preparação de documentos e serviços especializados de apoio administrativo"},
+  revenue:72000, payrollMonthly:0, prolabore:0, mix:[100,0,0,0], b2b:40, clientProfile:"metade",
+  purchasesMonthly:1500, cmvPct:10, margin:35, growthRevenue:20, growthPayroll:0,
+  localRate:2, stPct:0, exportPct:0, ibsShareDAS:16.6, regularRate:10.5}
+];
+function blankUnknown(){ return {b2b:false, clientProfile:false, purchases:false, margin:false, growth:false}; }
+function stateFromProfile(p){
+  var sec = SECTORS[p.sector];
+  return {
+    profileId:p.id, fictitious:!!p.fictitious, genericCompany:false,
+    cnpjDigits: "",
+    company: JSON.parse(JSON.stringify(p.company)),
+    sector:p.sector, revenueType:p.revenueType,
+    anexoBase:sec.anexo, fatorRSubject:sec.fatorR,
+    localType:sec.localType, mei: p.sector==="mei",
+    revenue:p.revenue, payrollMonthly:p.payrollMonthly, prolabore:p.prolabore,
+    mix:p.mix.slice(), b2b:p.b2b, clientProfile:p.clientProfile,
+    purchasesMonthly:p.purchasesMonthly, cmvPct:p.cmvPct, margin:p.margin,
+    growthRevenue:p.growthRevenue, growthPayroll:p.growthPayroll,
+    localRate:p.localRate, stPct:p.stPct, exportPct:p.exportPct,
+    transitionYear:2027, ibsShareDAS:p.ibsShareDAS, ibsShare2027:p.ibsShareDAS,
+    regularRate:p.regularRate,
+    thirteenthPct:8.333333, fgtsPct:8, fatorRCppPct:20,
+    unknown:blankUnknown(),
+    realData:null, situacaoCadastral:null, ibsRegimeConfirm:"nao-sei"
+  };
+}
+var state = stateFromProfile(PROFILES[0]);
+var sens = null;
+
+function formalPayroll(s){ return Math.max(0,s.payrollMonthly||0) + Math.max(0,s.prolabore||0); }
+function isHealth(s){ return s.sector==="saude"; }
+function isGoods(s){ return !!SECTORS[s.sector].goods; }
+function transitionPhase(s){
+  var year = s.transitionYear || 2027;
+  return RULES.transition[year] || RULES.transition[2027];
+}
+function weightedPresumptions(s, equiparacao){
+  var sec = SECTORS[s.sector], ir = 0, csll = 0, totalMix = 0;
+  sec.mix.forEach(function(item,i){
+    var share = Math.max(0, s.mix[i]||0);
+    var presIR = item[2], presCSLL = item[3];
+    if (equiparacao && isHealth(s) && i===0){ presIR = 8; presCSLL = 12; }
+    ir += share*presIR/100;
+    csll += share*presCSLL/100;
+    totalMix += share;
+  });
+  if (totalMix > 0 && totalMix !== 100){ ir = ir*100/totalMix; csll = csll*100/totalMix; }
+  return {ir:ir, csll:csll};
+}
+function presumptionUpliftRates(year){
+  if (year <= 2026) return {ir:10, csll:7.5, label:"LC 224/2025: 10% (CSLL anualizada desde abril)"};
+  if (year === 2027) return {ir:20, csll:16.666667, label:"LC 239/2026: 20% (CSLL anualizada desde março)"};
+  return {ir:20, csll:20, label:"LC 239/2026: 20%"};
+}
+function meiInfo(s){
+  var services = Math.max(0,s.mix[0]||0) + Math.max(0,s.mix[3]||0);
+  var goods = Math.max(0,s.mix[1]||0) + Math.max(0,s.mix[2]||0);
+  var type = goods>0 && services>0 ? "ambos" : (goods>0 ? "comércio/indústria" : "serviços");
+  var monthly = RULES.mei.inss2026 +
+    (type==="serviços" ? RULES.mei.issFixo :
+     type==="comércio/indústria" ? RULES.mei.icmsFixo :
+     RULES.mei.icmsFixo + RULES.mei.issFixo);
+  return {type:type, monthly:monthly, annual:monthly*12,
+    limit2026:RULES.mei.limites[2026], limit2027:RULES.mei.limites[2027],
+    limit2028:RULES.mei.limites[2028]};
+}
+function payrollBreakdown(s){
+  var employeesMonthly = Math.max(0,s.payrollMonthly||0);
+  var prolaboreMonthly = Math.max(0,s.prolabore||0);
+  var employeesAnnual = employeesMonthly*12;
+  var prolaboreAnnual = prolaboreMonthly*12;
+  var thirteenth = employeesAnnual * Math.max(0,s.thirteenthPct==null?8.333333:s.thirteenthPct)/100;
+  var fgts = (employeesAnnual+thirteenth) * Math.max(0,s.fgtsPct==null?8:s.fgtsPct)/100;
+  var cppEligible = (employeesAnnual+thirteenth+prolaboreAnnual) *
+    Math.max(0,s.fatorRCppPct==null?20:s.fatorRCppPct)/100;
+  var eligible = employeesAnnual + prolaboreAnnual + thirteenth + fgts + cppEligible;
+  return {employeesMonthly:employeesMonthly, prolaboreMonthly:prolaboreMonthly,
+    baseMonthly:employeesMonthly+prolaboreMonthly,
+    employeesAnnual:employeesAnnual, prolaboreAnnual:prolaboreAnnual,
+    baseAnnual:employeesAnnual+prolaboreAnnual,
+    thirteenth:thirteenth, fgts:fgts, cppEligible:cppEligible, eligible:eligible};
+}
+
+/* ---------- cálculo ---------- */
+function compute(s){
+  var rev = Math.max(0, s.revenue);
+  var payroll = payrollBreakdown(s);
+  var folhaMes = payroll.baseMonthly;
+  var folhaAno = payroll.baseAnnual;
+  var fatorR = rev > 0 ? payroll.eligible/rev : 0;
+  var anexoAtual = s.fatorRSubject ? (fatorR >= RULES.fatorRLimiar ? "III" : "V") : s.anexoBase;
+  var eff = aliquotaEfetiva(RULES.tabelas[anexoAtual], rev);
+  var dasBase = rev*eff.rate;
+  var cpp = (payroll.employeesAnnual + payroll.thirteenth + payroll.prolaboreAnnual) * RULES.cppRate;
+  var cppForaDAS = anexoAtual==="IV" ? cpp : 0;   // Anexo IV: CPP patronal fora do DAS
+  var dasAtual = dasBase + cppForaDAS;
+  var phase = transitionPhase(s);
+  var transitionYear = s.transitionYear || 2027;
+
+  var outro = null;
+  if (s.fatorRSubject){
+    var outroAnexo = anexoAtual==="III" ? "V" : "III";
+    var effOutro = aliquotaEfetiva(RULES.tabelas[outroAnexo], rev);
+    outro = {anexo:outroAnexo, eff:effOutro, total:rev*effOutro.rate};
+  }
+
+  /* --- IBS/CBS regular: híbrido, Presumido e Real na mesma base do ano --- */
+  var parcelaDAS = dasBase * (s.ibsShareDAS/100);               // premissa editável (% do DAS)
+  var regular = s.regularRate/100;                              // premissa editável do ano
+  var saudeElegivel = isHealth(s) ? (s.mix[0]+s.mix[1])/100 : 0; // redução só no perfil elegível
+  var rateSaude = regular*(1-RULES.ibscbsHealthReduction);
+  var debitoRegular = rev*(saudeElegivel*rateSaude + (1-saudeElegivel)*regular) * (1 - s.exportPct/100);
+  var comprasAno = Math.max(0, s.purchasesMonthly)*12;
+  var creditos = comprasAno * regular * RULES.creditUseFactor;
+  var creditosUsados = Math.min(creditos, debitoRegular);
+  var consumoRegularLiquido = Math.max(0, debitoRegular - creditos);
+  var hibrido = (dasAtual - parcelaDAS) + consumoRegularLiquido;
+  var beneficioNecessario = debitoRegular - parcelaDAS;
+  var clientShare = {poucos:0.25, metade:0.50, maioria:0.80, naoSei:0.50}[s.clientProfile] || 0.5;
+  var creditoExtraCliente = Math.max(0, debitoRegular - parcelaDAS);
+  var descontoEvitadoPotencial = creditoExtraCliente * (s.b2b/100) * clientShare;
+
+  /* --- Tributo local com fator legal de transição --- */
+  var local = rev * (s.localRate/100) * phase.localFactor * (1 - s.exportPct/100);
+  var localSegregado = local * (1 - s.stPct/100);
+
+  /* --- Lucro Presumido: presunção ponderada por parcela do mix --- */
+  var uplift = presumptionUpliftRates(transitionYear);
+  var excessRevenue = Math.max(0, rev - RULES.presumidoUpliftThreshold);
+  var excessShare = rev > 0 ? excessRevenue/rev : 0;
+  function presumido(equiparacao, localTax){
+    var weighted = weightedPresumptions(s, equiparacao);
+    var effectiveIR = weighted.ir * (1 + uplift.ir/100*excessShare);
+    var effectiveCSLL = weighted.csll * (1 + uplift.csll/100*excessShare);
+    var ir = irpj(rev*effectiveIR/100);
+    var csll = 0.09*rev*effectiveCSLL/100;
+    var total = ir + csll + consumoRegularLiquido + localTax + cpp;
+    return {total:total, ir:ir, csll:csll,
+      weightedIR:weighted.ir, weightedCSLL:weighted.csll,
+      effectiveIR:effectiveIR, effectiveCSLL:effectiveCSLL,
+      components:{irCsll:ir+csll, consumo:consumoRegularLiquido, local:localTax, cpp:cpp, total:total}};
+  }
+  var pres = presumido(false, local);
+  var presSeg = null;
+  if (isHealth(s)){
+    presSeg = presumido(true, local); // equiparação só sobre exames: hipótese a validar
+  } else if (s.stPct > 0){
+    presSeg = presumido(false, localSegregado); // ST segrega o tributo local; IBS/CBS não é zerado por premissa genérica
+  }
+
+  /* --- Lucro Real: teste de viabilidade (piso, não é apuração) --- */
+  var lucroEstimado = rev * (s.margin/100);
+  var irReal = lucroEstimado > 0 ? irpj(lucroEstimado) : 0;
+  var csllReal = lucroEstimado > 0 ? 0.09*lucroEstimado : 0;
+  var realComponents = {cppLocal:cpp+local, consumo:consumoRegularLiquido,
+    irCsll:irReal+csllReal, total:cpp+local+consumoRegularLiquido+irReal+csllReal};
+  var realPiso = realComponents.total;
+
+  /* --- MEI / projeção --- */
+  var mei = meiInfo(s);
+  var meiAnual = mei.annual;
+  var revProj = rev*(1+s.growthRevenue/100);
+  var eligibleProj = payroll.eligible*(1+s.growthPayroll/100);
+  var fatorRProj = revProj > 0 ? eligibleProj/revProj : 0;
+
+  var scenarios = [];
+  if (s.mei) scenarios.push(
+    {id:"mei", name:"MEI · DAS fixo mensal por atividade (triagem)", total:meiAnual, current:true,
+     lines:[["DAS-MEI 2026 · "+mei.type, brl(mei.monthly)+"/mês"],
+            ["Composição", "INSS "+brl(RULES.mei.inss2026)+" + ICMS/ISS fixos"],
+            ["Limites", "2026: "+brl(mei.limit2026)+" · 2027: "+brl(mei.limit2027)],
+            ["Receita informada", brl(rev)]],
+     caveat: rev > mei.limit2026 ? "Acima do limite de 2026: desenquadramento a tratar — este DAS pode não ser opção vigente."
+                                   : "Valor de 2026 conforme a atividade; confira o DAS-MEI vigente e o limite de 2027."});
+  scenarios.push(
+    {id:"das", name: s.mei ? "Simples comum · Anexo "+anexoAtual+" (se desenquadrar)"
+                           : "Simples · Anexo "+anexoAtual+" (DAS integral"+(cppForaDAS?" + CPP fora":"")+")",
+     total:dasAtual, current:!s.mei,
+     lines:[["Alíquota efetiva", pct(eff.rate)+" · faixa "+eff.faixa],["DAS mensal médio", brl(dasBase/12)]]
+       .concat(cppForaDAS?[["CPP 20% fora do DAS", brl(cppForaDAS)+"/ano"]]:[])
+       .concat([["Parcela IBS/CBS no DAS (premissa)", brl(parcelaDAS)]]),
+     caveat: s.fatorRSubject && anexoAtual==="V" ? "Fator R abaixo de 28%: a receita cai no Anexo V."
+       : (anexoAtual==="IV" ? "No Anexo IV a CPP patronal não está no DAS — o total já soma os dois." : "")});
+  if (outro) scenarios.push(
+    {id:"outro", name:"Simples · Anexo "+outro.anexo+" (comparação)", total:outro.total,
+     lines:[["Alíquota efetiva", pct(outro.eff.rate)],["DAS mensal médio", brl(outro.total/12)]],
+     caveat: anexoAtual==="III" ? "É o custo se o Fator R cair abaixo de 28%." : "Só com Fator R ≥ 28% (folha elegível maior)."});
+  scenarios.push(
+    {id:"hibrido", name:"Simples híbrido (IBS/CBS regular · "+transitionYear+")", total:hibrido,
+     lines:[["DAS sem IBS/CBS"+(cppForaDAS?" (+CPP)":""), brl(dasAtual-parcelaDAS)],["Débito IBS/CBS regular", brl(debitoRegular)],
+            ["Créditos estimados", "− "+brl(creditosUsados)]],
+     caveat:"Antes do valor comercial do crédito maior ao cliente."},
+    {id:"pres", name:"Lucro Presumido ("+fmtNum(pres.effectiveIR)+"% IRPJ · "+fmtNum(pres.effectiveCSLL)+"% CSLL ponderados)", total:pres.total,
+     lines:[["IRPJ + CSLL", brl(pres.ir+pres.csll)],
+            ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
+            [s.localType+" transição "+transitionYear+" ("+fmtNum(s.localRate*phase.localFactor)+"%)", brl(local)],
+            ["CPP 20% s/ folha + 13º + pró-labore", brl(cpp)]],
+     caveat:"Piso conservador: sem RAT e contribuições a terceiros. Presunção ponderada pelo mix"+
+       (excessRevenue>0 ? "; acréscimo legal aplicado só sobre "+brl(excessRevenue)+" acima de R$ 5 mi." : ".")});
+  if (presSeg) scenarios.push(
+    {id:"presSeg", name: isHealth(s) ? "Presumido c/ equiparação parcial" : "Presumido c/ segregação ST do tributo local", total:presSeg.total,
+     lines:[["IRPJ + CSLL segregados", brl(presSeg.ir+presSeg.csll)],
+            ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
+            [s.localType+(isHealth(s)?"":" após ST")+" ("+transitionYear+")", brl(presSeg.components.local)],
+            ["CPP 20% s/ folha + 13º + pró-labore", brl(cpp)]],
+     caveat: isHealth(s) ? "Equiparação só sobre exames — hipótese a validar (Anvisa, serviço elegível). Piso sem RAT/terceiros."
+                         : "Segregação ST aplicada ao ICMS/ISS local; IBS/CBS regular não foi zerado por premissa genérica. Validar por NCM/produto. Piso sem RAT/terceiros."});
+  scenarios.push(
+    {id:"real", name:"Lucro Real (teste de viabilidade · "+transitionYear+")", total:realPiso,
+     lines:[["CPP 20% s/ folha + "+s.localType, brl(cpp+local)],
+            ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
+            ["IRPJ + CSLL s/ margem", brl(irReal+csllReal)]],
+     caveat:"Piso simplificado, não é apuração. Só aprofundar se margem/créditos indicarem chance real."});
+
+  var sorted = scenarios.slice().sort(function(a,b){return a.total-b.total;});
+  var best = sorted[0];
+  scenarios.forEach(function(sc){ sc.isBest = sc.id===best.id; });
+
+  /* --- Confiança --- */
+  var unknownCount = Object.keys(s.unknown||{}).filter(function(k){return s.unknown[k];}).length;
+  var gap = sorted.length>1 && best.total>0 ? (sorted[1].total-best.total)/best.total : 0;
+  var confScore = 3, confWhy = [];
+  if (unknownCount>=2){ confScore--; confWhy.push(unknownCount+" respostas “não sei”"); }
+  else if (unknownCount===1) confWhy.push("1 resposta “não sei”");
+  if (gap < 0.05){ confScore--; confWhy.push("cenários próximos entre si"); }
+  if (s.fatorRSubject && Math.abs(fatorR - RULES.fatorRLimiar) < 0.02){ confScore--; confWhy.push("Fator R perto do limiar de 28%"); }
+  if (s.genericCompany){ confScore--; confWhy.push("cadastro não confirmado"); }
+  if (s.realData && s.situacaoCadastral && s.situacaoCadastral!=="ATIVA"){ confScore--; confWhy.push("situação cadastral "+s.situacaoCadastral.toLowerCase()+" na base pública"); }
+  if (s.realData && s.ibsRegimeConfirm==="nao-sei") confWhy.push("regime regular de IBS/CBS atual não confirmado");
+  if (s.stPct >= 20){ confScore--; confWhy.push("parcela relevante de ST/monofásico a segregar por produto"); }
+  if (s.exportPct > 0) confWhy.push("exportação com tratamento próprio a validar");
+  if (rev > RULES.simplesLimite) confWhy.push("receita acima do limite do Simples (R$ 4,8 mi)");
+  if (excessRevenue > 0) confWhy.push("acréscimo de presunção acima de R$ 5 mi aplicado");
+  confScore = Math.max(1, Math.min(3, confScore));
+  if (!confWhy.length) confWhy.push("respostas completas e distância clara entre cenários");
+
+  var folhaMinima28 = rev*RULES.fatorRLimiar;
+  var eligiblePerBase = payroll.baseAnnual > 0 ? payroll.eligible/payroll.baseAnnual : 1.37;
+  return { rev:rev, folhaMes:folhaMes, folhaAno:folhaAno, payroll:payroll,
+    folhaElegivel:payroll.eligible, fatorR:fatorR, anexoAtual:anexoAtual, eff:eff,
+    dasBase:dasBase, dasAtual:dasAtual, cppForaDAS:cppForaDAS, outro:outro, parcelaDAS:parcelaDAS,
+    saudeElegivel:saudeElegivel, rateSaude:rateSaude, debitoRegular:debitoRegular, comprasAno:comprasAno,
+    creditos:creditos, creditosUsados:creditosUsados, consumoRegularLiquido:consumoRegularLiquido,
+    hibrido:hibrido, beneficioNecessario:beneficioNecessario,
+    creditoExtraCliente:creditoExtraCliente, descontoEvitadoPotencial:descontoEvitadoPotencial,
+    cpp:cpp, local:local, localSegregado:localSegregado, phase:phase, transitionYear:transitionYear,
+    pres:pres, presSeg:presSeg, realPiso:realPiso, realComponents:realComponents,
+    mei:mei, meiAnual:meiAnual, revProj:revProj, fatorRProj:fatorRProj,
+    excessRevenue:excessRevenue, excessShare:excessShare, uplift:uplift,
+    scenarios:scenarios, best:best, second:sorted[1],
+    gap:gap, unknownCount:unknownCount, confScore:confScore, confWhy:confWhy,
+    folhaMinima28:folhaMinima28,
+    folhaBaseMinima28: eligiblePerBase>0 ? folhaMinima28/eligiblePerBase : folhaMinima28 };
+}
+
+/* ---------- formatação ---------- */
+function brl(x){ return x.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}); }
+function pct(x,d){ return (x*100).toLocaleString("pt-BR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})+"%"; }
+function fmtNum(x){ return Number(x).toLocaleString("pt-BR",{maximumFractionDigits:1}); }
+function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function maskCNPJ(d){
+  d = String(d).replace(/\D/g,"").slice(0,14);
+  var out = d;
+  if (d.length>2)  out = d.slice(0,2)+"."+d.slice(2);
+  if (d.length>5)  out = d.slice(0,2)+"."+d.slice(2,5)+"."+d.slice(5);
+  if (d.length>8)  out = d.slice(0,2)+"."+d.slice(2,5)+"."+d.slice(5,8)+"/"+d.slice(8);
+  if (d.length>12) out = d.slice(0,2)+"."+d.slice(2,5)+"."+d.slice(5,8)+"/"+d.slice(8,12)+"-"+d.slice(12);
+  return out;
+}
+function validCNPJ(d){
+  if (!/^\d{14}$/.test(d) || /^(\d)\1{13}$/.test(d)) return false;
+  function dv(len){
+    var sum=0, w=len-7;
+    for (var i=0;i<len;i++){ sum += (+d[i])*w--; if (w<2) w=9; }
+    var r = sum%11; return r<2 ? 0 : 11-r;
+  }
+  return dv(12)===+d[12] && dv(13)===+d[13];
+}
+
+
+/* ---------- cronograma, transição e bases legais ---------- */
+function todayISO(){
+  var d = new Date();
+  function pad(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+function calendarStatus(ev){
+  if (ev.recurring) return {label:"recorrente", cls:""};
+  var today = todayISO();
+  if (today < ev.start) return {label:"programado", cls:""};
+  if (today === ev.end) return {label:"último dia", cls:"urgent"};
+  if (today <= ev.end) return {label:"em curso", cls:"urgent"};
+  return {label:"encerrado", cls:"done"};
+}
+function calendarEventsFor(s){
+  var audience = s.mei ? "mei" : "simples";
+  return RULES.calendar.filter(function(ev){ return ev.audience===audience; });
+}
+function transitionTimelineHTML(){
+  return '<div class="timeline" aria-label="Linha do tempo da transição IBS/CBS">'+
+    '<div><b>2026</b><span>Teste: CBS 0,9% + IBS 0,1%; Simples fora das alíquotas de teste.</span></div>'+
+    '<div><b>2027</b><span>CBS entra; IBS residual de 0,1%; ICMS/ISS integrais.</span></div>'+
+    '<div><b>2028</b><span>CBS + IBS residual; ICMS/ISS ainda integrais.</span></div>'+
+    '<div><b>2029–2032</b><span>ICMS/ISS reduzidos a 90%, 80%, 70% e 60%.</span></div>'+
+    '<div><b>2033</b><span>IBS/CBS plenos; ICMS/ISS extintos.</span></div>'+
+  '</div>';
+}
+function calendarHTML(s, heading){
+  var events = calendarEventsFor(s);
+  return '<div class="card calendar-card"><h2>'+esc(heading)+'</h2>'+
+    '<p class="sub">Datas versionadas e conferidas em 20/12/2026 para '+
+      (s.mei ? 'MEI/SIMEI' : 'Simples Nacional comum')+
+      '. Status calculado pela data de abertura desta página.</p>'+
+    '<ul class="calendar-list">'+events.map(function(ev){
+      var st = calendarStatus(ev);
+      return '<li><span class="when">'+esc(ev.when)+'</span><div><b>'+esc(ev.title)+'</b>'+
+        '<p>'+esc(ev.desc)+'</p><p class="basis">'+esc(ev.basis)+' · '+
+        '<a href="'+esc(ev.url)+'" target="_blank" rel="noopener noreferrer">fonte oficial</a></p></div>'+
+        '<span class="status '+st.cls+'">'+st.label+'</span></li>';
+    }).join("")+'</ul>'+transitionTimelineHTML()+
+    '<p class="hint">Premissas por ano do IBS/CBS são editáveis na sensibilidade do resultado; fatores de redução de ICMS/ISS seguem a transição legal.</p></div>';
+}
+function legalBasisHTML(){
+  return '<ul class="legal-list">'+RULES.legalBasis.map(function(item){
+    return '<li><b>'+esc(item.topic)+' — '+esc(item.norm)+'</b>'+
+      '<p>'+esc(item.desc)+'</p><p class="validity">Vigência: '+esc(item.validity)+' · '+
+      '<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">texto/fonte oficial</a></p></li>';
+  }).join("")+'</ul>';
+}
+function presumptionText(s){
+  var w = weightedPresumptions(s,false);
+  return fmtNum(w.ir)+"% IRPJ · "+fmtNum(w.csll)+"% CSLL ponderados pelo mix";
+}
+function presumptionDetailText(s){
+  return SECTORS[s.sector].mix.map(function(item,i){
+    return item[0]+" "+(s.mix[i]||0)+"% ("+item[2]+"%/"+item[3]+"%)";
+  }).join(" · ");
+}
+
+/* ---------- golden tests do motor (executados ao abrir a página) ---------- */
+var GOLDEN_TESTS = {
+  clinica:    {best:"das", das:63360,    hibrido:76782.24, pres:139020,    presSeg:113100,    real:121740,    fatorR:0.536000},
+  varejo:     {best:"das", das:105900,   hibrido:153918,   pres:217596,    presSeg:205596,   real:215076,    fatorR:0.321600},
+  industria:  {best:"das", das:267300,   hibrido:363222,   pres:470928,    presSeg:459528,   real:508128,    fatorR:0.372000},
+  tecnologia: {best:"das", das:108360,   hibrido:170130.24,pres:233878,    presSeg:null,     real:221638,    fatorR:0.449778},
+  construtora:{best:"das", das:392220,   hibrido:511819.20,pres:470910,    presSeg:null,     real:444990,    fatorR:0.634667},
+  restaurante:{best:"das", das:54540,    hibrido:100501.20,pres:153464,    presSeg:150224,   real:150440,    fatorR:0.469778},
+  mei:        {best:"mei", das:4320,     hibrido:9839.88,  pres:13206.60,  presSeg:null,     real:13725,     fatorR:0,
+               mei:1032.60, meiMonthly:86.05, meiLimit2026:81000, meiLimit2027:110000}
+};
+function runGoldenTests(){
+  var checks = [], failures = [];
+  function check(name, actual, expected, tolerance){
+    var ok = expected===null ? actual===null :
+      (typeof expected==="string" ? actual===expected :
+       Math.abs((actual||0)-expected) <= (tolerance==null?0.01:tolerance));
+    checks.push({name:name, actual:actual, expected:expected, ok:ok});
+    if (!ok) failures.push(name+": esperado "+expected+", obtido "+actual);
+  }
+  PROFILES.forEach(function(p){
+    var expected = GOLDEN_TESTS[p.id];
+    var r = compute(stateFromProfile(p));
+    function total(id){
+      var found = r.scenarios.filter(function(sc){ return sc.id===id; })[0];
+      return found ? found.total : null;
+    }
+    check(p.id+".best", r.best.id, expected.best);
+    ["das","hibrido","pres","presSeg","real"].forEach(function(id){
+      check(p.id+"."+id, total(id), expected[id], 0.01);
+    });
+    check(p.id+".fatorR", r.fatorR, expected.fatorR, 0.000001);
+    if (p.id==="mei"){
+      check("mei.total", total("mei"), expected.mei, 0.01);
+      check("mei.monthly", r.mei.monthly, expected.meiMonthly, 0.001);
+      check("mei.limit2026", r.mei.limit2026, expected.meiLimit2026);
+      check("mei.limit2027", r.mei.limit2027, expected.meiLimit2027);
+    }
+    if (r.presSeg){
+      var c = r.presSeg.components;
+      check(p.id+".presSegLinesSum", c.irCsll+c.consumo+c.local+c.cpp, c.total, 0.001);
+    }
+  });
+
+  function synthetic(sector, mix, revenue){
+    var profile = PROFILES.filter(function(p){ return p.sector===sector; })[0] || PROFILES[0];
+    var s = stateFromProfile(profile);
+    s.sector = sector; s.mix = mix.slice();
+    if (revenue!=null) s.revenue = revenue;
+    return s;
+  }
+  var w;
+  w = weightedPresumptions(synthetic("construcao",[100,0,0,0]),false);
+  check("construcaoComMaterial.ir", w.ir, 8); check("construcaoComMaterial.csll", w.csll, 12);
+  w = weightedPresumptions(synthetic("construcao",[0,100,0,0]),false);
+  check("construcaoSemMaterial.ir", w.ir, 32); check("construcaoSemMaterial.csll", w.csll, 32);
+  w = weightedPresumptions(synthetic("transporte",[50,50,0,0]),false);
+  check("transporteCargasPassageiros.ir", w.ir, 12); check("transporteCargasPassageiros.csll", w.csll, 12);
+  w = weightedPresumptions(synthetic("comercio",[50,50,0,0]),false);
+  check("comercioServicos.ir", w.ir, 20); check("comercioServicos.csll", w.csll, 22);
+
+  var above = compute(synthetic("servicos",[100,0,0,0],6000000));
+  check("acrescimoAcima5mi.ir", above.pres.effectiveIR, 33.066667, 0.00001);
+  check("acrescimoAcima5mi.csll", above.pres.effectiveCSLL, 32.888889, 0.00001);
+
+  check("meiDAS.comercioIndustria", meiInfo(synthetic("mei",[0,100,0,0])).monthly, 82.05, 0.001);
+  check("meiDAS.servicos", meiInfo(synthetic("mei",[100,0,0,0])).monthly, 86.05, 0.001);
+  check("meiDAS.ambos", meiInfo(synthetic("mei",[50,50,0,0])).monthly, 87.05, 0.001);
+
+  var payrollState = synthetic("saude",[100,0,0,0],1000000);
+  payrollState.payrollMonthly = 10000; payrollState.prolabore = 5000;
+  var payroll = payrollBreakdown(payrollState);
+  check("fatorR.decimoTerceiro", payroll.thirteenth, 10000, 0.01);
+  check("fatorR.fgts", payroll.fgts, 10400, 0.01);
+  check("fatorR.cppElegivel", payroll.cppEligible, 38000, 0.01);
+  check("fatorR.folhaElegivel", payroll.eligible, 238400, 0.01);
+
+  return {passed:failures.length===0, profiles:PROFILES.length,
+    checks:checks.length, failures:failures, results:checks};
+}
+
+/* ================================================================
+   CONSULTA REAL DE CNPJ — fontes públicas, sem chave, com fallback:
+   BrasilAPI -> Minha Receita -> CNPJ.ws (schema normalizado).
+   Fonte: dados abertos da Receita Federal, base mensal.
+   Só o CNPJ é enviado. QSA/sócios nunca são exibidos nem guardados.
+   Se todas falharem (ex.: bloqueio do ambiente), entrada manual assistida.
+   ================================================================ */
+function fmtDateBR(iso){
+  if (!iso) return "";
+  var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[3]+"/"+m[2]+"/"+m[1] : String(iso);
+}
+function fmtCNAE(code){
+  var d = String(code==null?"":code).replace(/\D/g,"");
+  while (d.length<7) d = "0"+d;
+  return d.slice(0,4)+"-"+d.slice(4,5)+"/"+d.slice(5,7);
+}
+function prettyName(name){
+  var n = String(name||"").trim();
+  if (!n || n !== n.toUpperCase()) return n;
+  var keep = {LTDA:1,ME:1,EPP:1,SA:1,"S/A":1,EIRELI:1,MEI:1,SS:1,SLU:1,SST:1};
+  var small = {DE:1,DA:1,DO:1,DAS:1,DOS:1,E:1,EM:1};
+  return n.split(/\s+/).map(function(w,i){
+    if (keep[w]) return w;
+    if (i>0 && small[w]) return w.toLowerCase();
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join(" ");
+}
+function porteLabel(porte){
+  var p = String(porte||"").toUpperCase();
+  if (p.indexOf("MICRO")===0) return "ME — Microempresa";
+  if (p.indexOf("PEQUENO")>=0) return "EPP — Empresa de pequeno porte";
+  if (p==="DEMAIS") return "Demais portes";
+  return porte ? prettyName(porte) : "Não informado";
+}
+/* Inferência de setor pela divisão do CNAE principal (premissa editável). */
+function inferSector(cnaeDigits, isMEI){
+  if (isMEI) return {sector:"mei", revenueType:"servicos",
+    reason:"a opção pelo MEI consta na consulta"};
+  var div = parseInt(cnaeDigits.slice(0,2),10);
+  var sector;
+  if (div>=1 && div<=33) sector = "industria";            // agro, extrativa e indústria de transformação
+  else if (div>=41 && div<=43) sector = "construcao";
+  else if (div>=45 && div<=47) sector = "comercio";
+  else if (div>=49 && div<=53) sector = "transporte";
+  else if (div===55 || div===56) sector = "alimentacao";
+  else if (div>=58 && div<=63) sector = "intelectual";    // edição, audiovisual, telecom, TI
+  else if (div===69) sector = "liberal";                  // jurídico e contabilidade
+  else if (div>=70 && div<=74) sector = "intelectual";    // consultoria, arquitetura/eng., P&D, publicidade
+  else if (div===85) sector = "educacao";
+  else if (div===86 || div===87) sector = "saude";
+  else sector = "servicos";
+  var revenueType = sector==="comercio" ? "mercadorias"
+    : sector==="industria" ? "industrializados"
+    : sector==="alimentacao" ? "misto"
+    : (div===68 || div===77) ? "locacao" : "servicos";
+  return {sector:sector, revenueType:revenueType,
+    reason:"divisão "+(div<10?"0":"")+div+" do CNAE principal "+fmtCNAE(cnaeDigits)};
+}
+var SECTOR_TEMPLATE = {comercio:"varejo", industria:"industria", alimentacao:"restaurante",
+  intelectual:"tecnologia", liberal:"tecnologia", servicos:"tecnologia", construcao:"construtora",
+  saude:"clinica", transporte:"tecnologia", educacao:"tecnologia", mei:"mei"};
+/* Atividades do Anexo IV / III que a divisão sozinha não captura. */
+var CNAE_ANEXO_OVERRIDE = [
+  {prefix:["8011","8020","8121","8122","8129","8130","6911"], anexo:"IV", fatorR:false,
+   note:"atividade do Anexo IV (vigilância, limpeza, paisagismo ou advocacia): CPP fora do DAS"},
+  {prefix:["6920"], anexo:"III", fatorR:false,
+   note:"contabilidade é Anexo III, sem Fator R"}
+];
+function simplesText(rd){
+  if (rd.opcaoSimples===true)
+    return "Optante pelo Simples Nacional"+(rd.dataOpcaoSimples?" desde "+fmtDateBR(rd.dataOpcaoSimples):"")+".";
+  if (rd.opcaoSimples===false && rd.dataExclusaoSimples)
+    return "Excluída do Simples Nacional em "+fmtDateBR(rd.dataExclusaoSimples)+".";
+  if (rd.opcaoSimples===false) return "Não optante pelo Simples Nacional na base consultada.";
+  return "Opção pelo Simples não informada na fonte.";
+}
+function meiText(rd){
+  if (rd.opcaoMei===true)
+    return "Optante pelo MEI"+(rd.dataOpcaoMei?" desde "+fmtDateBR(rd.dataOpcaoMei):"")+".";
+  if (rd.opcaoMei===false && rd.dataExclusaoMei)
+    return "Excluída do MEI em "+fmtDateBR(rd.dataExclusaoMei)+".";
+  if (rd.opcaoMei===false) return "Não optante pelo MEI na base consultada.";
+  return "Opção pelo MEI não informada na fonte.";
+}
+var IBS_CONFIRM_LABEL = {das:"dentro do DAS (sem regime regular)",
+  regular:"regime regular de IBS/CBS (híbrido)", "nao-sei":"não sei / a confirmar"};
+function isManualSource(rd){ return !!rd && rd.sourceLabel==="manual"; }
+function sourceName(rd){ return isManualSource(rd) ? "dados informados manualmente" : ((rd&&rd.sourceLabel)||"BrasilAPI"); }
+function sourceFull(rd){
+  return isManualSource(rd)
+    ? "dados informados manualmente por você (consulta automática indisponível neste navegador)"
+    : sourceName(rd)+" — dados abertos da Receita Federal, base mensal";
+}
+
+function applyRealCompany(data, digits, sourceLabel){
+  var cnaeDigits = String(data.cnae_fiscal==null?"":data.cnae_fiscal).replace(/\D/g,"");
+  while (cnaeDigits.length<7) cnaeDigits = "0"+cnaeDigits;
+  var isMEI = data.opcao_pelo_mei===true;
+  var inf = inferSector(cnaeDigits, isMEI);
+  var template = PROFILES.filter(function(x){return x.id===SECTOR_TEMPLATE[inf.sector];})[0] || PROFILES[3];
+  var s = stateFromProfile(template);
+  s.profileId = "consulta-real"; s.fictitious = false; s.genericCompany = false;
+  s.cnpjDigits = digits;
+  s.company = { name: data.razao_social || "Empresa",
+    city: (data.municipio ? prettyName(data.municipio) : "") + (data.uf ? "/"+data.uf : ""),
+    cnae: fmtCNAE(cnaeDigits), cnaeDesc: data.cnae_fiscal_descricao || "" };
+  s.situacaoCadastral = data.descricao_situacao_cadastral || "";
+  s.ibsRegimeConfirm = "nao-sei";
+  s.realData = {
+    razaoSocial: data.razao_social || "", nomeFantasia: data.nome_fantasia || "",
+    situacao: data.descricao_situacao_cadastral || "",
+    dataInicio: data.data_inicio_atividade || "",
+    naturezaJuridica: data.natureza_juridica || "",
+    porte: data.porte || "", capitalSocial: (typeof data.capital_social==="number" ? data.capital_social : null),
+    municipio: data.municipio || "", uf: data.uf || "",
+    matrizFilial: data.descricao_identificador_matriz_filial || "",
+    cnaePrincipal: {codigo: fmtCNAE(cnaeDigits), descricao: data.cnae_fiscal_descricao || ""},
+    cnaesSecundarios: (data.cnaes_secundarios||[]).map(function(c){
+      return {codigo: fmtCNAE(c.codigo), descricao: c.descricao || ""};
+    }),
+    opcaoSimples: (typeof data.opcao_pelo_simples==="boolean" ? data.opcao_pelo_simples : null),
+    dataOpcaoSimples: data.data_opcao_pelo_simples || "",
+    dataExclusaoSimples: data.data_exclusao_do_simples || "",
+    opcaoMei: (typeof data.opcao_pelo_mei==="boolean" ? data.opcao_pelo_mei : null),
+    dataOpcaoMei: data.data_opcao_pelo_mei || "",
+    dataExclusaoMei: data.data_exclusao_do_mei || "",
+    sourceLabel: sourceLabel || "BrasilAPI",
+    consultedAt: new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}),
+    templateLabel: template.label, inferenceReason: inf.reason
+  };
+  state = s;
+  applySector(inf.sector);
+  state.revenueType = inf.revenueType;
+  for (var i=0;i<CNAE_ANEXO_OVERRIDE.length;i++){
+    var ov = CNAE_ANEXO_OVERRIDE[i];
+    if (ov.prefix.some(function(p){ return cnaeDigits.indexOf(p)===0; })){
+      state.anexoBase = ov.anexo; state.fatorRSubject = ov.fatorR;
+      state.realData.inferenceReason += "; " + ov.note;
+      break;
+    }
+  }
+  qIndex = 0;
+  renderCompany(); renderTriage(); renderQuestion();
+  go("company");
+}
+
+var cnpjLookupSeq = 0;
+function setCnpjLoading(on, sourceName_){
+  var btn = document.getElementById("cnpj-submit");
+  btn.disabled = on; cnpjInput.disabled = on;
+  btn.setAttribute("aria-busy", on ? "true" : "false");
+  btn.textContent = on ? ("Consultando "+(sourceName_||"as fontes públicas")+"…") : "Consultar CNPJ e ver triagem →";
+}
+function showCnpjError(msg){
+  var err = document.getElementById("cnpj-err");
+  err.textContent = msg; err.classList.add("show");
+  document.getElementById("cnpj-err-actions").hidden = false;
+  err.focus({preventScroll:true});
+}
+function hideCnpjError(){
+  document.getElementById("cnpj-err").classList.remove("show");
+  document.getElementById("cnpj-err-actions").hidden = true;
+  cnpjInput.removeAttribute("aria-invalid");
+}
+/* Normaliza a resposta da CNPJ.ws para o mesmo formato da BrasilAPI/Minha Receita. */
+function normalizeCnpjWs(d){
+  var est = (d && d.estabelecimento) || {};
+  var simples = (d && d.simples) || {};
+  var ap = est.atividade_principal || {};
+  function simNao(v){ return v==="Sim" ? true : (v==="Não" || v==="Nao") ? false : null; }
+  return {
+    razao_social: d.razao_social || "",
+    nome_fantasia: est.nome_fantasia || "",
+    descricao_situacao_cadastral: String(est.situacao_cadastral || "").toUpperCase(),
+    data_inicio_atividade: est.data_inicio_atividade || "",
+    natureza_juridica: (d.natureza_juridica && d.natureza_juridica.descricao) || "",
+    porte: (d.porte && d.porte.descricao) ? String(d.porte.descricao).toUpperCase() : "",
+    capital_social: (d.capital_social!=null && d.capital_social!=="") ? Number(d.capital_social) : null,
+    municipio: (est.cidade && est.cidade.nome) || "",
+    uf: (est.estado && est.estado.sigla) || "",
+    descricao_identificador_matriz_filial: String(est.tipo || "").toUpperCase(),
+    cnae_fiscal: ap.id || "",
+    cnae_fiscal_descricao: ap.descricao || "",
+    cnaes_secundarios: (est.atividades_secundarias || []).map(function(c){
+      return {codigo: c.id || "", descricao: c.descricao || ""};
+    }),
+    opcao_pelo_simples: simNao(simples.simples),
+    data_opcao_pelo_simples: simples.data_opcao_simples || "",
+    data_exclusao_do_simples: simples.data_exclusao_simples || "",
+    opcao_pelo_mei: simNao(simples.mei),
+    data_opcao_pelo_mei: simples.data_opcao_mei || "",
+    data_exclusao_do_mei: simples.data_exclusao_mei || ""
+  };
+}
+/* Cadeia de fontes públicas, sem chave. GET simples, sem headers
+   customizados (nada que dispare preflight de CORS), timeout por tentativa.
+   Todas servem os dados abertos da Receita Federal (base mensal). */
+var CNPJ_SOURCES = [
+  {name:"BrasilAPI",    timeout:9000,
+   url:function(d){ return "https://brasilapi.com.br/api/cnpj/v1/"+d; },
+   normalize:function(d){ return d; }},
+  {name:"Minha Receita", timeout:9000,
+   url:function(d){ return "https://minhareceita.org/"+d; },
+   normalize:function(d){ return d; }},
+  {name:"CNPJ.ws",      timeout:12000,
+   url:function(d){ return "https://publica.cnpj.ws/cnpj/"+d; },
+   normalize:normalizeCnpjWs}
+];
+function fetchCnpjFrom(source, digits){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, source.timeout) : null;
+  var opts = {};
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(source.url(digits), opts)
+    .then(function(resp){
+      if (timer) clearTimeout(timer);
+      if (!resp.ok) throw {kind:"http", status:resp.status, source:source.name};
+      return resp.json();
+    })
+    .then(function(raw){
+      var data = source.normalize(raw);
+      if (!data || !data.razao_social) throw {kind:"empty", source:source.name};
+      return {data:data, source:source.name};
+    })
+    .catch(function(e){
+      if (timer) clearTimeout(timer);
+      if (e && e.kind) throw e;
+      throw {kind:(e && e.name==="AbortError") ? "timeout" : "network", source:source.name};
+    });
+}
+function lookupCNPJ(digits){
+  var seq = ++cnpjLookupSeq;
+  hideCnpjError();
+  document.getElementById("cnpj-manual").hidden = true;
+  var errors = [];
+  function attempt(i){
+    if (seq!==cnpjLookupSeq) return;
+    if (i>=CNPJ_SOURCES.length){
+      setCnpjLoading(false);
+      var allNotFound = errors.length>0 && errors.every(function(e){
+        return e.kind==="http" && (e.status===404 || e.status===400);
+      });
+      var msg;
+      if (allNotFound)
+        msg = "CNPJ não encontrado nas bases públicas consultadas (BrasilAPI, Minha Receita e CNPJ.ws — dados abertos da Receita Federal). Confira os dígitos — a base é mensal e pode não ter empresa recém-aberta. Você pode tentar de novo, informar os dados manualmente ou seguir com um perfil de exemplo.";
+      else
+        msg = "Não foi possível consultar nenhuma das fontes públicas de CNPJ (BrasilAPI, Minha Receita e CNPJ.ws) neste navegador — falha de rede ou bloqueio do ambiente. Tente de novo, informe os dados da empresa manualmente ou siga com um perfil de exemplo.";
+      showCnpjError(msg);
+      return;
+    }
+    var source = CNPJ_SOURCES[i];
+    setCnpjLoading(true, source.name);
+    fetchCnpjFrom(source, digits).then(function(result){
+      if (seq!==cnpjLookupSeq) return;
+      setCnpjLoading(false);
+      applyRealCompany(result.data, digits, result.source);
+    }).catch(function(e){
+      if (seq!==cnpjLookupSeq) return;
+      errors.push(e || {kind:"network", source:source.name});
+      attempt(i+1);
+    });
+  }
+  attempt(0);
+}
+
+/* ---------- entrada manual assistida (fallback sem consulta) ---------- */
+function showManualError(msg){
+  var err = document.getElementById("m-err");
+  err.textContent = msg; err.classList.add("show");
+  err.focus({preventScroll:true});
+}
+function hideManualError(){
+  document.getElementById("m-err").classList.remove("show");
+}
+function submitManualCNPJ(){
+  hideManualError();
+  var digits = cnpjInput.value.replace(/\D/g,"");
+  if (digits.length!==14 || !validCNPJ(digits)){
+    showManualError("Informe primeiro um CNPJ válido no campo acima — os dados manuais são vinculados a ele.");
+    return;
+  }
+  var jsonText = document.getElementById("m-json").value.trim();
+  if (jsonText){
+    var parsed;
+    try { parsed = JSON.parse(jsonText); }
+    catch(e){
+      showManualError("O JSON colado não é válido. Confira a cópia ou preencha os campos manualmente.");
+      return;
+    }
+    var data = (parsed && parsed.estabelecimento) ? normalizeCnpjWs(parsed) : parsed;
+    if (!data || !data.razao_social){
+      showManualError("O JSON colado não traz razão social reconhecível (BrasilAPI, Minha Receita ou CNPJ.ws). Confira a cópia ou preencha os campos manualmente.");
+      return;
+    }
+    hideCnpjError();
+    applyRealCompany(data, digits, "manual");
+    return;
+  }
+  var razao = document.getElementById("m-razao").value.trim();
+  var cnaeDigits = document.getElementById("m-cnae").value.replace(/\D/g,"");
+  if (!razao){
+    showManualError("Informe a razão social da empresa.");
+    document.getElementById("m-razao").focus();
+    return;
+  }
+  if (cnaeDigits.length!==7){
+    showManualError("Informe o CNAE principal com 7 dígitos (ex.: 5611-2/03) — é ele que define o setor e as perguntas.");
+    document.getElementById("m-cnae").focus();
+    return;
+  }
+  function triState(id){
+    var v = document.getElementById(id).value;
+    return v==="sim" ? true : v==="nao" ? false : null;
+  }
+  hideCnpjError();
+  applyRealCompany({
+    razao_social: razao,
+    nome_fantasia: "",
+    descricao_situacao_cadastral: document.getElementById("m-situacao").value,
+    data_inicio_atividade: "",
+    natureza_juridica: "",
+    porte: document.getElementById("m-porte").value,
+    capital_social: null,
+    municipio: document.getElementById("m-cidade").value.trim().toUpperCase(),
+    uf: document.getElementById("m-uf").value.trim().toUpperCase(),
+    descricao_identificador_matriz_filial: "",
+    cnae_fiscal: cnaeDigits,
+    cnae_fiscal_descricao: document.getElementById("m-cnae-desc").value.trim(),
+    cnaes_secundarios: [],
+    opcao_pelo_simples: triState("m-simples"),
+    data_opcao_pelo_simples: "", data_exclusao_do_simples: "",
+    opcao_pelo_mei: triState("m-mei"),
+    data_opcao_pelo_mei: "", data_exclusao_do_mei: ""
+  }, digits, "manual");
+}
+
+/* ---------- navegação ---------- */
+var SCREENS = [
+  {id:"landing", label:"CNPJ"}, {id:"company", label:"Empresa"}, {id:"triage", label:"Triagem"},
+  {id:"quiz", label:"Perguntas"}, {id:"result", label:"Resultado"}
+];
+var current = "landing", visited = {landing:true};
+function renderStepper(){
+  var el = document.getElementById("stepper");
+  el.innerHTML = SCREENS.map(function(s,i){
+    var cur = s.id===current, done = visited[s.id] && !cur;
+    return '<button type="button" class="step-btn'+(done?" done":"")+'" data-step="'+s.id+'"'+
+      (cur?' aria-current="step"':"")+(visited[s.id]?"":" disabled")+
+      ' aria-label="Etapa '+(i+1)+': '+s.label+'"><span class="n">'+(done?"✓":(i+1))+'</span><span class="lbl">'+s.label+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll("[data-step]"), function(b){
+    b.addEventListener("click", function(){ go(b.getAttribute("data-step")); });
+  });
+}
+function go(id){
+  current = id; visited[id] = true;
+  SCREENS.forEach(function(s){
+    document.getElementById("screen-"+s.id).classList.toggle("active", s.id===id);
+  });
+  renderStepper();
+  if (id==="result") initResult();
+  window.scrollTo({top:0, behavior:"smooth"});
+  var h = document.querySelector("#screen-"+id+" h1, #screen-"+id+" h2");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(b){
+  b.addEventListener("click", function(){ go(b.getAttribute("data-go")); });
+});
+
+/* ---------- perfis de exemplo ---------- */
+function renderProfiles(){
+  document.getElementById("profile-grid").innerHTML = PROFILES.map(function(p){
+    return '<button type="button" class="profile-btn" data-profile="'+p.id+'">'+
+      '<b>'+esc(p.label)+' <span class="tag">fictício</span>'+'</b>'+
+      '<span>'+esc(p.desc)+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-profile]"), function(b){
+    b.addEventListener("click", function(){
+      var p = PROFILES.filter(function(x){return x.id===b.getAttribute("data-profile");})[0];
+      loadProfile(p);
+    });
+  });
+}
+function loadProfile(p){
+  state = stateFromProfile(p);
+  qIndex = 0;
+  document.getElementById("cnpj").value = "";
+  renderCompany(); renderTriage(); renderQuestion();
+  go("company");
+}
+function applySector(sectorKey){
+  var sec = SECTORS[sectorKey];
+  state.sector = sectorKey;
+  state.anexoBase = sec.anexo; state.fatorRSubject = sec.fatorR;
+  state.localType = sec.localType;
+  state.mei = sectorKey==="mei";
+  if (sectorKey!=="saude") state.stPct = state.stPct || 0;
+}
+
+/* ---------- CNPJ ---------- */
+var cnpjInput = document.getElementById("cnpj");
+cnpjInput.addEventListener("input", function(){ cnpjInput.value = maskCNPJ(cnpjInput.value); });
+function submitCNPJ(){
+  var digits = cnpjInput.value.replace(/\D/g,"");
+  if (digits.length!==14){
+    cnpjInput.setAttribute("aria-invalid","true");
+    showCnpjError("Informe os 14 dígitos do CNPJ — ou escolha um perfil de exemplo abaixo.");
+    return;
+  }
+  if (!validCNPJ(digits)){
+    cnpjInput.setAttribute("aria-invalid","true");
+    showCnpjError("Dígitos verificadores inválidos — confira o CNPJ digitado antes de consultar.");
+    return;
+  }
+  lookupCNPJ(digits);
+}
+document.getElementById("form-cnpj").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  submitCNPJ();
+});
+document.getElementById("cnpj-retry").addEventListener("click", function(){ submitCNPJ(); });
+document.getElementById("cnpj-manual-open").addEventListener("click", function(){
+  var panel = document.getElementById("cnpj-manual");
+  panel.hidden = false;
+  document.getElementById("m-razao").focus({preventScroll:false});
+});
+document.getElementById("m-cancel").addEventListener("click", function(){
+  document.getElementById("cnpj-manual").hidden = true;
+  hideManualError();
+});
+document.getElementById("m-submit").addEventListener("click", function(){ submitManualCNPJ(); });
+document.getElementById("cnpj-use-example").addEventListener("click", function(){
+  hideCnpjError();
+  var sec = document.querySelector(".profiles");
+  sec.scrollIntoView({behavior:"smooth", block:"start"});
+  var first = sec.querySelector(".profile-btn");
+  if (first) first.focus({preventScroll:true});
+});
+
+/* ---------- Empresa ---------- */
+function sectorOptions(sel){
+  return Object.keys(SECTORS).map(function(k){
+    return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+esc(SECTORS[k].label)+'</option>';
+  }).join("");
+}
+function renderCompany(){
+  var intro = document.getElementById("company-intro"), body = document.getElementById("company-body");
+  if (state.realData){ renderRealCompany(intro, body); return; }
+  var sec = SECTORS[state.sector];
+  intro.innerHTML = state.genericCompany
+    ? "Este CNPJ é válido, mas <strong>não vamos inventar um cadastro real</strong>. Escolha o setor/atividade e ajuste os dados genéricos; no produto, aqui entraria a consulta cadastral com fonte e data-base."
+    : "Perfil de exemplo <strong>claramente fictício</strong>, com números plausíveis e editáveis para testar o fluxo do setor. Troque pelos dados da sua empresa nas perguntas.";
+  body.innerHTML =
+  '<div class="grid2"><div class="card"><h2>'+esc(state.company.name)+' '+
+    (state.genericCompany?'<span class="tag warn">Sem consulta real</span>':'<span class="tag">Fictício</span>')+'</h2>'+
+  '<p class="sub">'+(state.cnpjDigits ? 'CNPJ informado: <span class="mono">'+esc(maskCNPJ(state.cnpjDigits))+'</span>' : 'Sem CNPJ — perfil de demonstração.')+'</p>'+
+  '<div class="lead-grid">'+
+    '<div><label class="f" for="g-name">Razão social</label><input type="text" id="g-name" aria-label="Razão social" value="'+esc(state.company.name)+'"></div>'+
+    '<div><label class="f" for="g-city">Município / UF</label><input type="text" id="g-city" aria-label="Município e UF" value="'+esc(state.company.city)+'"></div>'+
+    '<div><label class="f" for="g-cnae">CNAE principal (ilustrativo)</label><input type="text" id="g-cnae" aria-label="CNAE principal ilustrativo" value="'+esc(state.company.cnae)+'" placeholder="0000-0/00"></div>'+
+    '<div><label class="f" for="g-sector">Setor / atividade</label><select id="g-sector">'+sectorOptions(state.sector)+'</select></div>'+
+    '<div><label class="f" for="g-regime">Regime atual (declarado)</label><select id="g-regime"><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>MEI</option><option>Não sei</option></select></div>'+
+  '</div>'+
+  '<div class="note"><b>Nota</b><span>'+(state.genericCompany
+    ? 'Sem cadastro confirmado, o grau de confiança do resultado cai um nível — como aconteceria com dado público desatualizado ou divergente.'
+    : 'Nenhum dado deste perfil é de uma empresa real. Os valores servem para navegar e testar a lógica do setor.')+'</span></div></div>'+
+  '<div class="card"><h2>Enquadramento provável</h2><p class="sub" id="g-cnae-desc">'+esc(state.company.cnaeDesc||"Informe o CNAE e o setor para ver o enquadramento provável.")+'</p><dl class="kv">'+
+    '<div><dt>Setor</dt><dd id="g-kv-sector">'+esc(sec.label)+'</dd></div>'+
+    '<div><dt>Anexo provável do Simples</dt><dd id="g-kv-anexo">Anexo '+state.anexoBase+(state.fatorRSubject?" × V (Fator R)":"")+'</dd></div>'+
+    '<div><dt>Fator R</dt><dd id="g-kv-fatorr">'+(state.fatorRSubject?"Aplica-se — folha decide o anexo":"Não se aplica a este setor")+'</dd></div>'+
+    '<div><dt>Presunção no Presumido</dt><dd id="g-kv-pres">'+presumptionText(state)+'<small>'+esc(presumptionDetailText(state))+'</small></dd></div>'+
+    '<div><dt>Tributo local predominante</dt><dd id="g-kv-local">'+state.localType+'</dd></div>'+
+    '<div><dt>Tipo principal de receita</dt><dd>'+esc((REVENUE_TYPES.filter(function(r){return r[0]===state.revenueType;})[0]||[])[1]||"")+'</dd></div>'+
+  '</dl></div></div>';
+  ["g-name","g-city","g-cnae"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(e){
+      if (id==="g-name") state.company.name = e.target.value;
+      if (id==="g-city") state.company.city = e.target.value;
+      if (id==="g-cnae") state.company.cnae = e.target.value;
+    });
+  });
+  document.getElementById("g-sector").addEventListener("change", function(e){
+    applySector(e.target.value);
+    var s2 = SECTORS[state.sector];
+    document.getElementById("g-kv-sector").textContent = s2.label;
+    document.getElementById("g-kv-anexo").textContent = "Anexo "+state.anexoBase+(state.fatorRSubject?" × V (Fator R)":"");
+    document.getElementById("g-kv-fatorr").textContent = state.fatorRSubject?"Aplica-se — folha decide o anexo":"Não se aplica a este setor";
+    document.getElementById("g-kv-pres").innerHTML = presumptionText(state)+'<small>'+esc(presumptionDetailText(state))+'</small>';
+    document.getElementById("g-kv-local").textContent = state.localType;
+    renderTriage(); renderQuestion();
+  });
+}
+
+
+/* ---------- Empresa: dados reais da consulta (ou manuais) ---------- */
+function renderRealCompany(intro, body){
+  var rd = state.realData, sec = SECTORS[state.sector];
+  var ativa = rd.situacao==="ATIVA";
+  intro.innerHTML = isManualSource(rd)
+    ? "Dados <strong>informados manualmente por você</strong> (a consulta automática não respondeu neste navegador), registrados em "+esc(rd.consultedAt)+". Confira se estão certos antes de seguir; faturamento e folha entram nas perguntas."
+    : "Dados reais consultados agora na <strong>"+esc(sourceFull(rd))+"</strong> (consulta em "+esc(rd.consultedAt)+"). Confira se é a empresa certa antes de seguir; faturamento e folha não vêm do CNPJ e entram nas perguntas.";
+  var kv = [];
+  if (rd.nomeFantasia && rd.nomeFantasia.toUpperCase()!==rd.razaoSocial.toUpperCase())
+    kv.push(["Nome fantasia", esc(prettyName(rd.nomeFantasia))]);
+  kv.push(["Setor inferido", esc(sec.label)+"<small>"+esc(rd.inferenceReason)+"</small>"]);
+  kv.push(["Município / UF", esc(state.company.city||"Não informado")]);
+  if (rd.dataInicio) kv.push(["Início de atividade", esc(fmtDateBR(rd.dataInicio))]);
+  kv.push(["Porte", esc(porteLabel(rd.porte))]);
+  if (rd.naturezaJuridica) kv.push(["Natureza jurídica", esc(prettyName(rd.naturezaJuridica))]);
+  if (rd.capitalSocial!=null) kv.push(["Capital social", brl(rd.capitalSocial)]);
+  kv.push(["Simples Nacional", esc(simplesText(rd).replace(/\.$/,""))]);
+  var mt = meiText(rd);
+  kv.push(["MEI", mt ? esc(mt.replace(/\.$/,"")) : "Não optante pelo MEI na base consultada"]);
+  kv.push(["IBS/CBS (regime regular)", "Não consta nesta fonte<small>confirme abaixo: dentro do DAS × híbrido</small>"]);
+  kv.push(["Fonte", esc(sourceName(rd))+(isManualSource(rd) ? "" : " — Receita Federal, base mensal")+"<small>"+(isManualSource(rd) ? "registrado em " : "consulta em ")+esc(rd.consultedAt)+"</small>"]);
+  var cnaeItems = '<li><span class="code">'+esc(rd.cnaePrincipal.codigo)+'</span><span>'+esc(rd.cnaePrincipal.descricao)+'</span><span class="tag main">Principal</span></li>' +
+    rd.cnaesSecundarios.map(function(c){
+      return '<li><span class="code">'+esc(c.codigo)+'</span><span>'+esc(c.descricao)+'</span></li>';
+    }).join("");
+  body.innerHTML =
+  '<div class="grid2"><div class="card"><h2>'+esc(prettyName(rd.razaoSocial))+' '+
+    '<span class="tag '+(ativa?"ok":"warn")+'">'+esc(rd.situacao ? prettyName(rd.situacao) : "Situação não informada")+'</span></h2>'+
+  '<p class="sub mono">'+esc(maskCNPJ(state.cnpjDigits))+(rd.matrizFilial ? ' · '+esc(rd.matrizFilial.toLowerCase()) : '')+'</p>'+
+  '<dl class="kv">'+kv.map(function(row){
+      return '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>';
+    }).join("")+'</dl>'+
+  '<p class="source-line">Fonte: <b>'+esc(sourceFull(rd))+'</b>. Dados de sócios (QSA) não são exibidos.</p></div>'+
+  '<div class="card"><h2>Atividades (CNAEs)</h2><p class="sub">O CNAE sugere o enquadramento; quem decide é a atividade efetivamente exercida e o mix de receitas.'+
+    (rd.cnaesSecundarios.length ? ' '+rd.cnaesSecundarios.length+' CNAE(s) secundário(s) na consulta.' : ' Sem CNAEs secundários na consulta.')+'</p>'+
+  '<ul class="cnae-list">'+cnaeItems+'</ul></div></div>'+
+  '<div class="card" style="margin-top:24px"><h2>Setor inferido e confirmações</h2>'+
+  '<p class="sub">Inferimos <strong>'+esc(sec.label)+'</strong> a partir de '+esc(rd.inferenceReason)+'. Corrija se a atividade efetiva for outra — questionário e motor se adaptam. Os números de partida (faturamento, folha, mix) vêm do perfil de exemplo “'+esc(rd.templateLabel)+'” e são ajustados nas perguntas; nenhum deles veio do CNPJ.</p>'+
+  '<div class="lead-grid">'+
+    '<div><label class="f" for="r-sector">Setor / atividade</label><select id="r-sector">'+sectorOptions(state.sector)+'</select>'+
+    '<p class="hint" id="r-anexo-hint"></p></div>'+
+    '<div><label class="f" for="r-ibs">IBS/CBS hoje: dentro do DAS ou regime regular (híbrido)?</label>'+
+    '<select id="r-ibs">'+
+      '<option value="nao-sei"'+(state.ibsRegimeConfirm==="nao-sei"?" selected":"")+'>Não sei / a confirmar</option>'+
+      '<option value="das"'+(state.ibsRegimeConfirm==="das"?" selected":"")+'>Dentro do DAS (sem opção pelo regime regular)</option>'+
+      '<option value="regular"'+(state.ibsRegimeConfirm==="regular"?" selected":"")+'>Regime regular de IBS/CBS (híbrido)</option>'+
+    '</select>'+
+    '<p class="hint">O regime regular de IBS/CBS atual <strong>não vem da consulta cadastral</strong> — é confirmação sua (ou do contador).'+
++'</p></div>'+
+  '</div></div>';
+  function anexoHint(){
+    document.getElementById("r-anexo-hint").textContent =
+      "Enquadramento provável: Anexo "+state.anexoBase+(state.fatorRSubject?" × V conforme o Fator R":"")+
+      " · presunção "+presumptionText(state)+" · tributo local: "+state.localType+
+      (state.mei?" · MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027":"")+". Premissas editáveis, a validar com o contador.";
+  }
+  anexoHint();
+  document.getElementById("r-sector").addEventListener("change", function(e){
+    applySector(e.target.value);
+    anexoHint(); renderTriage(); renderQuestion();
+  });
+  document.getElementById("r-ibs").addEventListener("change", function(e){
+    state.ibsRegimeConfirm = e.target.value;
+    renderTriage();
+  });
+}
+
+/* ---------- Triagem adaptativa ---------- */
+function renderTriage(){
+  var sec = SECTORS[state.sector], items = [];
+  if (state.realData){
+    var rd = state.realData;
+    items.push(["§","Consulta real: o que a fonte diz",
+      "Fonte: <strong>"+esc(sourceFull(rd))+"</strong> ("+(isManualSource(rd)?"registrado em ":"consulta em ")+esc(rd.consultedAt)+"). Situação cadastral: <strong>"+esc(rd.situacao||"não informada")+"</strong>. "+esc(simplesText(rd))+(meiText(rd)?" "+esc(meiText(rd)):"")]);
+    items.push(["?","IBS/CBS regular não vem dessa fonte",
+      "A base cadastral <strong>não informa</strong> se a empresa optou pelo regime regular de IBS/CBS (híbrido). Sua confirmação atual: <strong>"+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+"</strong> — ajuste na tela da empresa. Sem confirmação, o híbrido entra só como cenário comparado."]);
+    if (rd.situacao && rd.situacao!=="ATIVA")
+      items.push(["!","Situação cadastral diferente de ATIVA",
+        "Na base consultada a empresa consta como <strong>"+esc(rd.situacao)+"</strong>. Regularize/confirme a situação antes de qualquer decisão de regime — o diagnóstico segue apenas como simulação."]);
+    if (rd.opcaoSimples===false && !state.mei)
+      items.push(["!","Não optante pelo Simples na base consultada",
+        "O DAS comparado abaixo é <strong>cenário de referência/migração</strong>, não necessariamente o regime atual (provável Presumido/Real, a confirmar). A leitura de regime atual do resultado deve ser ajustada com o contador."]);
+  }
+  if (state.mei){
+    var mei = meiInfo(state);
+    items.push(["◷","MEI: limite por ano e DAS por atividade",
+      "Limite de <b>R$ 81 mil em 2026</b> e <b>R$ 110 mil em 2027</b> (proporcional no ano de abertura). Com o mix atual ("+esc(mei.type)+"), o DAS-MEI de 2026 é <b>"+brl(mei.monthly)+"/mês</b>: INSS de "+brl(RULES.mei.inss2026)+" + ICMS/ISS fixos. Passou do limite, contratou além do permitido ou exerceu atividade não permitida: é <b>desenquadramento</b> — e a retroatividade muda a conta."]);
+    items.push(["!","Atividade permitida e empregados",
+      "Nem toda atividade pode ser MEI. Em 2026, o limite é de <b>um empregado</b> com salário mínimo ou piso da categoria; a LC nº 238/2026 prevê <b>até dois a partir de 2027</b> — confirme regulamentação/alcance antes de contratar o segundo."]);
+  } else if (state.fatorRSubject){
+    items.push(["R","Atividade sujeita ao Fator R",
+      "Neste setor ("+esc(sec.label.toLowerCase())+"), o Simples oscila entre <b>Anexo III e Anexo V</b> conforme o Fator R (folha elegível ÷ receita). O cálculo inclui estimativa editável de <b>13º, FGTS e CPP efetivamente recolhidos</b>, além de salários e pró-labore. Abaixo de <b>28%</b>, a mesma receita pode custar quase o dobro de DAS."]);
+  } else {
+    items.push(["§","Sem Fator R neste setor — anexo "+state.anexoBase,
+      "Para "+esc(sec.label.toLowerCase())+", o enquadramento provável é o <b>Anexo "+state.anexoBase+"</b> e o Fator R <b>não</b> decide o DAS. O que manda aqui é "+(isGoods(state)?"<b>margem, custo da mercadoria/insumo, créditos e ST/monofásico</b>":"<b>margem, folha (CPP fora do Simples) e créditos</b>")+"."]);
+  }
+  if (state.anexoBase==="IV" && !state.mei)
+    items.push(["!","Anexo IV: CPP patronal fora do DAS",
+      "Na construção e demais atividades do Anexo IV, o <b>INSS patronal de 20%</b> sobre a folha é recolhido <b>fora</b> do DAS. Comparar só o DAS com outros regimes engana: o diagnóstico soma os dois."]);
+  if (isHealth(state)){
+    items.push(["÷","Receitas que precisam de segregação",
+      "<b>Exames/diagnóstico</b> não têm o mesmo tratamento que <b>PGR, PCMSO, perícias, treinamentos e consultoria</b> — nem no Presumido, nem na redução de IBS/CBS. Por isso o questionário pede o mix."]);
+    items.push(["?","Equiparação hospitalar e redução de IBS/CBS: hipóteses",
+      "Exames complementares <b>podem</b> ter presunção de 8%/12% no Presumido (sociedade empresária, normas da Anvisa, serviço elegível; consulta simples não entra) e a redução de <b>60%</b> de IBS/CBS depende do serviço/NBS, não só do CNAE. Ambos entram como <b>hipótese a validar</b> — e só neste perfil de saúde."]);
+  }
+  if (isGoods(state))
+    items.push(["÷","ST e monofásico mudam a base",
+      "Parcela da receita com <b>substituição tributária ou tributação monofásica</b> precisa de segregação por produto/NCM. No cenário segregado, o protótipo reduz o <b>ICMS/ISS local</b> dessa parcela e não zera o IBS/CBS regular por premissa genérica."]);
+  if (!state.mei) items.push(["%","Híbrido IBS/CBS: créditos e cliente decidem",
+    "Sair do DAS para o regime regular só compensa se <b>créditos das compras com nota</b> + <b>desconto evitado</b> junto a clientes do regime regular superarem o débito maior. Cliente pessoa física não valoriza crédito; cliente B2B do Presumido/Real, sim."]);
+  else items.push(["%","MEI não usa a opção de híbrido do Simples comum",
+    "O MEI permanece no DAS fixo do SIMEI; a comparação com Simples comum, híbrido, Presumido e Real é referência para desenquadramento/migração, não uma opção semestral do MEI."]);
+  items.push(["!","Ponto de conferência cadastral",
+    state.realData
+      ? "A consulta é deste estabelecimento ("+esc((state.realData.matrizFilial||"matriz/filial").toLowerCase())+" em <b>"+esc(state.company.city)+"</b>). Filiais em outros municípios, <b>"+state.localType+" local</b>, benefícios fiscais e alvará entram como pontos de conferência antes de qualquer decisão."
+      : "Filiais, <b>"+state.localType+" municipal/estadual</b>, benefícios fiscais e situação no Simples entram como pontos de conferência antes de qualquer decisão de regime."]);
+  items.push(["◷","Cronograma com datas, não texto genérico",
+    state.mei
+      ? "SIMEI até <b>29/01/2027</b>, DAS no <b>dia 20</b> e DASN-SIMEI até <b>31/05/2027</b>. O limite sobe para <b>R$ 110 mil em 2027</b>."
+      : "Para 2027, as opções já têm datas fechadas e o cancelamento vai até <b>20/12/2026</b>. A próxima janela do híbrido é <b>01 a 31/03/2027</b>, para o 2º semestre."]);
+  document.getElementById("triage-body").innerHTML = items.map(function(it){
+    return '<article><span class="ic" aria-hidden="true">'+it[0]+'</span><div><h3>'+it[1]+'</h3><p>'+it[2]+'</p></div></article>';
+  }).join("");
+  document.getElementById("triage-calendar").innerHTML =
+    calendarHTML(state, "Cronograma aplicável a este perfil");
+}
+
+/* ================================================================
+   QUESTIONÁRIO ADAPTATIVO
+   ================================================================ */
+var qIndex = 0;
+function moneyField(id, value, suffix){
+  return '<div class="money"><span class="prefix">R$</span><input type="text" inputmode="numeric" id="'+id+
+    '" value="'+Number(value).toLocaleString("pt-BR")+'" aria-label="Valor em reais">'+
+    (suffix?'<span class="suffix">'+suffix+'</span>':"")+'</div>';
+}
+function parseMoney(el){ return Math.max(0, parseInt(String(el.value).replace(/\D/g,""),10)||0); }
+function dontKnow(key, label){
+  return '<label class="checkline" for="dk-'+key+'"><input type="checkbox" id="dk-'+key+'"'+(state.unknown[key]?" checked":"")+'>'+
+    '<span><strong>Não sei</strong> — '+label+'<small>Trabalhamos com premissa de exemplo e reduzimos o grau de confiança, em vez de fingir precisão.</small></span></label>';
+}
+function sliderRow(id, label, value, min, max, step, out, marks, disabled){
+  return '<div class="slider-row"><div class="sl-head"><label for="'+id+'">'+label+'</label><output id="'+id+'-out">'+out+'</output></div>'+
+    '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"'+(disabled?" disabled":"")+'>'+
+    '<div class="range-marks">'+marks+'</div></div>';
+}
+function bindRange(id, fmt){
+  var el=document.getElementById(id), out=document.getElementById(id+"-out");
+  if (el && out) el.addEventListener("input", function(){ out.textContent = fmt(el.value); });
+}
+function bindDK(key, ids){
+  var dk=document.getElementById("dk-"+key);
+  if (!dk) return;
+  dk.addEventListener("change", function(){
+    ids.forEach(function(id){ var el=document.getElementById(id); if (el) el.disabled = dk.checked; });
+  });
+}
+function buildQuestions(){
+  var sec = SECTORS[state.sector], goods = isGoods(state);
+  return [
+  { title:"Qual é o setor e o tipo principal de receita?",
+    sub:"Isso define anexo provável, se o Fator R se aplica, a presunção no Presumido e quais perguntas vêm a seguir. Pré-preenchido pelo perfil — ajuste se preciso.",
+    render:function(){
+      return '<label class="f">Setor / atividade</label><div class="pills" role="group" aria-label="Setor">'+
+        Object.keys(SECTORS).map(function(k){
+          return '<button type="button" class="pill" data-sector="'+k+'" aria-pressed="'+(state.sector===k)+'">'+esc(SECTORS[k].label)+'</button>';
+        }).join("")+'</div>'+
+        '<div style="height:18px"></div><label class="f">Tipo principal de receita</label><div class="pills" role="group" aria-label="Tipo de receita">'+
+        REVENUE_TYPES.map(function(r){
+          return '<button type="button" class="pill" data-revtype="'+r[0]+'" aria-pressed="'+(state.revenueType===r[0])+'">'+r[1]+'</button>';
+        }).join("")+'</div>'+
+        '<p class="hint" id="q-sector-hint"></p>';
+    },
+    after:function(){
+      function hint(){
+        var s2 = SECTORS[state.sector];
+        document.getElementById("q-sector-hint").textContent =
+          "Enquadramento provável: Anexo "+state.anexoBase+(state.fatorRSubject?" × V conforme o Fator R":"")+
+          " · presunção "+presumptionText(state)+" · tributo local: "+state.localType+
+          (state.mei?" · MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027":"")+". Premissas editáveis, a validar com o contador.";
+      }
+      hint();
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sector]"), function(b){
+        b.addEventListener("click", function(){
+          applySector(b.getAttribute("data-sector"));
+          Array.prototype.forEach.call(document.querySelectorAll("[data-sector]"), function(x){
+            x.setAttribute("aria-pressed", x===b ? "true":"false");
+          });
+          hint(); renderTriage();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-revtype]"), function(b){
+        b.addEventListener("click", function(){
+          state.revenueType = b.getAttribute("data-revtype");
+          if (state.revenueType==="locacao"){ state.anexoBase="III"; state.fatorRSubject=false; }
+          Array.prototype.forEach.call(document.querySelectorAll("[data-revtype]"), function(x){
+            x.setAttribute("aria-pressed", x===b ? "true":"false");
+          });
+          hint();
+        });
+      });
+    },
+    save:function(){ return true; } },
+  { title:"Qual foi o faturamento aproximado dos últimos 12 meses?",
+    sub:"Receita bruta (RBT12). Define a faixa do Simples"+(state.fatorRSubject?" e o denominador do Fator R":"")+(state.mei?" e se o limite do MEI foi respeitado":"")+". Valor de exemplo editável.",
+    render:function(){ return '<label class="f" for="q-revenue">Faturamento em 12 meses</label>'+moneyField("q-revenue",state.revenue,"/ 12 meses")+
+      '<p class="hint">'+(state.mei?"Limite do MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027 (proporcional no ano de abertura)."
+        :"Faixas do Simples até o limite de R$ 4,8 mi. Acima de R$ 5 mi/ano, o Presumido recebe acréscimo legal nas presunções só sobre o excedente.")+'</p>'; },
+    save:function(){ state.revenue = parseMoney(document.getElementById("q-revenue")); return state.revenue>0 || "Informe um faturamento maior que zero para calcular."; } },
+  { title:"Qual é a folha formal mensal e o pró-labore?",
+    sub:"Salários CLT + autônomos formalizados, e o pró-labore declarado dos sócios. Só entra o que é formal e recolhido — pagamento sem documento não conta"+(state.fatorRSubject?" para o Fator R":"")+".",
+    render:function(){
+      return '<div class="lead-grid"><div><label class="f" for="q-payroll">Folha formal (empregados)</label>'+moneyField("q-payroll",state.payrollMonthly,"/ mês")+'</div>'+
+        '<div><label class="f" for="q-prolabore">Pró-labore declarado</label>'+moneyField("q-prolabore",state.prolabore,"/ mês")+'</div></div>'+
+        '<p class="hint">O cálculo anualiza ×12 e estima 13º (8,33% da folha anual), FGTS (8% s/ salários + 13º) e CPP elegível (20% s/ folha + 13º + pró-labore) para o Fator R — premissas editáveis na sensibilidade. Só entra valor formal e recolhido.'+
+        (state.anexoBase==="IV"?' No Anexo IV, a CPP de 20% sobre essa folha é paga <strong>fora</strong> do DAS.':'')+'</p>';
+    },
+    save:function(){ state.payrollMonthly = parseMoney(document.getElementById("q-payroll"));
+      state.prolabore = parseMoney(document.getElementById("q-prolabore")); return true; } },
+  { title:"Como o faturamento se divide por tipo de receita?",
+    sub: isHealth(state) ? "O mix muda equiparação, redução de IBS/CBS e segregação no Presumido. Cada parcela mostra sua presunção IRPJ/CSLL."
+      : "O mix muda a presunção ponderada do Presumido, a segregação e os créditos. Cada parcela mostra sua presunção IRPJ/CSLL.",
+    render:function(){
+      return sec.mix.map(function(r,i){
+        return '<div class="mixrow"><div class="ml"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+' · presunção '+r[2]+'%/'+r[3]+'%</span></div>'+
+          '<div class="pct"><input type="number" min="0" max="100" step="1" id="mix-'+i+'" value="'+state.mix[i]+
+          '" aria-label="Percentual de '+esc(r[0])+'"><i>%</i></div></div>';
+      }).join("")+'<div class="mix-total" id="mix-total"></div>';
+    },
+    after:function(){
+      function upd(){
+        var t=0; [0,1,2,3].forEach(function(i){ t+=+document.getElementById("mix-"+i).value||0; });
+        var el=document.getElementById("mix-total");
+        el.innerHTML = "<span>Total</span><span>"+t+"%</span>";
+        el.classList.toggle("bad", t!==100);
+      }
+      [0,1,2,3].forEach(function(i){ document.getElementById("mix-"+i).addEventListener("input",upd); });
+      upd();
+    },
+    save:function(){
+      var t=0, m=[0,0,0,0];
+      [0,1,2,3].forEach(function(i){ m[i]=Math.max(0,+document.getElementById("mix-"+i).value||0); t+=m[i]; });
+      if (t!==100) return "Os percentuais precisam somar 100% (agora somam "+t+"%).";
+      state.mix=m; return true;
+    } },
+  { title: goods ? "Qual é o custo da mercadoria/insumo e quanto compra com nota?"
+                 : "Quanto a empresa compra por mês com nota?",
+    sub: goods ? "CMV sobre a receita e compras creditáveis são as variáveis que mais mexem com margem, Presumido/Real e créditos do híbrido."
+               : "Fornecedores e prestadores PJ com documento: é a base dos créditos de IBS/CBS no híbrido. Compra sem nota não gera crédito.",
+    render:function(){
+      return sliderRow("q-cmv", goods?"Custo da mercadoria/insumo (CMV)":"Custo direto / insumos", state.cmvPct, 0, 90, 1,
+          state.cmvPct+"% da receita", "<span>0%</span><span>90% da receita</span>")+
+        '<label class="f" for="q-purchases">Compras mensais com nota (creditáveis)</label>'+
+        moneyField("q-purchases",state.purchasesMonthly,"/ mês")+
+        '<p class="hint">Crédito estimado: compras × alíquota regular de referência × 70% de aproveitamento (premissa editável no resultado).</p>'+
+        dontKnow("purchases","mantenho o valor de exemplo como premissa.");
+    },
+    after:function(){ bindRange("q-cmv",function(v){return v+"% da receita";}); bindDK("purchases",["q-purchases"]); },
+    save:function(){ state.cmvPct = +document.getElementById("q-cmv").value;
+      state.unknown.purchases = document.getElementById("dk-purchases").checked;
+      if (!state.unknown.purchases) state.purchasesMonthly = parseMoney(document.getElementById("q-purchases")); return true; } },
+  { title:"Qual percentual das vendas é para empresas (B2B)?",
+    sub:"Cliente empresa do regime regular valoriza o crédito de IBS/CBS que você transfere. Cliente pessoa física, não.",
+    render:function(){
+      return sliderRow("q-b2b","Vendas para empresas",state.b2b,0,100,5,state.b2b+"%",
+          "<span>0% (só PF)</span><span>100% (só empresas)</span>", state.unknown.b2b)+
+        dontKnow("b2b","uso uma premissa intermediária.");
+    },
+    after:function(){ bindRange("q-b2b",function(v){return v+"%";}); bindDK("b2b",["q-b2b"]); },
+    save:function(){ state.unknown.b2b = document.getElementById("dk-b2b").checked;
+      if (!state.unknown.b2b) state.b2b = +document.getElementById("q-b2b").value; return true; } },
+  { title:"Desses clientes empresas, quantos são do Presumido/Real ou do regime regular de IBS/CBS?",
+    sub:"São eles que aproveitam crédito cheio — e podem pedir desconto se o seu crédito (no DAS) for pequeno.",
+    render:function(){
+      var opts=[["poucos","Poucos"],["metade","Cerca de metade"],["maioria","A maioria"],["naoSei","Não sei"]];
+      return '<div class="pills" role="group" aria-label="Perfil tributário dos clientes">'+opts.map(function(o){
+        return '<button type="button" class="pill" data-clientprofile="'+o[0]+'" aria-pressed="'+(state.clientProfile===o[0])+'">'+o[1]+'</button>';
+      }).join("")+'</div><p class="hint">“Não sei” entra como premissa intermediária e reduz a confiança.</p>';
+    },
+    after:function(){
+      Array.prototype.forEach.call(document.querySelectorAll("[data-clientprofile]"), function(b){
+        b.addEventListener("click", function(){
+          state.clientProfile = b.getAttribute("data-clientprofile");
+          Array.prototype.forEach.call(document.querySelectorAll("[data-clientprofile]"), function(x){
+            x.setAttribute("aria-pressed", x===b ? "true":"false");
+          });
+        });
+      });
+    },
+    save:function(){ state.unknown.clientProfile = state.clientProfile==="naoSei"; return true; } },
+  { title: goods ? "Quanto da receita é ST/monofásico? E o tributo local?"
+                 : "Há exportação? E qual é o "+state.localType+" predominante?",
+    sub: goods ? "Receita com substituição tributária ou monofásica já teve tributo recolhido na cadeia e precisa de segregação. O "+state.localType+" é premissa editável."
+               : "Exportação tem tratamento próprio (imunidade/isenções a validar) e o "+state.localType+" varia por município/estado — premissa editável.",
+    render:function(){
+      var html = "";
+      if (goods) html += sliderRow("q-st","Receita com ST / monofásico",state.stPct,0,100,1,state.stPct+"%",
+          "<span>0%</span><span>100% da receita</span>");
+      html += sliderRow("q-export","Receita de exportação",state.exportPct,0,100,1,state.exportPct+"%",
+          "<span>0%</span><span>100% da receita</span>");
+      html += '<div style="max-width:340px"><label class="f" for="q-local">'+state.localType+' efetivo predominante (premissa)</label>'+
+        '<div class="money"><input type="number" id="q-local" min="0" max="25" step="0.1" value="'+state.localRate+'" inputmode="decimal"><span class="suffix">% s/ receita</span></div>'+
+        '<p class="hint">Confira a alíquota/benefício real do seu município/estado — benefício fiscal muda a conclusão e reduz a confiança até ser validado.</p></div>';
+      return html;
+    },
+    after:function(){ bindRange("q-st",function(v){return v+"%";}); bindRange("q-export",function(v){return v+"%";}); },
+    save:function(){
+      if (document.getElementById("q-st")) state.stPct = +document.getElementById("q-st").value;
+      state.exportPct = +document.getElementById("q-export").value;
+      state.localRate = Math.max(0, Math.min(25, +document.getElementById("q-local").value||0));
+      return true;
+    } },
+  { title:"Qual é a margem operacional aproximada?",
+    sub:"Antes dos tributos sobre receita e folha. Alimenta o teste de viabilidade do Lucro Real — margem baixa ou prejuízo mudam o jogo.",
+    render:function(){
+      return sliderRow("q-margin","Margem operacional",state.margin,-10,60,1,state.margin+"%",
+          "<span>prejuízo</span><span>60%</span>", state.unknown.margin)+
+        dontKnow("margin","uso a margem do perfil como premissa.");
+    },
+    after:function(){ bindRange("q-margin",function(v){return v+"%";}); bindDK("margin",["q-margin"]); },
+    save:function(){ state.unknown.margin = document.getElementById("dk-margin").checked;
+      if (!state.unknown.margin) state.margin = +document.getElementById("q-margin").value; return true; } },
+  { title:"Como receita e folha devem crescer nos próximos 12 meses?",
+    sub: state.fatorRSubject ? "Projeta o Fator R: se a receita crescer sem a folha acompanhar, o Anexo III pode escapar."
+      : (state.mei ? "Projeta se o limite do MEI será estourado — e quando planejar o desenquadramento."
+                   : "Projeta faixa do Simples e proximidade do limite de R$ 4,8 mi."),
+    render:function(){
+      return sliderRow("q-growth-rev","Crescimento da receita",state.growthRevenue,-20,100,1,state.growthRevenue+"%",
+          "<span>−20%</span><span>+100%</span>", state.unknown.growth)+
+        sliderRow("q-growth-pay","Crescimento da folha formal",state.growthPayroll,-20,100,1,state.growthPayroll+"%",
+          "<span>−20%</span><span>+100%</span>", state.unknown.growth)+
+        dontKnow("growth","projeto sem crescimento e sinalizo a incerteza.");
+    },
+    after:function(){ bindRange("q-growth-rev",function(v){return v+"%";});
+      bindRange("q-growth-pay",function(v){return v+"%";});
+      bindDK("growth",["q-growth-rev","q-growth-pay"]); },
+    save:function(){ state.unknown.growth = document.getElementById("dk-growth").checked;
+      if (!state.unknown.growth){
+        state.growthRevenue = +document.getElementById("q-growth-rev").value;
+        state.growthPayroll = +document.getElementById("q-growth-pay").value;
+      } else { state.growthRevenue = 0; state.growthPayroll = 0; }
+      return true; } }
+  ];
+}
+function renderQuestion(){
+  var qs = buildQuestions(), total = qs.length;
+  if (qIndex >= total) qIndex = total-1;
+  var q = qs[qIndex];
+  document.getElementById("q-count").textContent = "Pergunta "+(qIndex+1)+" de "+total;
+  document.getElementById("q-progress").style.width = ((qIndex+1)/total*100)+"%";
+  document.getElementById("q-progressbar").setAttribute("aria-valuemax", total);
+  document.getElementById("q-progressbar").setAttribute("aria-valuenow", qIndex+1);
+  document.getElementById("q-body").innerHTML =
+    '<p class="eyebrow">Pergunta '+(qIndex+1)+' de '+total+' · '+esc(SECTORS[state.sector].label)+'</p><h2 tabindex="-1" id="q-title">'+q.title+'</h2>'+
+    '<p class="sub">'+q.sub+'</p>'+q.render();
+  document.getElementById("q-err").classList.remove("show");
+  document.getElementById("q-back").textContent = qIndex===0 ? "← Triagem" : "← Voltar";
+  document.getElementById("q-next").textContent = qIndex===total-1 ? "Ver diagnóstico →" : "Continuar →";
+  if (q.after) q.after();
+  Array.prototype.forEach.call(document.querySelectorAll("#q-body .money input[type=text]"), function(inp){
+    inp.addEventListener("input", function(){
+      var d = inp.value.replace(/\D/g,"");
+      inp.value = d ? Number(d).toLocaleString("pt-BR") : "";
+    });
+  });
+}
+document.getElementById("q-back").addEventListener("click", function(){
+  if (qIndex===0){ go("triage"); return; }
+  qIndex--; renderQuestion();
+  document.getElementById("q-title").focus({preventScroll:true});
+});
+document.getElementById("q-next").addEventListener("click", function(){
+  var qs = buildQuestions();
+  var res = qs[qIndex].save();
+  if (res!==true){
+    var err=document.getElementById("q-err"); err.textContent=res; err.classList.add("show"); return;
+  }
+  if (qIndex<qs.length-1){ qIndex++; renderQuestion(); document.getElementById("q-title").focus({preventScroll:true}); }
+  else go("result");
+});
+
+/* ================================================================
+   RESULTADO ADAPTATIVO
+   ================================================================ */
+function effectiveState(){
+  var s = JSON.parse(JSON.stringify(state));
+  if (sens){
+    s.revenue=sens.revenue;
+    s.payrollMonthly=sens.payrollMonthly;
+    s.prolabore=sens.prolabore;
+    s.mix=sens.mix; s.localRate=sens.localRate;
+    s.transitionYear=sens.transitionYear;
+    s.ibsShareDAS=sens.ibsShareDAS; s.regularRate=sens.regularRate;
+    s.thirteenthPct=sens.thirteenthPct; s.fgtsPct=sens.fgtsPct;
+    s.fatorRCppPct=sens.fatorRCppPct;
+  }
+  return s;
+}
+function initResult(){
+  sens = { revenue:state.revenue, payrollMonthly:state.payrollMonthly,
+           prolabore:state.prolabore, mix:state.mix.slice(), localRate:state.localRate,
+           transitionYear:state.transitionYear||2027,
+           ibsShareDAS:state.ibsShareDAS, regularRate:state.regularRate,
+           thirteenthPct:state.thirteenthPct, fgtsPct:state.fgtsPct,
+           fatorRCppPct:state.fatorRCppPct };
+  syncSensitivityUI();
+  renderResult();
+}
+function syncSensitivityUI(){
+  var r=document.getElementById("s-revenue"), p=document.getElementById("s-payroll"),
+      pro=document.getElementById("s-prolabore"), e=document.getElementById("s-exams");
+  r.value = Math.min(8000000, Math.max(12000, sens.revenue));
+  p.value = Math.min(150000, sens.payrollMonthly);
+  pro.value = Math.min(80000, sens.prolabore);
+  e.value = sens.mix[0];
+  document.getElementById("s-exams-label").textContent =
+    "Parcela de "+SECTORS[state.sector].mix[0][0].toLowerCase()+" no faturamento";
+  document.getElementById("s-local-label").textContent = state.localType+" predominante (premissa editável)";
+  document.getElementById("s-phase").value = String(sens.transitionYear);
+  document.getElementById("s-phase-hint").textContent =
+    RULES.transition[sens.transitionYear].note+" Trocar o ano reajusta alíquota regular e parcela do DAS; depois, edite livremente.";
+  document.getElementById("s-iss").value = sens.localRate;
+  document.getElementById("s-ibsshare").value = Math.round(sens.ibsShareDAS*10)/10;
+  document.getElementById("s-regular").value = sens.regularRate;
+  document.getElementById("s-thirteenth").value = Math.round(sens.thirteenthPct*100)/100;
+  document.getElementById("s-fgts").value = sens.fgtsPct;
+  document.getElementById("s-fatorr-cpp").value = sens.fatorRCppPct;
+  document.getElementById("s-revenue-out").textContent = brl(sens.revenue);
+  document.getElementById("s-payroll-out").textContent = brl(sens.payrollMonthly)+"/mês";
+  document.getElementById("s-prolabore-out").textContent = brl(sens.prolabore)+"/mês";
+  document.getElementById("s-exams-out").textContent = sens.mix[0]+"%";
+}
+["s-revenue","s-payroll","s-prolabore","s-exams","s-phase","s-iss","s-ibsshare","s-regular",
+ "s-thirteenth","s-fgts","s-fatorr-cpp"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    if (!sens) return;
+    if (id==="s-revenue") sens.revenue = +this.value;
+    if (id==="s-payroll") sens.payrollMonthly = +this.value;
+    if (id==="s-prolabore") sens.prolabore = +this.value;
+    if (id==="s-phase"){
+      sens.transitionYear = +this.value;
+      var phase = RULES.transition[sens.transitionYear];
+      sens.regularRate = phase.regularRate;
+      sens.ibsShareDAS = Math.min(60, (state.ibsShare2027||state.ibsShareDAS)*phase.dasShareFactor);
+    }
+    if (id==="s-iss") sens.localRate = Math.max(0, Math.min(25, +this.value||0));
+    if (id==="s-ibsshare") sens.ibsShareDAS = Math.max(0, Math.min(60, +this.value||0));
+    if (id==="s-regular") sens.regularRate = Math.max(0, Math.min(40, +this.value||0));
+    if (id==="s-thirteenth") sens.thirteenthPct = Math.max(0, Math.min(20, +this.value||0));
+    if (id==="s-fgts") sens.fgtsPct = Math.max(0, Math.min(20, +this.value||0));
+    if (id==="s-fatorr-cpp") sens.fatorRCppPct = Math.max(0, Math.min(40, +this.value||0));
+    if (id==="s-exams"){
+      var main = +this.value, rest = 100-main, old = sens.mix;
+      var oldRest = old[1]+old[2]+old[3];
+      if (oldRest>0){
+        sens.mix = [main, Math.round(old[1]/oldRest*rest), Math.round(old[2]/oldRest*rest), 0];
+        sens.mix[3] = 100 - sens.mix[0] - sens.mix[1] - sens.mix[2];
+      } else sens.mix = [main, rest, 0, 0];
+    }
+    syncSensitivityUI(); renderResult();
+  });
+});
+document.getElementById("s-reset").addEventListener("click", function(){ initResult(); });
+function renderResult(){
+  var s = effectiveState(), r = compute(s);
+  var current = r.scenarios[0];
+  var confLabel = ["","Baixa","Média","Alta"][r.confScore];
+  var confDots = [1,2,3].map(function(i){ return '<i class="'+(i<=r.confScore?"on":"")+'"></i>'; }).join("");
+  var saving = current.total - r.best.total;
+  var overSimples = r.rev > RULES.simplesLimite, overMEI = s.mei && r.rev > r.mei.limit2026,
+      overMEI2027 = s.mei && r.rev > r.mei.limit2027;
+
+  var verdictTitle, verdictSub, ecoLabel, ecoValue, ecoSub;
+  if (overMEI){
+    verdictTitle = overMEI2027
+      ? "MEI provavelmente desenquadrado — planeje a migração para o Simples"
+      : "MEI estourou 2026, mas cabe no limite de 2027 — regularize antes de decidir";
+    verdictSub = "A receita informada ("+brl(r.rev)+") passa do limite de <strong>R$ 81 mil em 2026</strong>"+
+      (overMEI2027 ? " e também do limite de <strong>R$ 110 mil em 2027</strong>." :
+                     ", embora fique dentro do limite de <strong>R$ 110 mil em 2027</strong>.")+
+      " O efeito retroativo depende do excesso e do momento da comunicação — valide com o contador antes de continuar emitindo como MEI.";
+    ecoLabel = "Excesso sobre o limite de 2026"; ecoValue = brl(r.rev - r.mei.limit2026)+"/ano";
+    ecoSub = "DAS-MEI 2026 ("+r.mei.type+"): "+brl(r.mei.monthly)+"/mês";
+  } else if (s.mei){
+    verdictTitle = "MEI provavelmente adequado — dentro do limite, DAS fixo imbatível";
+    verdictSub = "Com receita de "+brl(r.rev)+" (limites de <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>), o DAS-MEI de "+brl(r.mei.monthly)+"/mês para "+r.mei.type+" é menor que qualquer cenário do Simples comum abaixo. Projeção com o crescimento informado: "+brl(r.revProj)+".";
+    ecoLabel = "Vantagem do DAS fixo vs. Simples comum";
+    ecoValue = brl(Math.max(0,r.dasAtual - r.meiAnual))+"/ano";
+    ecoSub = "vs. Simples comum Anexo "+r.anexoAtual+" de "+brl(r.dasAtual)+"/ano (referência de desenquadramento)";
+  } else if (overSimples){
+    verdictTitle = "Fora do Simples Nacional — compare Presumido e Real";
+    verdictSub = "A receita passa do limite de <strong>R$ 4,8 mi</strong>: o DAS abaixo é só referência de faixa, não opção vigente. A decisão real é entre Presumido e Real, com apuração completa.";
+    ecoLabel = "Melhor alternativa fora do Simples";
+    var fora = r.scenarios.filter(function(x){return x.id==="pres"||x.id==="presSeg"||x.id==="real";})
+                          .sort(function(a,b){return a.total-b.total;})[0];
+    ecoValue = brl(fora.total)+"/ano"; ecoSub = fora.name.toLowerCase();
+  } else if (r.best.id==="das"){
+    verdictTitle = "Regime provavelmente adequado: Simples Nacional, Anexo "+r.anexoAtual;
+    verdictSub = "Com a receita, a folha formal e o mix informados, o DAS integral"+(r.cppForaDAS?" (com a CPP fora do DAS somada)":"")+" é o cenário mais barato entre os comparados. O risco principal não é trocar de regime — é "+
+      (s.fatorRSubject ? (r.anexoAtual==="III" ? "perder o Anexo III se o Fator R cair abaixo de 28%." : "continuar no Anexo V sem folha formal suficiente para o Anexo III.")
+        : (s.mei ? "estourar o limite do MEI sem planejar o desenquadramento."
+                 : "a margem/compras mudarem a ponto de Presumido, Real ou híbrido passarem na frente."));
+    ecoLabel = "Vantagem sobre o 2º cenário";
+    ecoValue = brl(r.second.total - current.total)+"/ano";
+    ecoSub = "vs. "+r.second.name.toLowerCase();
+  } else if (saving > current.total*0.03){
+    verdictTitle = "Regime provavelmente inadequado — há alternativa mais barata a investigar";
+    verdictSub = "O cenário mais barato na simulação é <strong>"+esc(r.best.name)+"</strong>. Antes de decidir, valide as hipóteses marcadas (presunção, créditos, "+s.localType+", segregações) com o contador: parte da diferença pode depender de interpretação.";
+    ecoLabel = "Economia potencial estimada";
+    ecoValue = brl(saving)+"/ano";
+    ecoSub = "vs. DAS atual de "+brl(current.total)+"/ano";
+  } else {
+    verdictTitle = "Inconclusivo sem dados adicionais — cenários muito próximos";
+    verdictSub = "A diferença entre o DAS atual e a melhor alternativa é pequena diante das premissas. Aqui, precisão falsa seria pior que a dúvida: o próximo passo é apurar documentos reais com o contador.";
+    ecoLabel = "Diferença para a melhor alternativa";
+    ecoValue = brl(Math.abs(saving))+"/ano";
+    ecoSub = "dentro da margem das premissas";
+  }
+
+  var decisiva, decisivaSub;
+  if (s.fatorRSubject){
+    decisiva = "Fator R "+pct(r.fatorR,1);
+    decisivaSub = "limiar de 28% entre Anexo III e V · diferença de "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano entre anexos";
+  } else if (isGoods(s)){
+    decisiva = "Margem "+s.margin+"% · CMV "+s.cmvPct+"%";
+    decisivaSub = "custo da mercadoria, créditos das compras"+(s.stPct?" e segregação ST/monofásico ("+s.stPct+"%)":"")+" decidem — Fator R não se aplica";
+  } else if (r.anexoAtual==="IV"){
+    decisiva = "CPP fora do DAS: "+brl(r.cpp)+"/ano";
+    decisivaSub = "folha formal de "+brl(r.folhaMes)+"/mês define o custo real do Anexo IV";
+  } else if (s.mei){
+    decisiva = "Receita vs. R$ 81 mil / R$ 110 mil";
+    decisivaSub = "DAS-MEI "+brl(r.mei.monthly)+"/mês ("+r.mei.type+") · projeção: "+brl(r.revProj);
+  } else {
+    decisiva = "Margem "+s.margin+"% · créditos";
+    decisivaSub = "compras com nota de "+brl(s.purchasesMonthly)+"/mês e perfil dos clientes decidem o híbrido";
+  }
+
+  var scenCards = r.scenarios.map(function(sc){
+    var delta = sc.total - current.total;
+    var dCls = sc.current ? "flat" : (delta < -1 ? "down" : (delta > 1 ? "up" : "flat"));
+    var dTxt = sc.current ? "Seu cenário atual de referência"
+      : (delta < -1 ? "− "+brl(-delta)+"/ano vs. atual" : (delta > 1 ? "+ "+brl(delta)+"/ano vs. atual" : "≈ igual ao atual"));
+    return '<article class="scen'+(sc.isBest?" best":"")+(sc.current?" current":"")+'">'+
+      '<div class="flags">'+(sc.current?'<span class="tag">Atual</span>':"")+(sc.isBest?'<span class="tag best-tag">Menor custo</span>':"")+'</div>'+
+      '<h3>'+esc(sc.name)+'</h3>'+
+      '<p class="amount">'+brl(sc.total)+' <small>/ ano</small></p>'+
+      '<p class="per">'+brl(sc.total/12)+'/mês · '+pct(r.rev?sc.total/r.rev:0,1)+' da receita</p>'+
+      '<p class="delta '+dCls+'">'+dTxt+'</p>'+
+      '<ul>'+sc.lines.map(function(l){ return '<li><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></li>'; }).join("")+'</ul>'+
+      (sc.caveat?'<p class="caveat">'+esc(sc.caveat)+'</p>':"")+'</article>';
+  }).join("");
+
+  var maxTotal = Math.max.apply(null, r.scenarios.map(function(x){return x.total;})) || 1;
+  var bars = r.scenarios.map(function(sc){
+    return '<div class="bar-row"><span class="bl">'+esc(sc.name)+'</span>'+
+      '<div class="bar-track"><div class="bar-fill'+(sc.isBest?" best":(sc.current?" current":""))+'" style="width:'+Math.max(2,sc.total/maxTotal*100)+'%"></div></div>'+
+      '<span class="bv">'+brl(sc.total)+'</span></div>';
+  }).join("");
+
+  /* cartão da variável decisiva */
+  var decisiveCard;
+  if (s.fatorRSubject){
+    var fatorPct = Math.min(60, r.fatorR*100);
+    var distFolha = r.folhaElegivel - r.folhaMinima28;
+    var fatorTxt = r.fatorR>=0.28
+      ? "Acima do limiar: a folha elegível supera o mínimo de 28% em <strong>"+brl(distFolha)+"/ano</strong>. Se a receita crescer sem a folha acompanhar, essa folga some."
+      : "Abaixo do limiar: faltam <strong>"+brl(-distFolha)+"/ano</strong> de folha elegível para alcançar 28% — só vale se for folha real e recolhida, nunca pagamento sem documento.";
+    decisiveCard = '<div class="card"><h2>Fator R: onde você está</h2>'+
+      '<p class="big-num">'+pct(r.fatorR,2)+'</p>'+
+      '<div class="meter"><div class="meter-track"><span class="thresh"></span><span class="dot" style="left:'+(fatorPct/60*100)+'%"></span></div>'+
+      '<div class="meter-labels"><span style="position:absolute;left:0">0%</span><span class="t28">28% · limiar III/V</span><span style="position:absolute;right:0">60%</span></div></div>'+
+      '<p style="color:var(--muted);font-size:.95rem">'+fatorTxt+'</p>'+
+      '<div class="statline"><span>Salários de empregados (12m)</span><b>'+brl(r.payroll.employeesAnnual)+'</b></div>'+
+      '<div class="statline"><span>Pró-labore declarado (12m)</span><b>'+brl(r.payroll.prolaboreAnnual)+'</b></div>'+
+      '<div class="statline"><span>13º estimado ('+fmtNum(s.thirteenthPct)+'% da folha anual)</span><b>'+brl(r.payroll.thirteenth)+'</b></div>'+
+      '<div class="statline"><span>FGTS elegível estimado ('+fmtNum(s.fgtsPct)+'%)</span><b>'+brl(r.payroll.fgts)+'</b></div>'+
+      '<div class="statline"><span>CPP elegível estimada ('+fmtNum(s.fatorRCppPct)+'%)</span><b>'+brl(r.payroll.cppEligible)+'</b></div>'+
+      '<div class="statline"><span>Folha elegível total</span><b>'+brl(r.folhaElegivel)+'</b></div>'+
+      '<div class="statline"><span>Folha elegível mínima p/ 28%</span><b>'+brl(r.folhaMinima28)+'</b></div>'+
+      '<div class="statline"><span>Base mensal equivalente p/ 28%</span><b>'+brl(r.folhaBaseMinima28/12)+'/mês</b></div>'+
+      '<div class="statline"><span>DAS Anexo '+r.anexoAtual+' ('+pct(r.eff.rate)+' · faixa '+r.eff.faixa+')</span><b>'+brl(r.dasBase)+'/ano</b></div>'+
+      (r.outro?'<div class="statline"><span>DAS Anexo '+r.outro.anexo+' ('+pct(r.outro.eff.rate)+')</span><b>'+brl(r.outro.total)+'/ano</b></div>':"")+
+      '<div class="statline"><span>Fator R projetado (crescimento informado)</span><b>'+pct(r.fatorRProj,1)+'</b></div>'+
+      '<div class="formula">Fator R = (salários + pró-labore + 13º + FGTS + CPP recolhidos) ÷ receita 12m<br>Alíq. efetiva = (RBT12 × nominal − parcela) ÷ RBT12</div></div>';
+  } else {
+    decisiveCard = '<div class="card"><h2>Variáveis decisivas do setor</h2>'+
+      '<p style="color:var(--muted);font-size:.95rem;margin-top:0">Sem Fator R neste setor: o que decide é margem, custo, créditos'+(s.stPct?", segregação ST/monofásico":"")+' e o peso da folha fora do Simples.</p>'+
+      '<div class="statline"><span>Anexo / alíquota efetiva do DAS</span><b>'+r.anexoAtual+' · '+pct(r.eff.rate)+' (faixa '+r.eff.faixa+')</b></div>'+
+      '<div class="statline"><span>Margem operacional declarada</span><b>'+s.margin+'%</b></div>'+
+      '<div class="statline"><span>'+(isGoods(s)?"Custo da mercadoria/insumo (CMV)":"Custo direto / insumos")+'</span><b>'+s.cmvPct+'% da receita</b></div>'+
+      '<div class="statline"><span>Compras com nota (base de créditos)</span><b>'+brl(s.purchasesMonthly)+'/mês</b></div>'+
+      (s.stPct?'<div class="statline"><span>Receita ST/monofásica a segregar</span><b>'+s.stPct+'%</b></div>':"")+
+      (s.exportPct?'<div class="statline"><span>Receita de exportação</span><b>'+s.exportPct+'%</b></div>':"")+
+      '<div class="statline"><span>CPP 20% s/ folha (Presumido/Real'+(r.cppForaDAS?" e Anexo IV":"")+')</span><b>'+brl(r.cpp)+'/ano</b></div>'+
+      '<div class="statline"><span>Receita projetada em 12 meses</span><b>'+brl(r.revProj)+'</b></div>'+
+      '<div class="formula">Alíq. efetiva = (RBT12 × nominal − parcela) ÷ RBT12<br>Tabelas completas dos Anexos I a V no motor</div></div>';
+  }
+
+  var hibridoVerdict = r.hibrido < r.dasAtual
+    ? "Nas premissas atuais, o híbrido sai <strong>"+brl(r.dasAtual-r.hibrido)+"/ano mais barato</strong> que o DAS integral do Simples comum, já contando os créditos estimados."
+    : "Nas premissas atuais, o híbrido custa <strong>"+brl(r.hibrido-r.dasAtual)+"/ano a mais</strong> que o DAS integral do Simples comum. Ele só venceria se créditos nas compras + desconto evitado junto aos clientes superassem esse valor (e o custo extra de conformidade).";
+
+  var risks = [];
+  if (s.fatorRSubject){
+    if (r.anexoAtual==="III" && r.fatorRProj<0.28)
+      risks.push(["!","Risco de cair para o Anexo V","Com o crescimento informado, o Fator R projetado é "+pct(r.fatorRProj,1)+" — abaixo de 28%. Na receita atual, cair de anexo custaria cerca de "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano."]);
+    else if (r.anexoAtual==="III")
+      risks.push(["✓","Fator R projetado se mantém","Com o crescimento informado, o Fator R projetado é "+pct(r.fatorRProj,1)+". Mesmo assim, monitore mês a mês: a apuração é mensal, não anual.",true]);
+    else
+      risks.push(["!","Anexo V vigente","Fator R de "+pct(r.fatorR,1)+": a receita está no Anexo V. Alcançar o III economizaria "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano de DAS, mas exige folha formal real — compare com o custo de formalizar."]);
+  }
+  if (s.mei)
+    risks.push([overMEI?"!":"◷", overMEI?"Desenquadramento do MEI":"Limite do MEI no horizonte",
+      overMEI ? "Receita acima de R$ 81 mil em 2026: verifique excesso, comunicação e retroatividade. Em 2027 o limite é R$ 110 mil; atividade permitida e empregados também entram na conferência."
+              : "Receita projetada de "+brl(r.revProj)+" com o crescimento informado. Compare com R$ 81 mil em 2026 e R$ 110 mil em 2027 antes de estourar — o efeito retroativo depende do excesso."]);
+  if (r.anexoAtual==="IV")
+    risks.push(["!","CPP fora do DAS no Anexo IV","O DAS de "+brl(r.dasBase)+"/ano não inclui a CPP patronal de "+brl(r.cpp)+"/ano. Qualquer comparação que ignore isso subestima o custo do Simples neste setor."]);
+  if (s.b2b>=50 && (s.clientProfile==="maioria"||s.clientProfile==="metade"))
+    risks.push(["!","Crédito pequeno ao cliente B2B","No DAS integral, o crédito de IBS/CBS transferido é de ~"+brl(r.parcelaDAS)+"/ano; no regime regular seria ~"+brl(r.debitoRegular)+". Clientes do regime regular podem pedir desconto de até parte dessa diferença (potencial estimado: "+brl(r.descontoEvitadoPotencial)+"/ano)."]);
+  if (s.stPct>0)
+    risks.push(["?","Segregação ST/monofásico a validar","Os "+s.stPct+"% de receita ST/monofásica foram tratados como premissa agregada. O cenário segregado reduz só o tributo local; a segregação real é por produto/NCM e pode mudar DAS, Presumido e créditos."]);
+  if (s.exportPct>0)
+    risks.push(["?","Exportação a validar","Os "+s.exportPct+"% de exportação foram retirados da base de IBS/CBS e do tributo local como premissa. Imunidades, créditos acumulados e drawback exigem validação específica."]);
+  if (isHealth(s))
+    risks.push(["?","Equiparação e redução de IBS/CBS a validar","Equiparação hospitalar e redução de 60% dependem do serviço efetivo, de normas da Anvisa e do código NBS — nunca só do CNAE, e nunca generalizadas para outros setores."]);
+  if (state.realData && state.realData.opcaoSimples===false && !s.mei)
+    risks.push(["!","DAS é referência, não regime atual confirmado","Na consulta cadastral a empresa não consta como optante pelo Simples. Trate o DAS como cenário de migração e confirme o regime atual (Presumido/Real) com o contador."]);
+  if (state.realData && state.ibsRegimeConfirm==="nao-sei")
+    risks.push(["?","Regime regular de IBS/CBS não confirmado","A consulta cadastral não traz essa opção. Se a empresa já estiver no híbrido, o cenário atual da comparação muda — confirme antes de decidir."]);
+  if (state.realData && state.ibsRegimeConfirm==="regular")
+    risks.push(["!","Empresa já no regime regular (híbrido), segundo sua confirmação","Nesse caso o cenário híbrido é o atual, e o DAS integral é a alternativa de voltar — leia os deltas ao contrário e valide créditos e prazos de opção/cancelamento."]);
+  if (r.unknownCount)
+    risks.push(["?","Respostas “não sei” ("+r.unknownCount+")","Premissas de exemplo substituíram dados que você não tinha. Cada uma que virar número real aumenta a confiança do diagnóstico."]);
+  risks.push(["§","Informalidade não é variável de otimização","Pagamento sem documento não entra em folha, custo ou crédito. Se existir, o caminho é regularizar com o contador — o diagnóstico apenas sinaliza o risco."]);
+
+  var mixLabels = SECTORS[s.sector].mix;
+  document.getElementById("result-body").innerHTML =
+  '<div class="verdict"><p class="eyebrow">Conclusão em 30 segundos · '+esc(prettyName(state.company.name||"Empresa"))+' · '+esc(SECTORS[s.sector].label)+'</p>'+
+    '<h2>'+verdictTitle+'</h2><p class="v-sub">'+verdictSub+'</p>'+
+    '<div class="verdict-grid">'+
+      '<div class="vstat"><div class="k">'+ecoLabel+'</div><div class="v accent">'+ecoValue+'</div><div class="d">'+ecoSub+'</div></div>'+
+      '<div class="vstat"><div class="k">Variável decisiva</div><div class="v">'+decisiva+'</div><div class="d">'+decisivaSub+'</div></div>'+
+      '<div class="vstat"><div class="k">Grau de confiança</div><div class="v">'+confLabel+'<span class="conf" aria-hidden="true">'+confDots+'</span></div><div class="d">'+esc(r.confWhy.join("; "))+'</div></div>'+
+    '</div></div>'+
+
+  (s.mei || r.rev <= 110000 ?
+    '<div class="card chart-card"><h2>Triagem MEI (rotulada)</h2>'+
+    '<p class="sub">DAS-MEI de 2026 para <strong>'+esc(r.mei.type)+'</strong>: <strong>'+brl(r.mei.monthly)+'/mês</strong> ('+brl(r.meiAnual)+'/ano), composto por INSS de '+brl(RULES.mei.inss2026)+' (5% do salário mínimo de '+brl(RULES.mei.salarioMinimo2026)+') + ICMS/ISS fixos. Limites: <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>; receita informada de '+brl(r.rev)+' e projetada de '+brl(r.revProj)+'.</p>'+
+    '<div class="statline"><span>Situação em 2026</span><b>'+(overMEI?"Acima de R$ 81 mil — desenquadramento a tratar":"Dentro de R$ 81 mil")+'</b></div>'+
+    '<div class="statline"><span>Situação frente a 2027</span><b>'+(overMEI2027?"Acima de R$ 110 mil":"Dentro de R$ 110 mil")+'</b></div>'+
+    '<div class="statline"><span>Conferências</span><b>atividade permitida · empregados · excesso retroativo</b></div></div>' : "")+
+
+  '<div class="scen-grid">'+scenCards+'</div>'+
+
+  '<div class="card chart-card"><h2>Comparação anual dos cenários</h2>'+
+    '<p class="sub">Tributos sobre receita + encargos patronais comparáveis, na mesma base. Custos de conformidade (contabilidade, sistemas) ficam fora e devem ser somados à parte.</p>'+
+    '<div class="bars">'+bars+'</div></div>'+
+
+  '<div class="grid2" style="margin-top:22px">'+ decisiveCard +
+    '<div class="card"><h2>Híbrido '+r.transitionYear+': custo, créditos e cliente</h2>'+
+      '<p style="color:var(--muted);font-size:.95rem;margin-top:0">'+hibridoVerdict+'</p>'+
+      '<div class="statline"><span>Parcela IBS/CBS dentro do DAS (premissa: '+fmtNum(s.ibsShareDAS)+'% do DAS)</span><b>'+brl(r.parcelaDAS)+'</b></div>'+
+      '<div class="statline"><span>Débito no regime regular ('+pct(s.regularRate/100,1)+' de referência'+(isHealth(s)?'; '+pct(r.rateSaude,1)+' s/ saúde elegível':"")+')</span><b>'+brl(r.debitoRegular)+'</b></div>'+
+      '<div class="statline"><span>Créditos estimados das compras com nota</span><b>− '+brl(Math.min(r.creditos,r.debitoRegular))+'</b></div>'+
+      '<div class="statline"><span>Benefício necessário p/ híbrido empatar</span><b>'+brl(Math.max(0,r.beneficioNecessario))+'</b></div>'+
+      '<div class="statline"><span>Crédito extra transferido ao cliente</span><b>+ '+brl(r.creditoExtraCliente)+'</b></div>'+
+      '<div class="statline"><span>Desconto evitado potencial (B2B '+s.b2b+'%)</span><b>até '+brl(r.descontoEvitadoPotencial)+'</b></div>'+
+      '<div class="formula">Híbrido vence se créditos + desconto evitado<br>&gt; benefício necessário + conformidade extra</div>'+
+      '<p class="hint">'+(isHealth(s)
+        ? "Saúde elegível assumida: "+Math.round(r.saudeElegivel*100)+"% da receita (exames + consultas) — a validar por serviço/NBS. "
+        : "Sem redução setorial aplicada: a redução de saúde só entra no perfil elegível. ")+
+        'Parcela do DAS e alíquota regular são premissas editáveis na sensibilidade. Compras com nota: '+brl(s.purchasesMonthly)+'/mês declarados.</p>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="grid2" style="margin-top:22px">'+
+    '<div class="card"><h2>Riscos e inconsistências</h2><ul class="risks">'+
+      risks.map(function(x){ return '<li'+(x[3]?' class="ok"':'')+'><span class="ric" aria-hidden="true">'+x[0]+'</span><div><b>'+esc(x[1])+'.</b> <span>'+esc(x[2])+'</span></div></li>'; }).join("")+
+    '</ul></div>'+
+    '<div class="card"><h2>Premissas usadas</h2>'+
+      '<div class="statline"><span>Setor · anexo provável</span><b>'+esc(SECTORS[s.sector].label)+' · Anexo '+r.anexoAtual+'</b></div>'+
+      (state.realData
+        ? '<div class="statline"><span>Fonte cadastral</span><b>'+esc(sourceName(state.realData))+(isManualSource(state.realData)?'':' · base mensal')+' · '+esc(state.realData.consultedAt)+'</b></div>'+
+          '<div class="statline"><span>Simples na fonte · IBS/CBS confirmado</span><b>'+esc(simplesText(state.realData).replace(/\.$/,""))+' · '+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+'</b></div>'
+        : '<div class="statline"><span>Fonte cadastral</span><b>'+"perfil fictício de exemplo"+'</b></div>')+
+      '<div class="statline"><span>Receita 12 meses (declarada)</span><b>'+brl(r.rev)+'</b></div>'+
+      '<div class="statline"><span>Empregados + pró-labore (mensal)</span><b>'+brl(s.payrollMonthly)+' + '+brl(s.prolabore)+'</b></div>'+
+      '<div class="statline"><span>Encargos Fator R (13º/FGTS/CPP)</span><b>'+fmtNum(s.thirteenthPct)+'% / '+fmtNum(s.fgtsPct)+'% / '+fmtNum(s.fatorRCppPct)+'%</b></div>'+
+      '<div class="statline"><span>Mix: '+esc(mixLabels.map(function(m){return m[0];}).join(" / "))+'</span><b>'+s.mix.join("% / ")+'%</b></div>'+
+      '<div class="statline"><span>'+(isGoods(s)?"CMV":"Custo direto")+' · margem</span><b>'+s.cmvPct+'% · '+s.margin+'%</b></div>'+
+      '<div class="statline"><span>Vendas B2B · perfil dos clientes</span><b>'+s.b2b+'% · '+esc({poucos:"poucos no regular",metade:"metade no regular",maioria:"maioria no regular",naoSei:"não sei"}[s.clientProfile])+'</b></div>'+
+      '<div class="statline"><span>Compras com nota</span><b>'+brl(s.purchasesMonthly)+'/mês</b></div>'+
+      (s.stPct?'<div class="statline"><span>ST/monofásico · exportação</span><b>'+s.stPct+'% · '+s.exportPct+'%</b></div>'
+              :'<div class="statline"><span>Exportação</span><b>'+s.exportPct+'%</b></div>')+
+      '<div class="statline"><span>Crescimento receita / folha</span><b>'+s.growthRevenue+'% / '+s.growthPayroll+'%</b></div>'+
+      '<div class="statline"><span>'+s.localType+' base · fator '+r.transitionYear+'</span><b>'+fmtNum(s.localRate)+'% × '+fmtNum(r.phase.localFactor)+' = '+fmtNum(s.localRate*r.phase.localFactor)+'%</b></div>'+
+      '<div class="statline"><span>Presunção ponderada pelo mix</span><b>'+fmtNum(r.pres.weightedIR)+'% IRPJ · '+fmtNum(r.pres.weightedCSLL)+'% CSLL</b></div>'+
+      '<div class="statline"><span>Presunção efetiva c/ acréscimo &gt; R$ 5 mi</span><b>'+fmtNum(r.pres.effectiveIR)+'% / '+fmtNum(r.pres.effectiveCSLL)+'%</b></div>'+
+      '<div class="statline"><span>CPP</span><b>20% s/ empregados + 13º + pró-labore (sem RAT/terceiros)</b></div>'+
+      '<div class="statline"><span>IBS/CBS '+r.transitionYear+': parcela DAS · regular</span><b>'+fmtNum(s.ibsShareDAS)+'% · '+fmtNum(s.regularRate)+'% (premissas editáveis)</b></div>'+
+      '<p class="hint">Versão das regras: '+RULES.version+'. Fato público × dado declarado × estimativa × ponto a validar estão separados no rodapé.</p>'+
+    '</div>'+
+  '</div>'+
+
+  calendarHTML(s, "Cronograma e transição aplicáveis")+
+  '<div class="card chart-card"><h2>Bases legais por regra</h2>'+
+    '<p class="sub">Artigo, vigência e fonte oficial de cada regra usada no cálculo. Premissas editáveis continuam rotuladas como premissas — não são alíquotas legais.</p>'+
+    legalBasisHTML()+'</div>'+
+  '<div class="card chart-card"><h2>Próximos passos e prazos</h2><ol class="steps">'+
+    '<li><b>Validar com o contador antes de qualquer troca.</b><span>Leve este relatório, o PGDAS-D, a folha e as notas de compra. Presunção, segregações'+(isHealth(s)?", equiparação e NBS":"")+' e '+s.localType+' são os pontos de interpretação.</span></li>'+
+    (s.fatorRSubject
+      ? '<li><b>Monitorar o Fator R mês a mês.</b><span>Alerta quando a folga até 28% ficar menor que um mês de folha — é aí que o Anexo III escapa sem aviso.</span></li>'
+      : s.mei
+        ? '<li><b>Monitorar o limite do MEI mês a mês.</b><span>R$ 81 mil em 2026 e R$ 110 mil em 2027; SIMEI até 29/01/2027 e DASN-SIMEI até 31/05/2027.</span></li>'
+        : '<li><b>Monitorar faixa do Simples e margem.</b><span>Receita projetada de '+brl(r.revProj)+' — mudança de faixa, de CMV ou de compras com nota pode inverter a comparação.</span></li>')+
+    (s.mei
+      ? '<li><b>Não confundir MEI com Simples híbrido.</b><span>A opção semestral pelo regime regular é do Simples comum; no MEI, a decisão é permanecer no SIMEI ou planejar migração/desenquadramento.</span></li>'
+      : '<li><b>Respeitar a janela do híbrido.</b><span>Cancelamento das opções de 2027 até 20/12/2026; próxima opção/renúncia de 01 a 31/03/2027, com efeitos no 2º semestre e cancelamento até 31/05/2027.</span></li>')+
+    '<li><b>Transformar “não sei” em número.</b><span>Compras com nota e perfil tributário dos clientes são os dois dados que mais mudam a conta do híbrido.</span></li>'+
+  '</ol></div>';
+  window.__lastResult = { s:s, r:r, verdictTitle:verdictTitle, confLabel:confLabel };
+}
+
+/* ---------- lead fictício + impressão + download ---------- */
+document.getElementById("form-lead").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name=document.getElementById("lead-name").value.trim(),
+      email=document.getElementById("lead-email").value.trim(),
+      consent=document.getElementById("lead-consent").checked,
+      err=document.getElementById("lead-err"), ok=document.getElementById("lead-ok");
+  ok.classList.remove("show");
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    err.textContent="Informe nome e um e-mail válido para demonstrar a captura."; err.classList.add("show"); return;
+  }
+  if (!consent){
+    err.textContent="Marque o consentimento — sem ele, nenhum contato seria feito."; err.classList.add("show"); return;
+  }
+  err.classList.remove("show");
+  ok.textContent = "Demonstração registrada na tela, "+name.split(" ")[0]+": no produto real, “"+
+    document.getElementById("lead-want").value+"” seria enviado para "+email+
+    " com consentimento registrado. Neste protótipo, nenhum dado saiu do navegador.";
+  ok.classList.add("show");
+});
+document.getElementById("btn-print").addEventListener("click", function(){
+  var note=document.getElementById("print-note");
+  note.hidden=false;
+  note.scrollIntoView({behavior:"smooth", block:"center"});
+});
+document.getElementById("btn-download").addEventListener("click", function(){
+  var d = window.__lastResult; if (!d) return;
+  var lines = [
+    state.realData ? "ENQUADRAÍ · enquadrai.app — DIAGNÓSTICO TRIBUTÁRIO PRELIMINAR (cadastro via "+sourceName(state.realData)+"; números declarados)" : "ENQUADRAÍ · enquadrai.app — DIAGNÓSTICO TRIBUTÁRIO PRELIMINAR (protótipo com dados de exemplo)",
+    "Empresa: "+(state.company.name||"—")+" · Setor: "+SECTORS[d.s.sector].label+
+      (state.cnpjDigits ? " · CNPJ informado: "+maskCNPJ(state.cnpjDigits) : " · perfil fictício de exemplo"),
+    "Regras: "+RULES.version,
+    state.realData
+      ? "Fonte cadastral: "+sourceFull(state.realData)+" ("+(isManualSource(state.realData)?"registrado em ":"consulta em ")+state.realData.consultedAt+"). Situação: "+(state.realData.situacao||"não informada")+". "+simplesText(state.realData)+(meiText(state.realData)?" "+meiText(state.realData):"")+" IBS/CBS confirmado pelo usuário: "+(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+" (não consta na fonte)."
+      : "Fonte cadastral: perfil de exemplo do protótipo (sem consulta real nesta execução).",
+    "",
+    "Veredito: "+d.verdictTitle,
+    "Confiança: "+d.confLabel+" ("+d.r.confWhy.join("; ")+")",
+    "Receita 12m: "+brl(d.r.rev)+" · Empregados: "+brl(d.s.payrollMonthly)+"/mês · Pró-labore: "+brl(d.s.prolabore)+"/mês"+
+      (d.s.fatorRSubject ? " · Fator R: "+pct(d.r.fatorR,2)+" (folha elegível "+brl(d.r.folhaElegivel)+")" : " · Fator R: não se aplica"),
+    "Ano de referência IBS/CBS: "+d.r.transitionYear+" · "+d.r.phase.note,
+    "", "Cenários (custo anual estimado):"
+  ].concat(d.r.scenarios.map(function(sc){ return "- "+sc.name+": "+brl(sc.total)+"/ano"+(sc.current?" (atual)":"")+(sc.isBest?" (menor custo)":""); }))
+  .concat(d.s.mei ? ["- MEI (triagem rotulada): DAS-MEI 2026 "+brl(d.r.mei.monthly)+"/mês ("+d.r.mei.type+") · limites R$ 81 mil em 2026 e R$ 110 mil em 2027"] : [])
+  .concat(["",
+    "Premissas: presunção ponderada "+fmtNum(d.r.pres.weightedIR)+"% IRPJ / "+fmtNum(d.r.pres.weightedCSLL)+"% CSLL ("+presumptionDetailText(d.s)+");",
+    "presunção efetiva "+fmtNum(d.r.pres.effectiveIR)+"%/"+fmtNum(d.r.pres.effectiveCSLL)+"%"+(d.r.excessRevenue>0?" com acréscimo só sobre "+brl(d.r.excessRevenue)+" acima de R$ 5 mi":"")+";",
+    d.s.localType+" base "+fmtNum(d.s.localRate)+"% × fator de transição "+fmtNum(d.r.phase.localFactor)+" (editável); CPP 20% s/ empregados + 13º + pró-labore, sem RAT/terceiros (piso);",
+    "Fator R: 13º "+fmtNum(d.s.thirteenthPct)+"%, FGTS "+fmtNum(d.s.fgtsPct)+"%, CPP elegível "+fmtNum(d.s.fatorRCppPct)+"% (premissas editáveis);",
+    "IBS/CBS "+d.r.transitionYear+": parcela de "+fmtNum(d.s.ibsShareDAS)+"% do DAS e alíquota regular de "+fmtNum(d.s.regularRate)+"% como premissas editáveis;",
+    "segregações (ST/monofásico, exportação"+(isHealth(d.s)?", equiparação, redução de saúde":"")+") a validar.",
+    "",
+    "Cronograma aplicável:"])
+  .concat(calendarEventsFor(d.s).map(function(ev){
+    return "- "+ev.when+" · "+ev.title+" ("+calendarStatus(ev).label+") — "+ev.basis+" · "+ev.url;
+  }))
+  .concat(["", "Transição IBS/CBS: 2026 teste; 2027 CBS + IBS residual; 2029–2032 ICMS/ISS a 90%/80%/70%/60%; 2033 pleno.",
+    "", "Bases legais por regra:"])
+  .concat(RULES.legalBasis.map(function(item){
+    return "- "+item.topic+": "+item.norm+" · Vigência: "+item.validity+" · "+item.url;
+  }))
+  .concat(["",
+    "Validação do motor: "+(window.__enquadraiGoldenTests && window.__enquadraiGoldenTests.passed
+      ? window.__enquadraiGoldenTests.profiles+"/7 perfis e "+window.__enquadraiGoldenTests.checks+" verificações aprovadas."
+      : "verificar golden tests."),
+    "Pagamentos sem documento não entram em folha, custo ou crédito.",
+    "Diagnóstico preliminar — não substitui a validação do contador."]);
+  var blob = new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "enquadrai-diagnostico-resumo.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+
+/* ---------- início ---------- */
+window.__enquadraiGoldenTests = runGoldenTests();
+if (window.console && console.info)
+  console.info("[Enquadraí] Golden tests:", window.__enquadraiGoldenTests);
+document.getElementById("legal-basis-footer").innerHTML = legalBasisHTML();
+document.getElementById("golden-status").innerHTML = window.__enquadraiGoldenTests.passed
+  ? "<b>Validação do motor:</b> 7/7 perfis e "+window.__enquadraiGoldenTests.checks+" verificações aprovadas."
+  : "<b>Validação do motor:</b> falhas nos golden tests — não usar os números sem revisar.";
+renderProfiles(); renderCompany(); renderTriage(); renderQuestion(); renderStepper();
+document.getElementById("screen-landing").classList.add("active");
+</script>
+</body>
+</html>
