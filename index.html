@@ -251,6 +251,81 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 .conf i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
 .conf i.on{background:var(--verdict-accent)}
 
+/* ---------- resultado: comparativo, estratégias e plano ---------- */
+.res-sec{margin-top:40px}
+.res-sec>h2{font-family:"Newsreader",Georgia,serif;font-weight:560;
+  font-size:clamp(1.55rem,3.2vw,2.1rem);line-height:1.14;letter-spacing:-.01em}
+.res-sec>.sub{color:var(--muted);margin:10px 0 0;max-width:48em;line-height:1.65}
+.cmp-card{margin-top:22px;padding:8px 28px 20px}
+@media (max-width:640px){.cmp-card{padding:6px 20px 16px}}
+table.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.cmp th{font-size:.68rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);text-align:right;padding:16px 0 10px;border-bottom:1px solid var(--line-strong)}
+table.cmp th:first-child{text-align:left}
+table.cmp td{padding:15px 0 15px 14px;border-bottom:1px solid var(--line);text-align:right;
+  vertical-align:top;white-space:nowrap}
+table.cmp td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:190px}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp .opt{font-weight:650;color:var(--ink);line-height:1.4}
+table.cmp td>small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;margin-top:2px;line-height:1.45}
+table.cmp .num{font-family:"IBM Plex Mono",monospace;font-size:.92rem;color:var(--ink)}
+table.cmp .num.strong{font-weight:600;font-size:1rem}
+table.cmp .diff{font-weight:650;font-size:.92rem}
+table.cmp .diff small{display:block;font-weight:550;font-size:.8rem;color:var(--muted)}
+table.cmp .diff.less{color:var(--cobalt)}
+table.cmp .diff.more{color:var(--bad)}
+table.cmp .diff.same{color:var(--muted)}
+table.cmp tr.is-current td{background:var(--soft2)}
+table.cmp tr.is-best td{background:var(--soft)}
+table.cmp tr.is-current.is-best td{background:var(--soft)}
+table.cmp tr.is-invalid .opt,table.cmp tr.is-invalid .num{color:var(--muted)}
+table.cmp .flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cmp-note{font-size:.85rem;color:var(--muted);line-height:1.6;margin:14px 0 0}
+@media (max-width:760px){
+  table.cmp thead{display:none}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp tr{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:12px}
+  table.cmp tr.is-current{border-color:var(--cobalt)}
+  table.cmp tr.is-best{border-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+  table.cmp td{border-bottom:1px solid var(--line);padding:8px 0;white-space:normal}
+  table.cmp td:last-child{border-bottom:0;padding-bottom:2px}
+  table.cmp td:first-child{min-width:0;padding-top:2px}
+  table.cmp td[data-label]{display:flex;justify-content:space-between;align-items:baseline;gap:18px;text-align:right}
+  table.cmp td[data-label]::before{content:attr(data-label);font-size:.68rem;font-weight:650;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;flex:none}
+  table.cmp .diff small{display:inline;margin-left:6px}
+}
+.strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+@media (max-width:860px){.strat-grid{grid-template-columns:1fr}}
+.strat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.strat h3{font-size:1.04rem;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+.strat p{color:var(--muted);font-size:.94rem;line-height:1.65;margin:9px 0 0}
+.strat p strong{color:var(--ink);font-weight:640}
+.strat .impact{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.9rem;color:var(--muted);line-height:1.55}
+.strat .impact b{display:block;font-size:1.22rem;font-weight:720;letter-spacing:-.015em;
+  color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25}
+.strat .seals{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.seal{font-size:.7rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.seal.attention{background:var(--warn-bg);color:var(--warn)}
+.plan-card{margin-top:22px}
+ol.plan{list-style:none;margin:6px 0 0;padding:0;counter-reset:plan}
+ol.plan>li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)}
+ol.plan>li:last-child{border-bottom:0;padding-bottom:4px}
+ol.plan>li::before{counter-increment:plan;content:counter(plan);
+  font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.55rem;line-height:1.15;color:var(--accent)}
+ol.plan b{color:var(--ink);font-weight:660;line-height:1.45}
+ol.plan .what{color:var(--muted);font-size:.94rem;line-height:1.65;margin:4px 0 0}
+.plan-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:11px;font-size:.86rem;color:var(--muted)}
+.plan-meta span b{color:var(--ink);font-weight:640}
+.plan-meta .k{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin-right:6px}
+.more-steps{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.more-steps>summary{cursor:pointer;font-weight:660;color:var(--accent);padding:12px 0;list-style:none}
+.more-steps>summary::-webkit-details-marker{display:none}
+.more-steps h3{margin-top:22px;font-size:1.02rem}
+
 /* ---------- cenários ---------- */
 .scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
 @media (max-width:960px){.scen-grid{grid-template-columns:repeat(2,1fr)}}
@@ -495,7 +570,7 @@ footer strong{color:var(--ink);font-weight:630}
   .screen{display:none!important}
   #screen-result.active{display:block!important}
   body{background:#fff}
-  .card,.scen{break-inside:avoid}
+  .card,.scen,.strat,table.cmp tr,ol.plan>li{break-inside:avoid}
   .verdict{background:#fff;color:var(--ink);border:1.5px solid var(--ink);break-inside:avoid}
   .verdict h2{color:var(--ink)} .verdict .v-sub,.verdict .v-sub strong{color:var(--muted)}
   .verdict .eyebrow{color:var(--accent)}
@@ -734,7 +809,7 @@ footer strong{color:var(--ink);font-weight:630}
   <div class="sec-head no-print">
     <p class="eyebrow">Seu resultado</p>
     <h2 id="h-result">Quanto sua empresa pode economizar</h2>
-    <p>Primeiro, a resposta em linguagem simples. A conta completa, com todos os detalhes para você ou seu contador conferirem, fica recolhida mais abaixo.</p>
+    <p>A resposta direta primeiro: o veredito, quanto você paga hoje × quanto ficaria, as estratégias dentro do seu próprio regime e o plano de ação. A conta completa fica recolhida mais abaixo, para você ou seu contador conferirem.</p>
   </div>
 
   <div id="result-body" aria-live="polite"></div>
@@ -1617,6 +1692,18 @@ function runGoldenTests(){
       var c = r.presSeg.components;
       check(p.id+".presSegLinesSum", c.irCsll+c.consumo+c.local+c.cpp, c.total, 0.001);
     }
+    /* tabela comparativa: mesma conta do motor, sem recalcular por fora */
+    var rows = comparisonRows(stateFromProfile(p), r);
+    check(p.id+".cmpRowsCount", rows.length, r.scenarios.length);
+    check(p.id+".cmpCurrentFirstDiff", rows[0].diff, 0, 0.001);
+    check(p.id+".cmpMonthlySum",
+      rows.reduce(function(acc,row){ return acc + row.monthly*12; },0) -
+      rows.reduce(function(acc,row){ return acc + row.total; },0), 0, 0.001);
+    var bestRow = rows.filter(function(row){ return row.isBest; })[0];
+    var minValid = Math.min.apply(null, rows.filter(function(row){ return row.valid; })
+      .map(function(row){ return row.total; }));
+    check(p.id+".cmpBestIsMinValid", bestRow ? bestRow.total : null, minValid, 0.001);
+    check(p.id+".cmpBestEffRate", bestRow ? bestRow.effRate*r.rev : null, minValid, 0.01);
   });
 
   function synthetic(sector, mix, revenue){
@@ -2742,6 +2829,400 @@ function plainDeadlinesHTML(s){
   }).join("")+'</ul>'+
   '<div class="inline-links"><button type="button" class="text-link" data-go="legal">Ver todos os prazos e a base legal</button></div>';
 }
+/* ---------- comparativo, estratégias e plano de ação ---------- */
+function comparisonRows(s, r){
+  var overSimples = r.rev > RULES.simplesLimite;
+  var overMEI = s.mei && r.rev > r.mei.limit2026;
+  function valid(sc){
+    if (overMEI && sc.id==="mei") return false;
+    if (overSimples && (sc.id==="das"||sc.id==="outro"||sc.id==="hibrido"||sc.id==="mei")) return false;
+    return true;
+  }
+  var current = r.scenarios[0];
+  var validSorted = r.scenarios.filter(valid).slice().sort(function(a,b){ return a.total-b.total; });
+  var bestId = validSorted.length ? validSorted[0].id : null;
+  var others = r.scenarios.slice(1).slice().sort(function(a,b){ return a.total-b.total; });
+  return [current].concat(others).map(function(sc){
+    var diff = sc.total - current.total;
+    return { id:sc.id, name:plainScenarioName(sc,s), techName:sc.name, total:sc.total,
+      monthly:sc.total/12, diff:diff,
+      diffPct: current.total>0 ? diff/current.total : 0,
+      effRate: r.rev>0 ? sc.total/r.rev : 0,
+      isCurrent: !!sc.current, isBest: sc.id===bestId, valid: valid(sc),
+      caveat: sc.caveat || "" };
+  });
+}
+function comparisonTableHTML(s, r, rows){
+  var body = rows.map(function(row){
+    var diffCell;
+    if (row.isCurrent) diffCell = '<span class="diff same">—</span>';
+    else if (row.diff < -1) diffCell = '<span class="diff less">− '+brl(-row.diff)+'<small>'+pct(row.diffPct,1)+' vs hoje</small></span>';
+    else if (row.diff > 1) diffCell = '<span class="diff more">+ '+brl(row.diff)+'<small>+'+pct(row.diffPct,1)+' vs hoje</small></span>';
+    else diffCell = '<span class="diff same">igual a hoje</span>';
+    var flags = (row.isCurrent?'<span class="tag">Hoje</span>':"")+
+      (row.isBest?'<span class="tag best-tag">Menor custo</span>':"")+
+      (!row.valid?'<span class="tag warn">Não cabe neste faturamento</span>':"");
+    return '<tr class="'+(row.isCurrent?"is-current ":"")+(row.isBest?"is-best ":"")+(!row.valid?"is-invalid":"")+'">'+
+      '<td><span class="opt">'+esc(row.name)+'</span><small>'+esc(row.techName)+'</small>'+
+        (flags?'<span class="flags">'+flags+'</span>':"")+'</td>'+
+      '<td data-label="Por mês"><span class="num">'+brl(row.monthly)+'</span></td>'+
+      '<td data-label="Por ano"><span class="num strong">'+brl(row.total)+'</span></td>'+
+      '<td data-label="Diferença vs hoje">'+diffCell+'</td>'+
+      '<td data-label="% do faturamento"><span class="num">'+pct(row.effRate,1)+'</span></td></tr>';
+  }).join("");
+  return '<section class="res-sec" aria-labelledby="h-cmp"><h2 id="h-cmp">Quanto você paga hoje × quanto ficaria</h2>'+
+    '<p class="sub">Todas as opções na mesma base, já somando os encargos da equipe quando eles fazem parte da conta. Contabilidade e sistemas ficam fora.</p>'+
+    '<div class="card cmp-card"><table class="cmp"><thead><tr>'+
+    '<th scope="col">Opção</th><th scope="col">Por mês</th><th scope="col">Por ano</th>'+
+    '<th scope="col">Diferença vs hoje</th><th scope="col">% do faturamento</th></tr></thead>'+
+    '<tbody>'+body+'</tbody></table>'+
+    '<p class="cmp-note">Valores estimados para faturamento de '+brl(r.rev)+' em 12 meses, no ano de referência '+r.transitionYear+
+    ' do novo imposto.'+(rows[0] && !rows[0].valid
+      ? ' A linha de hoje não cabe neste faturamento; as diferenças são contra essa referência.'
+      : '')+
+    ' Mude os valores nos ajustes abaixo e a tabela recalcula na hora.</p></div></section>';
+}
+function nextHybridWindow(s){
+  var evs = calendarEventsFor(s).filter(function(ev){
+    return ev.title.indexOf("híbrido")>-1 || ev.title.indexOf("regime regular")>-1;
+  });
+  for (var i=0;i<evs.length;i++)
+    if (calendarStatus(evs[i]).label!=="encerrado") return evs[i];
+  return null;
+}
+function buildStrategies(s, r, rows){
+  var list = [];
+  var overSimples = r.rev > RULES.simplesLimite;
+  var overMEI = s.mei && r.rev > r.mei.limit2026;
+  var inSimples = !s.mei && !overSimples;
+  var bestRow = rows.filter(function(x){ return x.isBest; })[0] || rows[0];
+  var win = nextHybridWindow(s);
+  var winText = win ? "Próxima janela de escolha: <strong>"+esc(win.when)+"</strong>."
+                    : "As janelas de escolha são em março e setembro, valendo para o semestre seguinte.";
+
+  /* Fator R */
+  if (s.fatorRSubject && inSimples){
+    var acima = r.fatorR >= RULES.fatorRLimiar;
+    var perBase = r.payroll.baseAnnual>0 ? r.folhaElegivel/r.payroll.baseAnnual
+      : 1 + s.thirteenthPct/100 + (s.fgtsPct/100)*(1+s.thirteenthPct/100) +
+        (s.fatorRCppPct/100)*(1+s.thirteenthPct/100);
+    var diffBaseMes = Math.abs(r.folhaElegivel - r.folhaMinima28)/perBase/12;
+    var custoTabela = r.outro ? Math.abs(r.outro.total - r.dasBase) : 0;
+    var custoFormalizarAno = Math.abs(r.folhaElegivel - r.folhaMinima28);
+    list.push({
+      title: acima ? "Proteger a tabela mais barata (Fator R)" : "Alcançar a tabela mais barata (Fator R)",
+      body: "O peso dos salários formais hoje é <strong>"+pct(r.fatorR,1)+"</strong> do faturamento; o ponto de virada é <strong>28%</strong>. "+
+        (acima
+          ? "Você tem folga de <strong>"+brl(diffBaseMes)+"/mês</strong> de folha formal (salários + pró-labore). Se o faturamento crescer sem a equipe acompanhar, a folga some — com o crescimento informado, o peso iria a <strong>"+pct(r.fatorRProj,1)+"</strong>. A conta é refeita todo mês sobre os últimos 12 meses: acompanhe mensalmente, não uma vez por ano."
+          : "Faltam <strong>"+brl(diffBaseMes)+"/mês</strong> de folha formal (salários + pró-labore) para atingir os 28%. Formalizar esse valor custa cerca de <strong>"+brl(custoFormalizarAno)+"/ano</strong> em salários e encargos, contra uma economia de boleto de <strong>"+brl(custoTabela)+"/ano</strong> — "+
+            (custoTabela>custoFormalizarAno
+              ? "a conta pode fechar mesmo contando o custo, mas só com equipe real e necessária."
+              : "só pelo imposto, não compensa; compensa se a equipe já trabalha e precisa ser formalizada, ou se a contratação já estava nos planos."))+
+        " Entram na conta: salários com registro, pró-labore formal, 13º, FGTS e INSS patronal efetivamente recolhidos.",
+      impactValue: (acima ? brl(custoTabela)+"/ano em risco" : "− "+brl(custoTabela)+"/ano de boleto"),
+      impactLabel: acima ? "é quanto o boleto subiria se o peso dos salários caísse abaixo de 28%"
+                         : "economia de boleto ao atingir 28%, antes do custo de formalizar",
+      seals: [acima?"Esforço baixo · monitorar":"Esforço médio · formalizar",
+              (Math.abs(r.fatorR-0.28)<0.03 || (acima && r.fatorRProj<0.28)) ? "Risco alto · perto do limite" : "Risco médio"],
+      attention: Math.abs(r.fatorR-0.28)<0.03 || (acima && r.fatorRProj<0.28)
+    });
+  }
+
+  /* Anexo IV: CPP fora do DAS */
+  if (r.anexoAtual==="IV" && inSimples){
+    list.push({
+      title: "Planejar o custo da equipe fora do boleto",
+      body: "Na sua tabela do Simples (Anexo IV), o boleto de <strong>"+brl(r.dasBase)+"/ano</strong> não inclui a contribuição patronal ao INSS (CPP) de <strong>"+brl(r.cpp)+"/ano</strong> — o custo total é <strong>"+brl(r.dasAtual)+"/ano</strong>. Cada <strong>R$ 1.000/mês</strong> a mais de salários formais adiciona cerca de <strong>R$ 2.600/ano</strong> de CPP fora do boleto (pró-labore: R$ 2.400/ano). Precifique obras e contratações pelo custo total, nunca só pelo boleto.",
+      impactValue: brl(r.cpp)+"/ano fora do boleto",
+      impactLabel: "já somado no comparativo acima — quem compara só o boleto subestima o seu custo",
+      seals: ["Esforço baixo · precificar certo", "Risco baixo"], attention:false
+    });
+  }
+
+  /* Faixa do Simples / limite */
+  if (inSimples){
+    var table = RULES.tabelas[r.anexoAtual];
+    var idx = Math.min(table.length-1, Math.max(0, r.eff.faixa-1));
+    var ceiling = table[idx][0];
+    if (idx < table.length-1){
+      var rateTopo = aliquotaEfetiva(table, ceiling).rate;
+      var rateProxima = aliquotaEfetiva(table, table[idx+1][0]).rate;
+      list.push({
+        title: "Crescer sem medo da próxima faixa",
+        body: "Você está na faixa "+(idx+1)+" do Simples (faturamento de 12 meses até <strong>"+brl(ceiling)+"</strong>); faltam <strong>"+brl(Math.max(0,ceiling-r.rev))+"</strong> para a próxima"+
+          (r.revProj>ceiling ? " — e o crescimento informado ("+brl(r.revProj)+") já cruza esse ponto" : "")+
+          ". Não há salto de imposto ao cruzar: o percentual efetivo sobe aos poucos, de <strong>"+pct(r.eff.rate,1)+"</strong> hoje para <strong>"+pct(rateTopo,1)+"</strong> no topo desta faixa e <strong>"+pct(rateProxima,1)+"</strong> no topo da próxima. Crescer continua valendo; só precifique sabendo que cada venda nova carrega um percentual um pouco maior.",
+        impactValue: "Sem salto imediato",
+        impactLabel: "percentual efetivo de "+pct(r.eff.rate,1)+" hoje, subindo gradualmente com o faturamento",
+        seals: ["Esforço baixo · acompanhar", "Risco baixo"], attention:false
+      });
+    } else {
+      list.push({
+        title: "Preparar a saída do Simples antes do limite",
+        body: "Você está na última faixa do Simples: faltam <strong>"+brl(Math.max(0,RULES.simplesLimite-r.rev))+"</strong> de faturamento para o limite de <strong>R$ 4,8 milhões/ano</strong>"+
+          (r.revProj>RULES.simplesLimite ? ", e o crescimento informado já passa dele" : "")+
+          ". Passar do limite exclui a empresa do Simples — a decisão entre Lucro Presumido e Lucro Real precisa estar pronta antes, com apuração do contador, não depois do fato.",
+        impactValue: brl(Math.max(0,RULES.simplesLimite-r.rev))+" até o limite",
+        impactLabel: "distância de faturamento para sair do Simples Nacional",
+        seals: ["Esforço médio · planejar", "Risco alto · limite próximo"], attention:true
+      });
+    }
+  }
+
+  /* Segregação de receitas */
+  var mixRates = SECTORS[s.sector].mix.map(function(m){ return m[2]; });
+  var mixMin = Math.min.apply(null, mixRates), mixMax = Math.max.apply(null, mixRates);
+  var mixSentence = "";
+  if (mixMax > mixMin){
+    var saving100k = 100000*(mixMax-mixMin)/100*0.24;
+    mixSentence = " E cada tipo de receita tem tratamento próprio: no Lucro Presumido, classificar <strong>R$ 100 mil</strong> na atividade certa ("+mixMin+"% em vez de "+mixMax+"% de margem presumida) muda cerca de <strong>"+brl(saving100k)+"/ano</strong> — classificar certo é separar pela atividade real, nunca renomear uma venda para pagar menos.";
+  }
+  if (isHealth(s) && r.presSeg){
+    list.push({
+      title: "Separar exames do resto da receita",
+      body: "Exames são <strong>"+(s.mix[0]||0)+"%</strong> do faturamento e podem ter tributação menor que consultas e programas (equiparação), além do desconto no novo imposto — mas só para o serviço exato e com exigências específicas, nunca só pelo código da atividade. Separar cada receita na emissão é o que permite aproveitar isso sem risco."+mixSentence,
+      impactValue: "Até − "+brl(r.pres.total-r.presSeg.total)+"/ano",
+      impactLabel: "diferença calculada no Lucro Presumido com o benefício; depende de confirmar a elegibilidade",
+      seals: ["Esforço médio · separar receitas", "Risco médio · confirmar antes"], attention:false
+    });
+  } else if (s.stPct>0 && r.presSeg){
+    list.push({
+      title: "Separar produtos que já pagaram imposto",
+      body: "<strong>"+s.stPct+"%</strong> das suas vendas são de produtos cujo imposto já foi recolhido antes (ST/monofásico). Separar esses produtos na emissão, item a item, evita pagar de novo sobre eles — nos cenários calculados, a separação vale <strong>"+brl(r.pres.total-r.presSeg.total)+"/ano</strong> no imposto local do Lucro Presumido, e no Simples também reduz parte do boleto. O valor exato depende do produto, não de um percentual geral."+mixSentence,
+      impactValue: "− "+brl(r.pres.total-r.presSeg.total)+"/ano nos cenários",
+      impactLabel: "só no imposto local calculado; a separação completa pode valer mais",
+      seals: ["Esforço médio · revisar cadastro", "Risco baixo"], attention:false
+    });
+  } else if (mixMax > mixMin && (s.mix.some(function(v,i){ return v>0 && mixRates[i]===mixMin; }))){
+    list.push({
+      title: "Separar cada tipo de receita",
+      body: "Suas receitas não são todas iguais para o imposto: as margens presumidas variam de <strong>"+mixMin+"%</strong> a <strong>"+mixMax+"%</strong> conforme a atividade. Emitir e classificar cada receita pelo que ela realmente é evita pagar pela alíquota errada — e mostra onde a empresa realmente ganha dinheiro."+mixSentence,
+      impactValue: "≈ − "+brl(100000*(mixMax-mixMin)/100*0.24)+"/ano",
+      impactLabel: "para cada R$ 100 mil classificados na atividade certa, no Lucro Presumido (estimativa)",
+      seals: ["Esforço médio · organizar emissão", "Risco baixo"], attention:false
+    });
+  }
+
+  /* Híbrido IBS/CBS: ponto de equilíbrio */
+  if (inSimples){
+    var gap = r.hibrido - r.dasAtual;
+    var creditPerReal = (s.regularRate/100)*RULES.creditUseFactor;
+    if (gap > 0){
+      var extraComprasMes = creditPerReal>0 ? gap/creditPerReal/12 : 0;
+      list.push({
+        title: "Novo imposto separado: ainda não compensa",
+        body: "Pagar o novo imposto (IBS/CBS) separado do boleto custaria <strong>"+brl(gap)+"/ano a mais</strong> hoje. Empata se as compras com nota subirem cerca de <strong>"+brl(extraComprasMes)+"/mês</strong> (hoje: "+brl(s.purchasesMonthly)+"/mês), gerando créditos, ou se o desconto evitado junto a clientes empresas cobrir a diferença. "+winText+" Até lá, o movimento é aumentar compras com nota e conversar com os clientes — não optar no escuro.",
+        impactValue: "+ "+brl(gap)+"/ano hoje",
+        impactLabel: "ponto de equilíbrio: +"+brl(extraComprasMes)+"/mês em compras com nota",
+        seals: ["Esforço médio · compras com nota", "Risco médio · decisão semestral"], attention:false
+      });
+    } else {
+      var folgaComprasMes = creditPerReal>0 ? (-gap)/creditPerReal/12 : 0;
+      list.push({
+        title: "Novo imposto separado: compensa nas estimativas",
+        body: "Pagar o novo imposto (IBS/CBS) separado do boleto economizaria <strong>"+brl(-gap)+"/ano</strong>, já contando os créditos estimados das compras com nota ("+brl(s.purchasesMonthly)+"/mês). As compras poderiam cair cerca de <strong>"+brl(folgaComprasMes)+"/mês</strong> antes de empatar. "+winText+" Confirme créditos reais e o perfil dos clientes antes de optar — a escolha vale para o semestre inteiro.",
+        impactValue: "− "+brl(-gap)+"/ano",
+        impactLabel: "economia estimada pagando o novo imposto separado, com créditos",
+        seals: ["Esforço médio · confirmar créditos", "Risco médio · decisão semestral"], attention:false
+      });
+    }
+    /* Crédito para o cliente empresa */
+    if (s.b2b>=50 && r.creditoExtraCliente>0){
+      list.push({
+        title: "O crédito que o seu cliente recebe",
+        body: "<strong>"+s.b2b+"%</strong> das suas vendas são para empresas. Mantendo tudo no boleto, o crédito do novo imposto que você transfere ao cliente é de ~<strong>"+brl(r.parcelaDAS)+"/ano</strong>; pagando separado, seria ~<strong>"+brl(r.debitoRegular)+"</strong>. Cliente empresa maior pode pedir desconto por essa diferença — o potencial estimado é de até <strong>"+brl(r.descontoEvitadoPotencial)+"/ano</strong>. Converse com os maiores clientes antes da janela de escolha: às vezes o desconto evitado paga a decisão.",
+        impactValue: "Até "+brl(r.descontoEvitadoPotencial)+"/ano",
+        impactLabel: "desconto que você poderia evitar junto a clientes empresas",
+        seals: ["Esforço médio · conversar com clientes", "Risco médio"], attention:false
+      });
+    }
+  }
+
+  /* MEI */
+  if (s.mei){
+    var economiaMEI = r.dasAtual - r.meiAnual;
+    list.push({
+      title: overMEI ? "Sair do MEI do jeito certo" : "Ficar no MEI sem passar do limite",
+      body: "Seu boleto de MEI é <strong>"+brl(r.mei.monthly)+"/mês</strong> ("+esc(r.mei.type)+"; comércio/indústria R$ 82,05, serviços R$ 86,05, ambos R$ 87,05). Faturamento informado: <strong>"+brl(r.rev)+"</strong> — "+
+        (overMEI
+          ? "acima do limite de <strong>R$ 81 mil em 2026</strong>. O que acontece com o excesso depende de quanto passou e de quando você comunica, podendo gerar cobrança retroativa. Trate a saída com o contador antes de continuar emitindo como MEI; no Simples comum, o custo estimado seria <strong>"+brl(r.dasAtual)+"/ano</strong>."
+          : "faltam <strong>"+brl(r.mei.limit2026-r.rev)+"</strong> para o limite de <strong>R$ 81 mil em 2026</strong> (R$ 110 mil em 2027), ou seja, média de até <strong>"+brl(r.mei.limit2026/12)+"/mês</strong> contra "+brl(r.rev/12)+"/mês hoje. Com o crescimento informado, iria a <strong>"+brl(r.revProj)+"</strong>. Passar do limite sem planejar pode gerar cobrança retroativa — acompanhe mês a mês e prepare a saída com antecedência."),
+      impactValue: overMEI ? brl(r.dasAtual)+"/ano no Simples"
+        : (economiaMEI>0 ? "− "+brl(economiaMEI)+"/ano no MEI" : brl(r.dasAtual)+"/ano no Simples"),
+      impactLabel: overMEI ? "custo estimado da saída para o Simples comum — planeje antes de continuar emitindo"
+        : (economiaMEI>0 ? "economia de continuar no MEI, em comparação com o Simples comum"
+                         : "custo estimado se sair do MEI para o Simples comum"),
+      seals: [overMEI?"Esforço médio · regularizar":"Esforço baixo · acompanhar o limite", overMEI?"Risco alto · acima do limite":"Risco médio · limite no horizonte"],
+      attention: overMEI || r.revProj>r.mei.limit2026
+    });
+    list.push({
+      title: "Preparar o próximo degrau com antecedência",
+      body: "Se o faturamento for passar do limite, a saída planejada custa menos que a forçada: no Simples comum o imposto estimado é <strong>"+brl(r.dasAtual)+"/ano</strong> ("+brl(r.dasAtual/12)+"/mês), e dá para precificar isso antes. Mantenha notas e compras organizadas desde já, entregue a declaração anual do MEI até <strong>31/05/2027</strong> e confirme com o contador atividade permitida e empregados antes de contratar.",
+      impactValue: brl(r.dasAtual)+"/ano",
+      impactLabel: "custo estimado do próximo degrau (Simples comum), para precificar com calma",
+      seals: ["Esforço baixo · organizar", "Risco baixo"], attention:false
+    });
+  } else if (!overSimples && r.rev <= r.mei.limit2027){
+    list.push({
+      title: "Confira se cabe no MEI",
+      body: "Com faturamento de <strong>"+brl(r.rev)+"</strong>, vale conferir o MEI: boleto fixo de <strong>"+brl(r.mei.monthly)+"/mês</strong> ("+esc(r.mei.type)+"), contra <strong>"+brl(rows[0].total)+"/ano</strong> hoje. Depende de a atividade ser permitida, de empregados e de outras participações — o contador confirma em minutos. Limites: R$ 81 mil em 2026 e R$ 110 mil em 2027.",
+      impactValue: rows[0].total>r.meiAnual ? "− "+brl(rows[0].total-r.meiAnual)+"/ano" : "Depende da elegibilidade",
+      impactLabel: "diferença estimada contra a forma atual, se a atividade permitir",
+      seals: ["Esforço baixo · confirmar", "Risco médio · elegibilidade"], attention:false
+    });
+  }
+
+  /* Presumido / Real: créditos e margem */
+  var presumidoRelevante = overSimples || bestRow.id==="pres" || bestRow.id==="presSeg" || bestRow.id==="real" ||
+    (state.realData && state.realData.opcaoSimples===false && !s.mei);
+  if (presumidoRelevante && !s.mei){
+    var credito10k = Math.min(r.debitoRegular, 10000*12*(s.regularRate/100)*RULES.creditUseFactor);
+    list.push({
+      title: "Compras com nota viram desconto no imposto",
+      body: "Fora do boleto do Simples, cada compra com nota gera crédito do novo imposto. Hoje você compra <strong>"+brl(s.purchasesMonthly)+"/mês</strong> com nota e aproveita cerca de <strong>"+brl(r.creditosUsados)+"/ano</strong> em créditos. Fornecedor sem nota não é só um risco: é imposto a mais. Mapeie quem não emite e renegocie ou troque.",
+      impactValue: "− "+brl(credito10k)+"/ano",
+      impactLabel: "para cada +R$ 10 mil/mês em compras com nota, até zerar o débito do novo imposto",
+      seals: ["Esforço médio · mapear fornecedores", "Risco baixo"], attention:false
+    });
+    var others = rows.filter(function(x){ return x.id!=="real" && x.valid; });
+    if (others.length && r.rev>0){
+      var target = Math.min.apply(null, others.map(function(x){ return x.total; }));
+      function realTotal(m){ return r.cpp + r.local + r.consumoRegularLiquido + irpj(r.rev*m) + 0.09*r.rev*m; }
+      var lo=0, hi=0.8;
+      if (realTotal(hi) > target && realTotal(lo) < target){
+        for (var i=0;i<40;i++){ var mid=(lo+hi)/2; if (realTotal(mid)<target) lo=mid; else hi=mid; }
+        var mStar = (lo+hi)/2;
+        list.push({
+          title: "A margem decide o Lucro Real",
+          body: "Sua sobra informada é de <strong>"+s.margin+"%</strong>. Nas estimativas, o Lucro Real empata com a melhor alternativa com margem de cerca de <strong>"+pct(mStar,1)+"</strong>: "+
+            (s.margin/100 < mStar
+              ? "abaixo disso ele vence, porque o imposto acompanha o lucro real — mas exige contabilidade completa e apuração rigorosa."
+              : "acima disso ele perde, porque o imposto cresce com o lucro. Se a margem cair (custo subindo, preço apertado), refaça a conta antes de renovar a escolha."),
+          impactValue: "Margem de ~"+pct(mStar,1),
+          impactLabel: "ponto de equilíbrio do Lucro Real contra a melhor alternativa calculada",
+          seals: ["Esforço alto · apuração completa", "Risco médio · margem oscila"], attention:false
+        });
+      }
+    }
+  }
+  return list.slice(0,6);
+}
+function strategiesHTML(s, r, strategies){
+  if (!strategies.length) return "";
+  return '<section class="res-sec" aria-labelledby="h-strat"><h2 id="h-strat">Estratégias dentro do seu regime</h2>'+
+    '<p class="sub">Mesmo no regime certo, dá para pagar menos — ou evitar pagar mais sem perceber. Cada estratégia abaixo usa os seus números; nenhuma envolve esconder receita, folha informal ou nota fria. Pagamento sem documento, se existir, é risco para regularizar com o contador, não estratégia.</p>'+
+    '<div class="strat-grid">'+strategies.map(function(st){
+      return '<article class="strat"><h3>'+esc(st.title)+'</h3><p>'+st.body+'</p>'+
+        '<p class="impact"><b>'+esc(st.impactValue)+'</b>'+esc(st.impactLabel)+'</p>'+
+        '<div class="seals">'+st.seals.map(function(x){
+          return '<span class="seal'+(st.attention && x.indexOf("Risco alto")===0 ? " attention" : "")+'">'+esc(x)+'</span>';
+        }).join("")+'</div></article>';
+    }).join("")+'</div></section>';
+}
+function buildActionPlan(s, r, rows, strategies){
+  var steps = [];
+  var overSimples = r.rev > RULES.simplesLimite;
+  var overMEI = s.mei && r.rev > r.mei.limit2026;
+  var current = rows[0];
+  var bestRow = rows.filter(function(x){ return x.isBest; })[0] || current;
+  var saving = current.total - bestRow.total;
+  var win = nextHybridWindow(s);
+  var winWhen = win ? win.when : "março ou setembro (janela semestral)";
+
+  if (overMEI) steps.push({prio:1, title:"Tratar a saída do MEI agora, com o contador",
+    what:"Confirmar o excesso, como comunicar e a partir de quando vale o Simples comum ("+brl(r.dasAtual)+"/ano estimados). Não continue emitindo como MEI sem essa definição.",
+    who:"Você + contador", when:"Antes de emitir mais como MEI",
+    impact:"Evitar cobrança retroativa do excesso"});
+  else if (overSimples) steps.push({prio:1, title:"Escolher entre Lucro Presumido e Lucro Real com apuração completa",
+    what:"O Simples não é mais opção neste faturamento. Leve margem, compras com nota e folha reais para o contador fechar a comparação — a melhor opção estimada é "+bestRow.name.toLowerCase()+", a "+brl(bestRow.total)+"/ano.",
+    who:"Contador, com seus documentos", when:"Antes do próximo ano-calendário",
+    impact:brl(Math.abs((rows.filter(function(x){return x.valid;})[1]||bestRow).total-bestRow.total))+"/ano entre as opções válidas"});
+  else if (bestRow.id==="outro" && saving > current.total*0.03) steps.push({prio:1,
+    title:"Atingir os 28% de folha formal para mudar de tabela",
+    what:"Não é troca de regime: é o peso dos salários formais que coloca a empresa na tabela mais barata do Simples. Compare o custo de formalizar equipe real (ou ajustar pró-labore que já é remuneração dos sócios) com a economia de boleto de "+brl(saving)+"/ano, nas estratégias acima.",
+    who:"Você + contador", when:"Antes do próximo fechamento mensal; efeito ao longo dos 12 meses seguintes",
+    impact:"− "+brl(saving)+"/ano de boleto, antes do custo da folha"});
+  else if (!bestRow.isCurrent && saving > current.total*0.03) steps.push({prio:1,
+    title:"Validar a troca para "+bestRow.name.toLowerCase()+" com documentos reais",
+    what:"Leve boleto atual, folha da equipe, notas de compra e divisão de receitas. A economia estimada é de "+brl(saving)+"/ano — confirme os pontos que dependem da sua empresa antes de decidir.",
+    who:"Você + contador",
+    when: bestRow.id==="hibrido" ? "Decidir até "+winWhen : "Antes da próxima janela de opção do regime",
+    impact:"− "+brl(saving)+"/ano estimados"});
+  else steps.push({prio:1, title:"Confirmar com o contador que você está no regime certo",
+    what:"Leve este resultado, o boleto atual, a folha e as notas de compra. Se os documentos confirmarem as respostas, a decisão é ficar — e trabalhar as estratégias acima, não trocar.",
+    who:"Você + contador", when:"Na próxima conversa com o contador",
+    impact:"Evitar uma troca desnecessária e travar as estratégias certas"});
+
+  if (s.fatorRSubject && !s.mei && !overSimples){
+    if (r.anexoAtual==="V" && bestRow.id!=="outro") steps.push({prio:2, title:"Avaliar formalizar equipe real para atingir os 28%",
+      what:"Faltam folha formal para a tabela mais barata. Só vale com equipe necessária ou já trabalhando sem registro — compare o custo de formalizar com a economia de boleto nas estratégias acima. Ajuste de pró-labore só se for remuneração real dos sócios.",
+      who:"Você + contador", when:"Antes do próximo fechamento mensal",
+      impact:"− "+brl(r.outro?Math.abs(r.outro.total-r.dasBase):0)+"/ano de boleto, antes do custo da folha"});
+    else steps.push({prio:(r.fatorRProj<0.28||Math.abs(r.fatorR-0.28)<0.03)?2:4,
+      title:"Acompanhar o peso dos salários todo mês",
+      what:"Hoje "+pct(r.fatorR,1)+", acima dos 28%. Crie um alerta interno em 30%: se faturamento e folha desencontrarem, você age antes de perder a tabela mais barata.",
+      who:"Você (contador confere)", when:"Todo mês, no fechamento",
+      impact:"Proteger "+brl(r.outro?Math.abs(r.outro.total-r.dasBase):0)+"/ano de boleto"});
+  }
+  if (s.mei && !overMEI) steps.push({prio:r.revProj>r.mei.limit2026?2:3,
+    title:"Acompanhar o limite do MEI mês a mês",
+    what:"R$ 81 mil em 2026 e R$ 110 mil em 2027. Se a projeção ("+brl(r.revProj)+") for se confirmar, planeje a saída para o Simples com antecedência e precifique o novo custo.",
+    who:"Você", when:"Todo mês; declaração anual até 31/05/2027",
+    impact:"Evitar desenquadramento retroativo"});
+  if (!s.mei && !overSimples){
+    var gapH = r.hibrido - r.dasAtual;
+    if (bestRow.id!=="hibrido" && (gapH<=0 || r.descontoEvitadoPotencial>gapH)) steps.push({prio:2,
+      title: gapH<=0 ? "Decidir o novo imposto separado na próxima janela"
+                     : "Avaliar o novo imposto separado com os clientes antes da janela",
+      what:"Confirme créditos reais das compras e converse com os maiores clientes empresas sobre o crédito que eles receberiam. A escolha vale para o semestre inteiro.",
+      who:"Você + contador", when:winWhen,
+      impact: gapH<=0 ? "− "+brl(-gapH)+"/ano estimados" : "Até "+brl(r.descontoEvitadoPotencial)+"/ano em desconto evitado"});
+    else if (bestRow.id!=="hibrido") steps.push({prio:5, title:"Não optar pelo novo imposto separado agora — revisar depois",
+      what:"Hoje custaria "+brl(gapH)+"/ano a mais. Aumente compras com nota, converse com clientes empresas e refaça a conta antes da próxima janela.",
+      who:"Você", when:"Revisar antes de "+winWhen,
+      impact:"Evitar +"+brl(gapH)+"/ano sem benefício"});
+  }
+  if ((isHealth(s) && r.presSeg) || (s.stPct>0 && r.presSeg)) steps.push({prio:3,
+    title: isHealth(s) ? "Separar exames das demais receitas e confirmar o benefício"
+                      : "Revisar o cadastro de produtos já tributados (ST/monofásico)",
+    what: isHealth(s)
+      ? "Ajuste a emissão por tipo de serviço e confirme com o contador quais exames têm tributação menor e desconto no novo imposto."
+      : "Confira produto a produto quais já pagaram imposto antes e ajuste a emissão para não pagar de novo.",
+    who:"Contador + você", when:"Antes do próximo fechamento",
+    impact:"Até − "+brl(r.pres.total-r.presSeg.total)+"/ano nos cenários calculados"});
+  if (r.anexoAtual==="IV" && !s.mei && !overSimples) steps.push({prio:4,
+    title:"Incluir a CPP no preço de obras e contratações",
+    what:"São "+brl(r.cpp)+"/ano fora do boleto. Orçamento que ignora isso parece lucrativo e não é.",
+    who:"Você", when:"Em cada novo orçamento",
+    impact:"Precificar pelo custo total de "+brl(r.dasAtual)+"/ano"});
+  if (r.unknownCount>0) steps.push({prio:4, title:"Trocar os “não sei” por números reais",
+    what:"Compras com nota e perfil dos clientes são os dados que mais mudam a conta do novo imposto. Com eles, refaça o diagnóstico e veja se o veredito se mantém.",
+    who:"Você", when:"Antes de qualquer decisão de troca",
+    impact:"Resultado mais certeiro ("+r.unknownCount+" resposta(s) estimada(s) hoje)"});
+  steps.push({prio:6, title:"Ficar de olho nos prazos do seu perfil",
+    what:"Janelas de opção, boleto mensal e declaração anual têm datas próprias — perder uma janela pode custar um semestre na opção errada.",
+    who:"Você + contador", when:"Ver prazos abaixo",
+    impact:"Não perder a janela de escolha"});
+
+  steps.sort(function(a,b){ return a.prio-b.prio; });
+  return { main: steps.slice(0,5), extra: steps.slice(5) };
+}
+function actionPlanHTML(s, plan){
+  function stepHTML(st){
+    return '<li><div><b>'+esc(st.title)+'</b><p class="what">'+esc(st.what)+'</p>'+
+      '<div class="plan-meta"><span><span class="k">Quem</span><b>'+esc(st.who)+'</b></span>'+
+      '<span><span class="k">Quando</span><b>'+esc(st.when)+'</b></span>'+
+      '<span><span class="k">Impacto</span><b>'+esc(st.impact)+'</b></span></div></div></li>';
+  }
+  return '<section class="res-sec" aria-labelledby="h-plan"><h2 id="h-plan">Plano de ação</h2>'+
+    '<p class="sub">Nesta ordem. Os primeiros passos destravam o resto.</p>'+
+    '<div class="card plan-card"><ol class="plan">'+plan.main.map(stepHTML).join("")+'</ol>'+
+    (plan.extra.length
+      ? '<details class="more-steps"><summary>Outros passos e prazos</summary><ol class="plan">'+
+        plan.extra.map(stepHTML).join("")+'</ol><h3>Prazos para ficar de olho</h3>'+plainDeadlinesHTML(s)+'</details>'
+      : '<details class="more-steps"><summary>Prazos para ficar de olho</summary>'+plainDeadlinesHTML(s)+'</details>')+
+    '</div></section>';
+}
 function renderResult(){
   var s = effectiveState(), r = compute(s);
   var current = r.scenarios[0];
@@ -2771,7 +3252,7 @@ function renderResult(){
     ecoLabel = "Quanto passou do limite de 2026"; ecoValue = brl(r.rev - r.mei.limit2026);
     ecoSub = "boleto do MEI em 2026: "+brl(r.mei.monthly)+"/mês ("+r.mei.type+")";
   } else if (s.mei){
-    verdictTitle = "Boa notícia: o MEI parece ser a melhor opção por enquanto";
+    verdictTitle = "Você está no regime certo: continue no MEI por enquanto";
     verdictSub = "Com faturamento de "+brl(r.rev)+" (limites de <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>), o boleto fixo de "+brl(r.mei.monthly)+"/mês sai mais barato que as outras opções. Com o crescimento informado, o faturamento iria a "+brl(r.revProj)+" — fique de olho no limite.";
     ecoLabel = "Economia de continuar no MEI";
     ecoValue = brl(Math.max(0,r.dasAtual - r.meiAnual))+"/ano";
@@ -2783,17 +3264,24 @@ function renderResult(){
     ecoValue = brl(Math.max(0,secondValid.total - bestValid.total))+"/ano";
     ecoSub = "sobre a próxima opção: "+plainScenarioName(secondValid,s).toLowerCase();
   } else if (r.best.id==="das"){
-    verdictTitle = "Boa notícia: sua forma atual parece adequada";
-    verdictSub = "Com o faturamento, a equipe e as vendas informados, o <strong>Simples Nacional</strong> é a opção mais barata entre as comparadas"+(r.cppForaDAS?", já somando a parte do custo da equipe que fica fora do boleto mensal":"")+". O cuidado principal não é trocar — é "+
+    verdictTitle = "Você está no regime certo — agora otimize dentro dele";
+    verdictSub = "Com o faturamento, a equipe e as vendas informados, o <strong>Simples Nacional</strong> é a opção mais barata entre as comparadas"+(r.cppForaDAS?", já somando a parte do custo da equipe que fica fora do boleto mensal":"")+". Trocar não é o caminho; o cuidado principal é "+
       (s.fatorRSubject ? (r.anexoAtual==="III"
           ? "manter o peso dos salários acima de 28% do faturamento, para não perder a tabela mais barata."
           : "avaliar se uma equipe formal maior colocaria a empresa na tabela mais barata.")
-        : "acompanhar margem, compras e crescimento, que podem mudar essa conclusão.");
+        : "acompanhar margem, compras e crescimento, que podem mudar essa conclusão.")+
+      " As <strong>estratégias dentro do seu regime</strong>, logo abaixo, mostram onde ainda dá para pagar menos — ou evitar pagar mais.";
     ecoLabel = "Vantagem sobre a próxima opção";
     ecoValue = brl(r.second.total - current.total)+"/ano";
     ecoSub = "a próxima opção seria "+plainScenarioName(r.second,s).toLowerCase();
+  } else if (r.best.id==="outro" && saving > current.total*0.03){
+    verdictTitle = "Você pode economizar "+brl(saving)+"/ano de boleto — dentro do próprio Simples";
+    verdictSub = "Hoje o peso dos salários formais é de <strong>"+pct(r.fatorR,1)+"</strong>, abaixo dos 28%, e a empresa cai na tabela mais cara do Simples. Atingir os 28% com equipe formal de verdade colocaria a empresa na tabela mais barata. Atenção: a economia é só do boleto — compare com o custo de formalizar, detalhado nas <strong>estratégias dentro do seu regime</strong> abaixo.";
+    ecoLabel = "Economia de boleto estimada";
+    ecoValue = brl(saving)+"/ano";
+    ecoSub = "antes do custo de formalizar a folha que falta";
   } else if (saving > current.total*0.03){
-    verdictTitle = "Você pode estar pagando a mais — vale investigar";
+    verdictTitle = "Você pode economizar "+brl(saving)+" por ano";
     verdictSub = "Na simulação, a opção mais barata é <strong>"+esc(plainScenarioName(r.best,s))+"</strong>. Antes de decidir, confirme os pontos marcados nos detalhes com o contador: parte da diferença pode depender de conferências específicas da sua empresa.";
     ecoLabel = "Economia potencial estimada";
     ecoValue = brl(saving)+"/ano";
@@ -2905,6 +3393,9 @@ function renderResult(){
   risks.push(["!","Pagamento sem documento não entra na conta","Ele não conta como salário, custo ou crédito. Se existir, o caminho é regularizar com o contador — o diagnóstico apenas sinaliza o risco."]);
 
   var mixLabels = SECTORS[s.sector].mix;
+  var cmpRows = comparisonRows(s, r);
+  var strategies = buildStrategies(s, r, cmpRows);
+  var actionPlan = buildActionPlan(s, r, cmpRows, strategies);
   document.getElementById("result-body").innerHTML =
   '<div class="verdict"><p class="eyebrow">Resultado · '+esc(prettyName(state.company.name||"Empresa"))+' · '+esc(SECTORS[s.sector].label)+'</p>'+
     '<h2>'+verdictTitle+'</h2><p class="v-sub">'+verdictSub+'</p>'+
@@ -2916,32 +3407,15 @@ function renderResult(){
     '<p class="verdict-confidence"><strong>Confiança da estimativa: '+confLabel.toLowerCase()+'.</strong> '+esc(r.confWhy.join("; "))+'. Valores estimados a partir das suas respostas — confirme com o contador antes de mudar.</p>'+
   '</div>'+
 
-  (s.mei || r.rev <= 110000 ?
-    '<div class="card chart-card"><h2>Seu limite do MEI</h2>'+
-    '<p class="sub">Boleto mensal do MEI em 2026 para <strong>'+esc(r.mei.type)+'</strong>: <strong>'+brl(r.mei.monthly)+'/mês</strong> ('+brl(r.meiAnual)+'/ano), incluindo INSS de '+brl(RULES.mei.inss2026)+' e os valores fixos de imposto local. Limites: <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>. Faturamento informado: '+brl(r.rev)+'; projetado: '+brl(r.revProj)+'.</p>'+
-    '<div class="statline"><span>Situação em 2026</span><b>'+(overMEI?"Acima de R$ 81 mil — saída do MEI a tratar":"Dentro de R$ 81 mil")+'</b></div>'+
-    '<div class="statline"><span>Situação frente a 2027</span><b>'+(overMEI2027?"Acima de R$ 110 mil":"Dentro de R$ 110 mil")+'</b></div>'+
-    '<div class="statline"><span>Para conferir</span><b>atividade permitida · empregados · excesso</b></div></div>' : "")+
-
-  '<div class="card chart-card"><h2>Comparando as opções</h2>'+
-    '<p class="sub">Custo estimado por ano de cada forma de pagar imposto, incluindo os encargos da equipe quando eles fazem parte da conta. Contabilidade e sistemas ficam fora e devem ser somados à parte.</p>'+
-    '<div class="bars">'+bars+'</div></div>'+
-
-  '<div class="card chart-card"><h2>Próximos passos</h2><ol class="steps">'+
-    '<li><b>Leve este resultado ao seu contador antes de mudar qualquer coisa.</b><span>Baixe o resumo abaixo e leve também o boleto mensal atual, a folha da equipe e as notas de compra. É com os documentos reais que a estimativa vira decisão.</span></li>'+
-    (s.fatorRSubject
-      ? '<li><b>Acompanhe o peso dos salários mês a mês.</b><span>Se ele se aproximar dos 28% do faturamento, a tabela mais barata do Simples pode escapar sem aviso.</span></li>'
-      : s.mei
-        ? '<li><b>Acompanhe o limite do MEI mês a mês.</b><span>R$ 81 mil em 2026 e R$ 110 mil em 2027. Se for passar, planeje a saída com antecedência.</span></li>'
-        : '<li><b>Acompanhe faturamento, margem e compras.</b><span>Faturamento projetado de '+brl(r.revProj)+' — mudança de faixa, de custo ou de compras com nota pode inverter a comparação.</span></li>')+
-    (s.mei
-      ? '<li><b>Não confunda MEI com a escolha do novo imposto.</b><span>Pagar o novo imposto separado é uma escolha de quem está no Simples comum. No MEI, a decisão é continuar ou planejar a saída.</span></li>'
-      : '<li><b>Respeite as janelas de escolha do novo imposto.</b><span>As escolhas para 2027 tiveram datas próprias no fim de 2026; a próxima janela é em março de 2027, valendo para o segundo semestre. Veja os prazos abaixo.</span></li>')+
-    '<li><b>Transforme “não sei” em número.</b><span>Compras com nota e o perfil dos clientes são os dados que mais mudam a conta do novo imposto.</span></li>'+
-  '</ol>'+
-  '<h3 style="margin-top:28px">Prazos para ficar de olho</h3>'+plainDeadlinesHTML(s)+'</div>'+
+  comparisonTableHTML(s, r, cmpRows)+
+  strategiesHTML(s, r, strategies)+
+  actionPlanHTML(s, actionPlan)+
 
   '<details class="details-box"><summary>Ver detalhes do cálculo<small>Para você ou seu contador conferirem: cada opção por dentro, o que mais influencia, pontos de atenção e valores usados.</small></summary><div class="details-body">'+
+
+  '<div class="card chart-card" style="margin-top:0"><h2>Comparando as opções</h2>'+
+    '<p class="sub">Custo estimado por ano de cada forma de pagar imposto. Contabilidade e sistemas ficam fora e devem ser somados à parte.</p>'+
+    '<div class="bars">'+bars+'</div></div>'+
 
   '<div class="scen-grid">'+scenCards+'</div>'+
 
@@ -2992,7 +3466,8 @@ function renderResult(){
   '</div>'+
 
   '<div class="inline-links"><button type="button" class="text-link" data-go="legal">Ver a base legal e todos os prazos</button><button type="button" class="text-link" data-go="how">Como o diagnóstico funciona</button></div></div></details>';
-  window.__lastResult = { s:s, r:r, verdictTitle:verdictTitle, confLabel:confLabel };
+  window.__lastResult = { s:s, r:r, verdictTitle:verdictTitle, confLabel:confLabel,
+    cmpRows:cmpRows, strategies:strategies, actionPlan:actionPlan };
 }
 
 /* ---------- lead fictício + impressão + download ---------- */
@@ -3035,8 +3510,20 @@ document.getElementById("btn-download").addEventListener("click", function(){
     "Receita 12m: "+brl(d.r.rev)+" · Empregados: "+brl(d.s.payrollMonthly)+"/mês · Pró-labore: "+brl(d.s.prolabore)+"/mês"+
       (d.s.fatorRSubject ? " · Fator R: "+pct(d.r.fatorR,2)+" (folha elegível "+brl(d.r.folhaElegivel)+")" : " · Fator R: não se aplica"),
     "Ano de referência IBS/CBS: "+d.r.transitionYear+" · "+d.r.phase.note,
-    "", "Cenários (custo anual estimado):"
-  ].concat(d.r.scenarios.map(function(sc){ return "- "+sc.name+": "+brl(sc.total)+"/ano"+(sc.current?" (atual)":"")+(sc.isBest?" (menor custo)":""); }))
+    "", "Comparativo — quanto paga hoje × quanto ficaria:"
+  ].concat((d.cmpRows||[]).map(function(row){
+      return "- "+row.name+": "+brl(row.monthly)+"/mês · "+brl(row.total)+"/ano · "+
+        (row.isCurrent ? "hoje" : (row.diff<0?"− ":"+ ")+brl(Math.abs(row.diff))+"/ano ("+pct(row.diffPct,1)+" vs hoje)")+
+        " · "+pct(row.effRate,1)+" do faturamento"+(row.isBest?" (menor custo)":"")+(!row.valid?" (não cabe neste faturamento)":"");
+    }))
+  .concat(["", "Estratégias dentro do regime:"])
+  .concat((d.strategies||[]).map(function(st){
+      return "- "+st.title+": "+st.impactValue+" — "+st.impactLabel+" ["+st.seals.join(" · ")+"]";
+    }))
+  .concat(["", "Plano de ação:"])
+  .concat(((d.actionPlan&&d.actionPlan.main)||[]).map(function(st,i){
+      return (i+1)+". "+st.title+" — Quem: "+st.who+" · Quando: "+st.when+" · Impacto: "+st.impact;
+    }))
   .concat(d.s.mei ? ["- MEI (triagem rotulada): DAS-MEI 2026 "+brl(d.r.mei.monthly)+"/mês ("+d.r.mei.type+") · limites R$ 81 mil em 2026 e R$ 110 mil em 2027"] : [])
   .concat(["",
     "Premissas: presunção ponderada "+fmtNum(d.r.pres.weightedIR)+"% IRPJ / "+fmtNum(d.r.pres.weightedCSLL)+"% CSLL ("+presumptionDetailText(d.s)+");",
