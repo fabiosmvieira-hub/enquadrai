@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Enquadraí — Diagnóstico Tributário · enquadrai.app</title>
-<meta name="description" content="Enquadraí (enquadrai.app) — diagnóstico tributário preliminar para todo empresário: triagem pelo CNPJ, perguntas adaptadas ao setor e comparação explicável de regimes.">
+<meta name="description" content="Você pode estar pagando imposto a mais. Digite o CNPJ, responda a poucas perguntas e veja em reais quanto sua empresa paga hoje e quanto poderia pagar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -63,11 +63,23 @@ button{cursor:pointer}
 .brand .word b{font-weight:700}
 .brand .word i{font-style:normal;color:var(--accent)}
 .brand small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
-.proto-tag{margin-left:auto;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.proto-tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+.brand{background:transparent;border:0;padding:0;text-align:left;color:var(--ink)}
+.main-nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-link{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.92rem;
+  padding:10px 12px;min-height:44px;border-radius:8px}
+.nav-link:hover{color:var(--ink);background:var(--soft)}
+.nav-link[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);border-radius:8px 8px 0 0}
+.nav-cta{margin-left:8px;min-height:44px;padding:10px 18px}
+@media (max-width:760px){
+  .topbar .wrap{gap:8px;padding-top:14px;padding-bottom:10px}
+  .main-nav{margin-left:0;width:100%;gap:0}
+  .nav-link{padding:9px 9px;font-size:.88rem}
+  .nav-cta{margin-left:auto;padding:9px 14px}
+}
 
 /* ---------- etapas ---------- */
-.stepper{position:sticky;top:0;z-index:20;background:var(--header-bg);border-bottom:1px solid var(--line)}
+.stepper{display:none;position:sticky;top:0;z-index:20;background:var(--header-bg);border-bottom:1px solid var(--line)}
+.stepper.show{display:block}
 .stepper .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .stepper .wrap::-webkit-scrollbar{display:none}
 .step-btn{flex:1 0 auto;display:flex;align-items:baseline;gap:9px;border:0;background:transparent;color:var(--faint);
@@ -372,6 +384,96 @@ footer .legal-list p{font-size:.86rem}
   .timeline div:last-child{border-bottom:0}
 }
 
+/* ---------- páginas comerciais e conteúdo recolhido ---------- */
+.hero-note{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;
+  color:var(--muted);font-size:.92rem;font-weight:580}
+.hero-note li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+.section-block{margin-top:64px;border-top:1px solid var(--line-strong);padding-top:38px}
+.section-block>h2,.page-head h2{font-family:"Newsreader",Georgia,serif;font-weight:560;
+  font-size:clamp(1.65rem,3.4vw,2.3rem);line-height:1.14;letter-spacing:-.01em;max-width:22em}
+.section-block>.sub,.page-head p{color:var(--muted);margin:12px 0 0;max-width:46em;line-height:1.65}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:34px 0 0;padding:0;list-style:none}
+.steps3 li{border-top:2px solid var(--ink);padding-top:18px}
+.steps3 .n{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.7rem;color:var(--accent);line-height:1}
+.steps3 b{display:block;font-size:1.05rem;margin:12px 0 6px;color:var(--ink)}
+.steps3 span{color:var(--muted);font-size:.95rem;line-height:1.6}
+@media (max-width:820px){.steps3{grid-template-columns:1fr;gap:24px}}
+.benefit-list{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.benefit-list li{display:grid;grid-template-columns:minmax(220px,.85fr) 1.4fr;gap:28px;
+  padding:20px 0;border-bottom:1px solid var(--line)}
+.benefit-list b{color:var(--ink);font-size:1.02rem}
+.benefit-list span{color:var(--muted);line-height:1.6}
+@media (max-width:700px){.benefit-list li{grid-template-columns:1fr;gap:5px}}
+.audience-list{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.audience-list li{border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;
+  font-weight:600;font-size:.93rem;background:var(--surface)}
+.trust-band{margin-top:34px;background:var(--soft);border-radius:12px;padding:28px}
+.trust-band h3{font-size:1.08rem;margin-bottom:8px}
+.trust-band p{color:var(--muted);margin:0;max-width:52em;line-height:1.65}
+.inline-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px}
+.text-link{border:0;background:transparent;padding:6px 0;color:var(--accent);font-weight:680;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:40px}
+.text-link:hover{color:var(--accent-hover)}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary,.details-box>summary,.why>summary,.source-details>summary{cursor:pointer;font-weight:660;color:var(--ink)}
+.faq summary{padding:18px 34px 18px 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker,.details-box>summary::-webkit-details-marker,
+.why>summary::-webkit-details-marker,.source-details>summary::-webkit-details-marker{display:none}
+.faq summary::after,.details-box>summary::after{content:"+";position:absolute;right:2px;top:50%;
+  transform:translateY(-50%);font-size:1.35rem;font-weight:450;color:var(--accent)}
+.faq details[open] summary::after,.details-box[open]>summary::after{content:"−"}
+.faq details p{color:var(--muted);margin:0 0 20px;max-width:52em;line-height:1.65}
+.final-cta{margin-top:64px;background:var(--verdict-bg);color:var(--verdict-ink);
+  border-radius:12px;padding:38px;display:flex;align-items:center;gap:28px;justify-content:space-between;flex-wrap:wrap}
+.final-cta h2{color:#fff;font-family:"Newsreader",Georgia,serif;font-weight:540;font-size:clamp(1.6rem,3vw,2.15rem)}
+.final-cta p{color:var(--verdict-muted);margin:10px 0 0;max-width:36em}
+.final-cta .btn{background:#fff;color:#1b1436}
+.final-cta .btn:hover{background:var(--verdict-accent)}
+@media (max-width:640px){.final-cta{padding:26px 22px}.final-cta .btn{width:100%}}
+.details-box{margin-top:24px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:0 28px}
+.details-box>summary{position:relative;padding:22px 38px 22px 0;font-size:1.05rem;list-style:none}
+.details-box>summary small{display:block;color:var(--muted);font-weight:500;font-size:.9rem;margin-top:4px;line-height:1.5}
+.details-box .details-body{padding:4px 0 28px;border-top:1px solid var(--line)}
+@media (max-width:640px){.details-box{padding:0 20px}}
+.why{margin:2px 0 20px;background:var(--soft);border-radius:8px;padding:13px 16px}
+.why>summary{font-size:.9rem;color:var(--accent);list-style:none}
+.why p{margin:8px 0 2px;color:var(--muted);font-size:.92rem;line-height:1.6}
+.source-details{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.source-details>summary{font-size:.88rem;color:var(--accent);list-style:none}
+.source-details p{color:var(--muted);font-size:.88rem;line-height:1.6;margin:9px 0 0}
+.page-head{max-width:48em;margin-bottom:36px}
+.page-head .eyebrow{margin-bottom:16px}
+.jump-links{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.jump-links button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:9px 15px;min-height:42px;font-weight:620;font-size:.9rem}
+.jump-links button:hover{border-color:var(--accent);color:var(--accent)}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+@media (max-width:820px){.method-grid{grid-template-columns:1fr}}
+.method-grid .card p,.method-grid .card li{color:var(--muted);line-height:1.65}
+.method-grid .card ul{margin:12px 0 0;padding-left:19px;display:grid;gap:8px}
+.glossary{margin:28px 0 0;border-top:1px solid var(--line)}
+.glossary div{display:grid;grid-template-columns:minmax(180px,.7fr) 1.6fr;gap:26px;
+  padding:16px 0;border-bottom:1px solid var(--line)}
+.glossary dt{font-weight:680;color:var(--ink)}
+.glossary dd{margin:0;color:var(--muted);line-height:1.6}
+@media (max-width:700px){.glossary div{grid-template-columns:1fr;gap:4px}}
+.verdict-confidence{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);
+  color:var(--verdict-muted);font-size:.92rem;line-height:1.6}
+.verdict-confidence strong{color:#fff}
+.plain-deadlines{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.plain-deadlines li{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.plain-deadlines .when{font-weight:680;color:var(--accent)}
+.plain-deadlines b{color:var(--ink)}
+.plain-deadlines p{margin:3px 0 0;color:var(--muted);font-size:.93rem;line-height:1.6}
+@media (max-width:640px){.plain-deadlines li{grid-template-columns:1fr;gap:4px}.navrow .btn{flex:1 1 160px}
+  .statline{flex-direction:column;gap:2px}.statline b{white-space:normal;text-align:left;overflow-wrap:anywhere}
+  .scen ul li{flex-wrap:wrap}}
+.foot-links{display:grid;gap:4px;justify-items:start}
+.foot-links button{border:0;background:transparent;color:var(--muted);padding:6px 0;font-weight:620;text-align:left}
+.foot-links button:hover{color:var(--accent)}
+
 /* ---------- rodapé ---------- */
 footer{margin-top:72px;border-top:1px solid var(--line);background:var(--footer-bg)}
 footer .wrap{padding-top:44px;padding-bottom:48px}
@@ -389,7 +491,7 @@ footer strong{color:var(--ink);font-weight:630}
     --soft:#f0edf9;--soft2:#eef1fc;--ok:#4c2fbf;--ok-bg:#f0edf9;
     --warn:#8a5a12;--warn-bg:#faf1de;--bad:#a83226;--bad-bg:#faf0ee;
     --track:#e3def0;--bar-idle:#d8d2e8;--header-bg:#fff;--footer-bg:#fff}
-  .stepper,.navrow,.no-print{display:none!important}
+  .topbar,.stepper,.navrow,.no-print{display:none!important}
   .screen{display:none!important}
   #screen-result.active{display:block!important}
   body{background:#fff}
@@ -410,10 +512,17 @@ footer strong{color:var(--ink);font-weight:630}
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="7" width="4.5" height="8" rx="1" fill="#ffffff"/><rect x="10.5" y="3" width="4.5" height="12" rx="1" fill="#b7a6ff"/></svg></span>
-      <span class="word"><b>Enquadra</b><i>í</i><small>Diagnóstico tributário · enquadrai.app</small></span>
-    </div>
-    <span class="proto-tag">enquadrai.app · Protótipo</span>
+    <button type="button" class="brand" data-go="landing" aria-label="Enquadraí — voltar ao início">
+      <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="7" width="4.5" height="8" rx="1" fill="#ffffff"/><rect x="10.5" y="3" width="4.5" height="12" rx="1" fill="#b7a6ff"/></svg></span>
+      <span class="word"><b>Enquadra</b><i>í</i><small>Diagnóstico tributário</small></span>
+    </button>
+    <nav class="main-nav" aria-label="Páginas do Enquadraí">
+      <button type="button" class="nav-link" data-go="landing" data-nav="landing">Início</button>
+      <button type="button" class="nav-link" data-nav-diagnostic data-nav="diagnostic">Diagnóstico</button>
+      <button type="button" class="nav-link" data-go="how" data-nav="how">Como funciona</button>
+      <button type="button" class="nav-link" data-go="legal" data-nav="legal">Base legal</button>
+      <button type="button" class="btn btn-primary nav-cta" data-focus-cnpj>Começar</button>
+    </nav>
   </div>
 </header>
 
@@ -423,105 +532,181 @@ footer strong{color:var(--ink);font-weight:630}
 
 <main class="wrap">
 
-<!-- ============ 1 · LANDING ============ -->
+<!-- ============ INÍCIO (comercial) ============ -->
 <section class="screen" id="screen-landing" aria-labelledby="h-landing">
   <div class="hero">
     <div>
-      <p class="eyebrow">Comércio · Indústria · Serviços · Tecnologia · Construção · Alimentação · Transporte · Saúde · Educação · MEI</p>
-      <h1 id="h-landing">Seu regime tributário provavelmente está certo? <span class="hl">Descubra quanto pode estar em jogo.</span></h1>
-      <p class="lead">Informe o CNPJ — ou escolha um perfil de exemplo — e responda a poucas perguntas adaptadas ao seu setor. O diagnóstico mostra se o regime atual provavelmente está certo, quanto pode estar em jogo e qual variável decide a comparação. Sem prometer veredito definitivo só pelo CNPJ.</p>
-      <ul class="promise-list">
-        <li><span class="ic" aria-hidden="true">01</span><div><b>Triagem pelo CNPJ e pelo setor.</b> <span>Anexo provável (I a V), Fator R quando se aplica, CPP fora do DAS no Anexo IV, ST/monofásico, limite do MEI.</span></div></li>
-        <li><span class="ic" aria-hidden="true">02</span><div><b>Perguntas adaptativas, poucos minutos.</b> <span>Faturamento, folha e pró-labore, mix de receita, custo, compras com nota, clientes, margem. “Não sei” é uma resposta válida.</span></div></li>
-        <li><span class="ic" aria-hidden="true">03</span><div><b>Comparação explicável.</b> <span>DAS integral × híbrido IBS/CBS, Presumido com presunção ponderada por parcela do mix e teste do Real — com premissas visíveis e grau de confiança.</span></div></li>
+      <p class="eyebrow">Para quem tem empresa e quer pagar o imposto certo</p>
+      <h1 id="h-landing">Você pode estar pagando imposto a mais. <span class="hl">Descubra em poucos minutos.</span></h1>
+      <p class="lead">Digite o CNPJ, responda a poucas perguntas sobre faturamento, equipe e vendas, e veja uma estimativa clara: quanto sua empresa paga hoje, quanto pagaria de outra forma e qual diferença pode existir por ano.</p>
+      <ul class="hero-note">
+        <li>Sem cadastro para começar</li>
+        <li>Resultado em reais por ano</li>
+        <li>Feito para levar ao seu contador</li>
       </ul>
     </div>
     <div class="card">
-      <h2>Começar pelo CNPJ</h2>
-      <p class="sub">Consultamos de verdade fontes públicas de CNPJ — <strong>BrasilAPI</strong>, com <strong>Minha Receita</strong> e <strong>CNPJ.ws</strong> como alternativas automáticas se a primeira falhar. Dados abertos da Receita Federal, base mensal, sem chave. Digite o CNPJ da sua empresa para começar.</p>
+      <h2>Comece pelo CNPJ da sua empresa</h2>
+      <p class="sub">Buscamos os dados públicos da empresa para você não precisar digitar tudo. Depois, você só confirma algumas informações e responde às perguntas.</p>
       <form id="form-cnpj" novalidate>
         <label class="f" for="cnpj">CNPJ da empresa</label>
         <input class="cnpj-input" id="cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off"
                placeholder="00.000.000/0000-00" aria-describedby="cnpj-hint cnpj-err" maxlength="18">
-        <p class="hint" id="cnpj-hint">Formato 00.000.000/0000-00. Validamos os dígitos no navegador e consultamos as fontes públicas — só o CNPJ é enviado.</p>
+        <p class="hint" id="cnpj-hint">Só o CNPJ é consultado. Faturamento e salários não vêm do cadastro — você informa valores aproximados nas perguntas.</p>
         <div class="err" id="cnpj-err" role="alert" tabindex="-1"></div>
         <div class="err-actions" id="cnpj-err-actions" hidden>
           <button class="btn btn-ghost" type="button" id="cnpj-retry">Tentar de novo</button>
-          <button class="btn btn-ghost" type="button" id="cnpj-manual-open">Informar dados manualmente</button>
-          <button class="btn btn-ghost" type="button" id="cnpj-use-example">Seguir com perfil de exemplo ↓</button>
+          <button class="btn btn-ghost" type="button" id="cnpj-manual-open">Preencher eu mesmo</button>
+          <button class="btn btn-ghost" type="button" id="cnpj-use-example">Ver um exemplo ↓</button>
         </div>
         <div style="height:16px"></div>
-        <button class="btn btn-primary btn-block" type="submit" id="cnpj-submit">Consultar CNPJ e ver triagem →</button>
+        <button class="btn btn-primary btn-block" type="submit" id="cnpj-submit">Começar meu diagnóstico →</button>
       </form>
       <div class="manual-panel" id="cnpj-manual" hidden>
-        <h3>Informar os dados da empresa manualmente</h3>
-        <p class="sub">Se a consulta automática estiver bloqueada neste navegador, preencha o essencial abaixo — ou cole o JSON da consulta feita em outro lugar (BrasilAPI, Minha Receita ou CNPJ.ws). Os dados ficam só nesta tela e são rotulados como informados por você.</p>
+        <h3>Preencha os dados da empresa</h3>
+        <p class="sub">Se a busca automática não funcionar neste navegador, informe o essencial abaixo. Os dados ficam só nesta tela e aparecem identificados como informados por você.</p>
         <div class="manual-grid">
-          <div class="full"><label class="f" for="m-razao">Razão social</label>
+          <div class="full"><label class="f" for="m-razao">Nome da empresa (razão social)</label>
             <input type="text" id="m-razao" autocomplete="organization" placeholder="Ex.: Minha Empresa LTDA"></div>
-          <div><label class="f" for="m-cnae">CNAE principal</label>
-            <input type="text" id="m-cnae" inputmode="numeric" placeholder="Ex.: 5611-2/03"></div>
-          <div><label class="f" for="m-cnae-desc">Descrição da atividade (opcional)</label>
+          <div><label class="f" for="m-cnae">Código da atividade (CNAE)</label>
+            <input type="text" id="m-cnae" inputmode="numeric" placeholder="Ex.: 5611-2/03">
+            <p class="hint">É o código da atividade principal no cadastro da empresa.</p></div>
+          <div><label class="f" for="m-cnae-desc">O que a empresa faz (opcional)</label>
             <input type="text" id="m-cnae-desc" placeholder="Ex.: Lanchonetes e similares"></div>
-          <div><label class="f" for="m-cidade">Município</label>
+          <div><label class="f" for="m-cidade">Cidade</label>
             <input type="text" id="m-cidade" placeholder="Ex.: Sorocaba"></div>
-          <div><label class="f" for="m-uf">UF</label>
+          <div><label class="f" for="m-uf">Estado (UF)</label>
             <input type="text" id="m-uf" maxlength="2" placeholder="SP" style="text-transform:uppercase"></div>
-          <div><label class="f" for="m-porte">Porte</label>
-            <select id="m-porte"><option value="">Não sei / não informado</option><option value="MICRO EMPRESA">ME — Microempresa</option><option value="EMPRESA DE PEQUENO PORTE">EPP — Empresa de pequeno porte</option><option value="DEMAIS">Demais portes</option></select></div>
-          <div><label class="f" for="m-situacao">Situação cadastral</label>
-            <select id="m-situacao"><option value="ATIVA">Ativa</option><option value="BAIXADA">Baixada</option><option value="INAPTA">Inapta</option><option value="SUSPENSA">Suspensa</option><option value="">Não sei</option></select></div>
-          <div><label class="f" for="m-simples">Optante pelo Simples Nacional?</label>
+          <div><label class="f" for="m-porte">Tamanho da empresa</label>
+            <select id="m-porte"><option value="">Não sei</option><option value="MICRO EMPRESA">Microempresa</option><option value="EMPRESA DE PEQUENO PORTE">Empresa de pequeno porte</option><option value="DEMAIS">Maior que pequeno porte</option></select></div>
+          <div><label class="f" for="m-situacao">A empresa está ativa?</label>
+            <select id="m-situacao"><option value="ATIVA">Sim, ativa</option><option value="BAIXADA">Baixada</option><option value="INAPTA">Inapta</option><option value="SUSPENSA">Suspensa</option><option value="">Não sei</option></select></div>
+          <div><label class="f" for="m-simples">Está no Simples Nacional (boleto mensal único)?</label>
             <select id="m-simples"><option value="">Não sei</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
-          <div><label class="f" for="m-mei">Optante pelo MEI?</label>
+          <div><label class="f" for="m-mei">É MEI?</label>
             <select id="m-mei"><option value="nao">Não</option><option value="sim">Sim</option><option value="">Não sei</option></select></div>
-          <div class="full"><label class="f" for="m-json">Ou cole o JSON da consulta (opcional)</label>
-            <textarea id="m-json" placeholder="{&quot;razao_social&quot;: &quot;…&quot;, &quot;cnae_fiscal&quot;: …}" spellcheck="false"></textarea>
-            <p class="hint">Aceita a resposta da BrasilAPI, da Minha Receita ou da CNPJ.ws. Dados de sócios (QSA), se vierem no JSON, são ignorados.</p></div>
+          <div class="full">
+            <details class="source-details">
+              <summary>Já tenho os dados da consulta em outro lugar</summary>
+              <label class="f" for="m-json" style="margin-top:14px">Cole o resultado da consulta (JSON, opcional)</label>
+              <textarea id="m-json" placeholder="{&quot;razao_social&quot;: &quot;…&quot;, &quot;cnae_fiscal&quot;: …}" spellcheck="false"></textarea>
+              <p>Aceita a resposta da BrasilAPI, da Minha Receita ou da CNPJ.ws. Dados de sócios, se vierem no texto colado, são ignorados.</p>
+            </details>
+          </div>
         </div>
         <div class="err" id="m-err" role="alert" tabindex="-1"></div>
         <div class="manual-actions">
-          <button class="btn btn-primary" type="button" id="m-submit">Usar estes dados e ver triagem →</button>
+          <button class="btn btn-primary" type="button" id="m-submit">Usar estes dados e continuar →</button>
           <button class="btn btn-ghost" type="button" id="m-cancel">Voltar</button>
         </div>
       </div>
-      <div class="note"><b>Fonte e limites</b><span><strong>BrasilAPI, Minha Receita ou CNPJ.ws — dados abertos da Receita Federal, base mensal.</strong> Tentamos as três, nessa ordem, até uma responder; a tela da empresa mostra qual fonte respondeu. Razão social, CNAEs, situação e opção pelo Simples/MEI vêm da consulta; faturamento e folha, não — entram nas perguntas. O regime regular de IBS/CBS atual também não vem dessa fonte e é confirmado com você na tela da empresa. Os perfis abaixo são demonstração rotulada.</span></div>
-      <p class="hint" style="margin-top:14px">Diagnóstico preliminar. Não substitui a análise do seu contador sobre documentos e apurações reais.</p>
+      <details class="source-details">
+        <summary>De onde vêm os dados da empresa?</summary>
+        <p>Consultamos fontes públicas de CNPJ — <strong>BrasilAPI</strong>, com <strong>Minha Receita</strong> e <strong>CNPJ.ws</strong> como alternativas automáticas. São dados abertos da Receita Federal, atualizados mensalmente. A tela seguinte mostra qual fonte respondeu. Faturamento, salários e vendas não vêm dessa consulta.</p>
+      </details>
+      <p class="hint" style="margin-top:14px">É um diagnóstico preliminar: ele mostra onde pode haver economia, mas não substitui a conferência do seu contador.</p>
     </div>
   </div>
-  <div class="profiles">
-    <h2>Ou comece por um perfil de exemplo</h2>
-    <p class="sub">Cada perfil pré-preenche empresa, CNAE ilustrativo, faturamento, folha, mix, margem, compras e clientes com números plausíveis e editáveis. Todos os perfis são fictícios e rotulados como exemplo.</p>
+
+  <div class="section-block">
+    <h2>Simples assim: três passos</h2>
+    <ol class="steps3">
+      <li><span class="n" aria-hidden="true">1</span><b>Digite o CNPJ</b><span>Encontramos a empresa e o tipo de atividade. Você só confere se está certo.</span></li>
+      <li><span class="n" aria-hidden="true">2</span><b>Responda a poucas perguntas</b><span>Faturamento, equipe, vendas e compras — valores aproximados servem, e “não sei” também é uma resposta.</span></li>
+      <li><span class="n" aria-hidden="true">3</span><b>Veja o resultado em reais</b><span>Quanto você paga hoje, quanto pagaria na melhor opção encontrada e a diferença por ano.</span></li>
+    </ol>
+  </div>
+
+  <div class="section-block">
+    <h2>O que você descobre</h2>
+    <ul class="benefit-list">
+      <li><b>Se pode estar pagando a mais</b><span>Comparamos as formas de pagar imposto que fazem sentido para o seu tipo de empresa e mostramos a diferença estimada em reais por ano — sem promessa milagrosa.</span></li>
+      <li><b>Se a forma atual parece certa</b><span>Às vezes a resposta é “continue como está”. Nesse caso, mostramos o que poderia mudar essa conclusão no futuro.</span></li>
+      <li><b>Prazos que você não pode perder</b><span>Algumas escolhas só podem ser feitas em janelas específicas do ano. O resultado destaca as próximas datas importantes para o seu caso.</span></li>
+      <li><b>Um relatório para o contador</b><span>Você sai com os números, as estimativas usadas e os pontos para conferir — uma conversa objetiva, em vez de começar do zero.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <h2>Para quem é</h2>
+    <p class="sub">Se a sua empresa emite nota e paga imposto todo mês, vale conferir. O diagnóstico se adapta ao tipo de negócio:</p>
+    <ul class="audience-list">
+      <li>Lojas e comércio</li><li>Restaurantes e alimentação</li><li>Prestadores de serviço</li>
+      <li>Tecnologia e consultoria</li><li>Profissionais liberais</li><li>Pequenas indústrias</li>
+      <li>Construção</li><li>Transporte</li><li>Clínicas e saúde</li><li>Escolas e cursos</li>
+      <li>MEI que está crescendo</li>
+    </ul>
+    <div class="trust-band">
+      <h3>Feito para decidir com segurança</h3>
+      <p>As contas usam as regras oficiais vigentes e todas as estimativas ficam abertas para conferência. As normas, leis e prazos completos estão numa página separada — você não precisa ler nada disso para fazer o diagnóstico. E a decisão final continua sendo com o seu contador, com os documentos reais da empresa.</p>
+      <div class="inline-links">
+        <button type="button" class="text-link" data-go="how">Entender como funciona</button>
+        <button type="button" class="text-link" data-go="legal">Ver a base legal e os prazos</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profiles" id="examples">
+    <h2>Quer ver como funciona antes de usar seu CNPJ?</h2>
+    <p class="sub">Escolha um exemplo fictício parecido com a sua empresa. Você pode mudar todos os valores nas perguntas e ver o resultado na hora.</p>
     <div class="profile-grid" id="profile-grid"></div>
+  </div>
+
+  <div class="section-block">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Preciso entender de contabilidade?</summary>
+        <p>Não. As perguntas são sobre a sua empresa — quanto fatura, quantas pessoas trabalham, para quem vende. Quando algum termo técnico aparece, ele vem explicado em linguagem simples.</p></details>
+      <details><summary>O resultado é definitivo?</summary>
+        <p>Não. É uma estimativa preliminar, feita com os valores aproximados que você informar. Ela serve para mostrar se vale a pena investigar uma mudança e o que conferir com o contador antes de decidir.</p></details>
+      <details><summary>E se eu não souber algum valor?</summary>
+        <p>Sem problema: marque “não sei” e seguimos com uma estimativa, avisando que o resultado fica menos certeiro. Valores aproximados já ajudam muito.</p></details>
+      <details><summary>Meus dados ficam guardados?</summary>
+        <p>Para buscar a empresa, só o CNPJ é consultado nas fontes públicas. As respostas das perguntas ficam no seu navegador durante o diagnóstico; neste protótipo, nada é enviado para um servidor nosso.</p></details>
+      <details><summary>Preciso trocar de contador?</summary>
+        <p>Não — pelo contrário. O relatório foi feito para você levar ao seu contador atual e decidir junto com ele, com os documentos e apurações reais da empresa.</p></details>
+      <details><summary>Quais formas de pagar imposto vocês comparam?</summary>
+        <p>As que fazem sentido para o seu tipo de empresa: o Simples Nacional (boleto mensal único), o Lucro Presumido (imposto sobre uma margem presumida), o Lucro Real (imposto sobre o lucro de verdade) e o MEI. Também comparamos pagar o novo imposto de 2027 junto no boleto ou separado, aproveitando créditos das compras.</p></details>
+      <details><summary>Quanto tempo leva?</summary>
+        <p>Poucos minutos. São cerca de dez perguntas curtas, uma de cada vez, e você pode voltar e corrigir qualquer resposta.</p></details>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <div>
+      <h2>Pronto para descobrir se está pagando a mais?</h2>
+      <p>Comece pelo CNPJ. Se a forma atual estiver certa, você ganha a tranquilidade de saber — e os prazos para continuar certo.</p>
+    </div>
+    <button type="button" class="btn" data-focus-cnpj>Começar meu diagnóstico →</button>
   </div>
 </section>
 
 <!-- ============ 2 · EMPRESA ============ -->
 <section class="screen" id="screen-company" aria-labelledby="h-company">
   <div class="sec-head">
-    <p class="eyebrow">Etapa 2 · Empresa encontrada</p>
-    <h2 id="h-company">Confira os dados cadastrais</h2>
+    <p class="eyebrow">Diagnóstico · passo 1 de 4</p>
+    <h2 id="h-company">É esta a sua empresa?</h2>
     <p id="company-intro"></p>
   </div>
   <div id="company-body"></div>
   <div class="navrow">
-    <button class="btn btn-ghost" data-go="landing">← Trocar CNPJ</button>
+    <button class="btn btn-ghost" data-go="landing">← Trocar de empresa</button>
     <span class="spacer"></span>
-    <button class="btn btn-primary" data-go="triage">Ver triagem automática →</button>
+    <button class="btn btn-primary" data-go="triage">Está certo, continuar →</button>
   </div>
 </section>
 
 <!-- ============ 3 · TRIAGEM ============ -->
 <section class="screen" id="screen-triage" aria-labelledby="h-triage">
   <div class="sec-head">
-    <p class="eyebrow">Etapa 3 · Triagem automática</p>
-    <h2 id="h-triage">O que o CNPJ já revela — e o que ele não decide</h2>
-    <p>Estas leituras vêm do setor, dos CNAEs e da situação cadastral de exemplo. Elas indicam onde olhar; os números das próximas perguntas é que decidem a comparação.</p>
+    <p class="eyebrow">Diagnóstico · passo 2 de 4</p>
+    <h2 id="h-triage">O que encontramos da sua empresa</h2>
+    <p>Antes das perguntas, um resumo do que o cadastro já mostra e do que mais pesa no imposto de uma empresa como a sua. Os números que faltam vêm nas próximas perguntas.</p>
   </div>
   <div class="triage" id="triage-body"></div>
-  <div id="triage-calendar"></div>
+  <div id="triage-next"></div>
   <div class="navrow">
-    <button class="btn btn-ghost" data-go="company">← Empresa</button>
+    <button class="btn btn-ghost" data-go="company">← Voltar</button>
     <span class="spacer"></span>
     <button class="btn btn-primary" data-go="quiz">Responder às perguntas →</button>
   </div>
@@ -531,7 +716,7 @@ footer strong{color:var(--ink);font-weight:630}
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz">
   <div class="qcard">
     <div class="progress" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="10" id="q-progressbar"><i id="q-progress" style="width:12.5%"></i></div>
-    <div class="qmeta"><span id="q-count">Pergunta 1 de 10</span><span>Valores de exemplo editáveis</span></div>
+    <div class="qmeta"><span id="q-count">Pergunta 1 de 10</span><span>Valores aproximados servem</span></div>
     <div class="card" id="q-body"></div>
     <div class="err" id="q-err" role="alert"></div>
     <div class="navrow">
@@ -547,29 +732,29 @@ footer strong{color:var(--ink);font-weight:630}
 <section class="screen" id="screen-result" aria-labelledby="h-result">
   <p class="print-only"><strong>Enquadraí · enquadrai.app — Diagnóstico Tributário, relatório preliminar.</strong></p>
   <div class="sec-head no-print">
-    <p class="eyebrow">Etapa 5 · Resultado</p>
-    <h2 id="h-result">Diagnóstico preliminar</h2>
-    <p>Todos os cenários usam a mesma receita, folha elegível estimada e mix de receitas do setor, no ano de transição selecionado. Ajuste a sensibilidade e veja o recálculo imediato.</p>
+    <p class="eyebrow">Seu resultado</p>
+    <h2 id="h-result">Quanto sua empresa pode economizar</h2>
+    <p>Primeiro, a resposta em linguagem simples. A conta completa, com todos os detalhes para você ou seu contador conferirem, fica recolhida mais abaixo.</p>
   </div>
 
   <div id="result-body" aria-live="polite"></div>
 
-  <!-- sensibilidade (fora do bloco recalculado, para não perder o foco) -->
-  <div class="card chart-card no-print" id="sensitivity-card">
-    <h2>Sensibilidade — o que mudaria a conclusão?</h2>
-    <p class="sub">Mova os controles: veredito, cartões, gráfico e variáveis decisivas recalculam na hora. Os valores partem das suas respostas.</p>
+  <!-- ajustes recolhidos (fora do bloco recalculado, para não perder o foco) -->
+  <details class="details-box no-print" id="sensitivity-details">
+    <summary>Ajustar os valores e ver o que muda<small>Teste outro faturamento, outra equipe ou outro ano — o resultado recalcula na hora. As estimativas técnicas também ficam aqui.</small></summary>
+    <div class="details-body" id="sensitivity-card">
     <div class="slider-row">
       <div class="sl-head"><label for="s-revenue">Faturamento de 12 meses</label><output id="s-revenue-out" for="s-revenue"></output></div>
       <input type="range" id="s-revenue" min="12000" max="8000000" step="10000">
-      <div class="range-marks"><span>R$ 12 mil</span><span>MEI 81k/110k · Simples 4,8 mi · presunção 5 mi</span></div>
+      <div class="range-marks"><span>R$ 12 mil</span><span>limites do MEI e do Simples marcados na conta detalhada</span></div>
     </div>
     <div class="slider-row">
-      <div class="sl-head"><label for="s-payroll">Folha formal de empregados mensal</label><output id="s-payroll-out" for="s-payroll"></output></div>
+      <div class="sl-head"><label for="s-payroll">Salários da equipe por mês (com registro)</label><output id="s-payroll-out" for="s-payroll"></output></div>
       <input type="range" id="s-payroll" min="0" max="150000" step="500">
       <div class="range-marks"><span>R$ 0</span><span>R$ 150 mil/mês</span></div>
     </div>
     <div class="slider-row">
-      <div class="sl-head"><label for="s-prolabore">Pró-labore declarado mensal</label><output id="s-prolabore-out" for="s-prolabore"></output></div>
+      <div class="sl-head"><label for="s-prolabore">Retirada dos sócios por mês (pró-labore)</label><output id="s-prolabore-out" for="s-prolabore"></output></div>
       <input type="range" id="s-prolabore" min="0" max="80000" step="500">
       <div class="range-marks"><span>R$ 0</span><span>R$ 80 mil/mês</span></div>
     </div>
@@ -580,56 +765,57 @@ footer strong{color:var(--ink);font-weight:630}
     </div>
     <div class="lead-grid">
       <div>
-        <label class="f" for="s-phase">Ano de referência da transição IBS/CBS</label>
+        <label class="f" for="s-phase">Ano que você quer simular</label>
         <select id="s-phase">
-          <option value="2027">2027 · CBS + IBS residual</option>
-          <option value="2028">2028 · CBS + IBS residual</option>
-          <option value="2029">2029 · ICMS/ISS a 90%</option>
-          <option value="2030">2030 · ICMS/ISS a 80%</option>
-          <option value="2031">2031 · ICMS/ISS a 70%</option>
-          <option value="2032">2032 · ICMS/ISS a 60%</option>
-          <option value="2033">2033 · IBS/CBS plenos</option>
+          <option value="2027">2027 · o novo imposto começa</option>
+          <option value="2028">2028 · novo imposto, impostos antigos cheios</option>
+          <option value="2029">2029 · impostos antigos começam a cair</option>
+          <option value="2030">2030 · transição em andamento</option>
+          <option value="2031">2031 · transição em andamento</option>
+          <option value="2032">2032 · quase no sistema novo</option>
+          <option value="2033">2033 · sistema novo completo</option>
         </select>
-        <p class="hint" id="s-phase-hint">Trocar o ano ajusta as premissas abaixo; você pode editá-las depois.</p>
+        <p class="hint" id="s-phase-hint">Trocar o ano ajusta as estimativas abaixo; você pode editá-las depois.</p>
       </div>
       <div>
-        <label class="f" for="s-iss" id="s-local-label">ISS/ICMS predominante (premissa editável)</label>
-        <div class="money"><input type="number" id="s-iss" min="0" max="25" step="0.1" value="3" inputmode="decimal"><span class="suffix">% s/ receita</span></div>
-        <p class="hint">Alíquota antes do fator de transição do ano. Confira benefício real do município/estado.</p>
+        <label class="f" for="s-iss" id="s-local-label">Imposto da cidade/estado (estimativa)</label>
+        <div class="money"><input type="number" id="s-iss" min="0" max="25" step="0.1" value="3" inputmode="decimal"><span class="suffix">% das vendas</span></div>
+        <p class="hint">Percentual sobre as vendas, antes da redução dos anos de transição. Confira o valor real da sua cidade/estado.</p>
       </div>
       <div>
-        <label class="f" for="s-ibsshare">Parcela IBS/CBS dentro do DAS (premissa)</label>
-        <div class="money"><input type="number" id="s-ibsshare" min="0" max="60" step="0.1" value="16.6" inputmode="decimal"><span class="suffix">% do DAS</span></div>
-        <p class="hint">Varia por anexo, faixa e ano; 16,60% é uma premissa de referência para 2027 (Anexo III, 3ª faixa) — ajuste à repartição do seu DAS.</p>
+        <label class="f" for="s-ibsshare">Parte do boleto do Simples que é o novo imposto (IBS/CBS)</label>
+        <div class="money"><input type="number" id="s-ibsshare" min="0" max="60" step="0.1" value="16.6" inputmode="decimal"><span class="suffix">% do boleto</span></div>
+        <p class="hint">Varia conforme a tabela, a faixa e o ano. É uma estimativa editável — seu contador pode conferir a composição real do seu boleto mensal (DAS).</p>
       </div>
       <div>
-        <label class="f" for="s-regular">Alíquota regular IBS/CBS do ano (premissa)</label>
+        <label class="f" for="s-regular">Percentual do novo imposto fora do Simples (IBS/CBS)</label>
         <div class="money"><input type="number" id="s-regular" min="0" max="40" step="0.1" value="10.5" inputmode="decimal"><span class="suffix">% s/ receita</span></div>
-        <p class="hint">2027: referência de 10,5% (CBS de 10,4% + IBS de 0,1%). Anos seguintes são cenário editável, não alíquota legal fechada.</p>
+        <p class="hint">Para 2027 usamos 10,5% como referência. Nos anos seguintes, é um cenário editável, não um percentual fechado em lei.</p>
       </div>
       <div>
-        <label class="f" for="s-thirteenth">13º estimado no Fator R</label>
-        <div class="money"><input type="number" id="s-thirteenth" min="0" max="20" step="0.01" value="8.33" inputmode="decimal"><span class="suffix">% da folha anual</span></div>
-        <p class="hint">Padrão: um salário anualizado (8,33% da folha de empregados de 12 meses).</p>
+        <label class="f" for="s-thirteenth">13º salário estimado</label>
+        <div class="money"><input type="number" id="s-thirteenth" min="0" max="20" step="0.01" value="8.33" inputmode="decimal"><span class="suffix">% dos salários do ano</span></div>
+        <p class="hint">Padrão: um salário a mais por ano (8,33% dos salários de 12 meses).</p>
       </div>
       <div>
-        <label class="f" for="s-fgts">FGTS elegível estimado no Fator R</label>
+        <label class="f" for="s-fgts">FGTS estimado</label>
         <div class="money"><input type="number" id="s-fgts" min="0" max="20" step="0.1" value="8" inputmode="decimal"><span class="suffix">% s/ salários + 13º</span></div>
-        <p class="hint">Só entra FGTS efetivamente recolhido; ajuste se houver verbas não elegíveis.</p>
+        <p class="hint">Só entra FGTS efetivamente recolhido. Ajuste se parte dos pagamentos não contar.</p>
       </div>
       <div>
-        <label class="f" for="s-fatorr-cpp">CPP elegível estimada no Fator R</label>
-        <div class="money"><input type="number" id="s-fatorr-cpp" min="0" max="40" step="0.1" value="20" inputmode="decimal"><span class="suffix">% s/ folha + 13º + pró-labore</span></div>
-        <p class="hint">Piso de 20%, sem RAT/terceiros. Só entra CPP efetivamente recolhida.</p>
+        <label class="f" for="s-fatorr-cpp">INSS patronal estimado (CPP)</label>
+        <div class="money"><input type="number" id="s-fatorr-cpp" min="0" max="40" step="0.1" value="20" inputmode="decimal"><span class="suffix">% s/ salários + 13º + sócios</span></div>
+        <p class="hint">Usamos o piso de 20%, sem adicionais. Só entra o que é efetivamente recolhido.</p>
       </div>
     </div>
-    <button class="btn btn-ghost" id="s-reset" type="button">↺ Voltar às respostas do questionário</button>
-  </div>
+    <button class="btn btn-ghost" id="s-reset" type="button">↺ Voltar às minhas respostas</button>
+    </div>
+  </details>
 
   <!-- lead fictício -->
   <div class="card chart-card no-print" id="lead-card">
-    <h2>Receber o relatório completo</h2>
-    <p class="sub">No produto real: PDF completo mediante cadastro, envio ao contador e monitoramento de Fator R, limite do MEI, faixa do Simples e prazos. <strong>Neste protótipo, nada é enviado a servidor algum</strong> — o formulário só demonstra a tela.</p>
+    <h2>Quer levar isso para o seu contador?</h2>
+    <p class="sub">Receba o relatório completo, envie para o seu contador e seja avisado dos prazos e limites que importam para a sua empresa. <strong>Neste protótipo, o formulário apenas demonstra a tela</strong> — nenhum dado é enviado.</p>
     <form id="form-lead" novalidate>
       <div class="lead-grid">
         <div><label class="f" for="lead-name">Nome</label><input type="text" id="lead-name" autocomplete="name" placeholder="Seu nome"></div>
@@ -640,28 +826,129 @@ footer strong{color:var(--ink);font-weight:630}
             <option>Relatório completo em PDF</option>
             <option>Enviar para meu contador</option>
             <option>Revisão com contador parceiro</option>
-            <option>Monitorar Fator R / limite do MEI e prazos do híbrido</option>
+            <option>Avisos de prazos e limites da minha empresa</option>
           </select></div>
       </div>
       <label class="checkline" for="lead-consent">
         <input type="checkbox" id="lead-consent">
-        <span>Autorizo o contato sobre este diagnóstico e o monitoramento de prazos.
-        <small>Consentimento registrado com finalidade, data e canal; cancelável a qualquer momento. (Demonstração — nenhum dado sai do navegador.)</small></span>
+        <span>Autorizo o contato sobre este diagnóstico e os avisos de prazos.
+        <small>Você pode cancelar quando quiser. (Demonstração — nenhum dado sai do navegador.)</small></span>
       </label>
       <div class="err" id="lead-err" role="alert"></div>
       <div class="success" id="lead-ok" role="status"></div>
       <div style="height:16px"></div>
-      <button class="btn btn-deep" type="submit">Solicitar relatório (demonstração)</button>
+      <button class="btn btn-deep" type="submit">Quero receber o relatório</button>
     </form>
   </div>
 
   <div class="navrow no-print">
     <button class="btn btn-ghost" data-go="quiz">← Revisar respostas</button>
     <span class="spacer"></span>
-    <button class="btn btn-ghost" id="btn-download" type="button">Baixar resumo (.txt)</button>
-    <button class="btn btn-primary" id="btn-print" type="button">Imprimir / salvar PDF</button>
+    <button class="btn btn-ghost" id="btn-download" type="button">Baixar o resumo</button>
+    <button class="btn btn-primary" id="btn-print" type="button">Imprimir ou salvar em PDF</button>
   </div>
   <div class="note no-print" id="print-note" hidden><b>Nota</b><span>Relatório preparado para impressão: use <strong>Ctrl+P</strong> (ou o menu ⋯ → Imprimir / Salvar como PDF) do navegador. Só o resultado e as premissas entram na página impressa.</span></div>
+</section>
+
+<!-- ============ BASE LEGAL ============ -->
+<section class="screen" id="screen-legal" aria-labelledby="h-legal">
+  <div class="page-head">
+    <p class="eyebrow">Transparência</p>
+    <h2 id="h-legal">Base legal e prazos</h2>
+    <p>Aqui ficam as normas, leis, resoluções e prazos por trás das contas — com artigo, vigência e link para a fonte oficial. Você não precisa ler nada disto para fazer o diagnóstico; esta página é para conferir, e para o seu contador.</p>
+    <div class="jump-links">
+      <button type="button" data-scroll-target="legal-deadlines">Prazos e cronograma</button>
+      <button type="button" data-scroll-target="legal-norms">Normas por regra</button>
+      <button type="button" data-scroll-target="legal-transition">Transição do novo imposto</button>
+    </div>
+  </div>
+  <div id="legal-deadlines"></div>
+  <div class="card chart-card" id="legal-norms">
+    <h2>Normas por regra</h2>
+    <p class="sub">Artigo, vigência e fonte oficial de cada regra usada no cálculo. Valores marcados como estimativa editável não são percentuais fechados em lei.</p>
+    <div id="legal-basis"></div>
+    <p class="hint" id="legal-version"></p>
+    <p class="validation-line golden-status"></p>
+  </div>
+  <div class="card chart-card" id="legal-transition">
+    <h2>Transição IBS/CBS (o novo imposto sobre consumo)</h2>
+    <p class="sub">Como o sistema novo entra, ano a ano, até substituir os impostos atuais sobre consumo.</p>
+    <div id="legal-timeline"></div>
+  </div>
+  <div class="navrow">
+    <button type="button" class="btn btn-ghost" data-go="landing">← Voltar ao início</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-primary" data-nav-diagnostic>Ir para o diagnóstico →</button>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA / PARA CONTADORES ============ -->
+<section class="screen" id="screen-how" aria-labelledby="h-how">
+  <div class="page-head">
+    <p class="eyebrow">Como funciona · para contadores</p>
+    <h2 id="h-how">Como o diagnóstico chega ao resultado</h2>
+    <p>Metodologia, fontes de dados e limites — em linguagem direta, para o empresário entender e o contador conferir.</p>
+  </div>
+  <div class="method-grid">
+    <div class="card">
+      <h2>O caminho, passo a passo</h2>
+      <ul>
+        <li><strong>Buscamos a empresa pelo CNPJ</strong> em fontes públicas e mostramos o que encontramos: atividade, situação e se está no Simples ou no MEI.</li>
+        <li><strong>Perguntamos o que o cadastro não mostra:</strong> faturamento, equipe, de onde vem o dinheiro, compras com nota, clientes, margem e crescimento.</li>
+        <li><strong>Comparamos as opções na mesma base:</strong> a forma atual e as alternativas que fazem sentido para o tipo de empresa, incluindo o novo imposto sobre consumo a partir de 2027.</li>
+        <li><strong>Mostramos a diferença em reais por ano</strong>, o que mais influencia o resultado, os prazos próximos e os pontos para validar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>De onde vêm os números</h2>
+      <ul>
+        <li><strong>Cadastro:</strong> BrasilAPI, Minha Receita ou CNPJ.ws — dados abertos da Receita Federal, base mensal. A tela da empresa indica a fonte e a data da consulta.</li>
+        <li><strong>Suas respostas:</strong> valores aproximados informados nas perguntas. “Não sei” vira uma estimativa sinalizada, nunca um número inventado em silêncio.</li>
+        <li><strong>Estimativas abertas:</strong> percentuais do novo imposto, imposto local e encargos estimados aparecem como premissas editáveis nos detalhes do cálculo.</li>
+        <li><strong>Regras oficiais:</strong> cada regra tem artigo, vigência e fonte na <button type="button" class="text-link" data-go="legal" style="min-height:0;padding:0">base legal</button>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Limites do diagnóstico</h2>
+      <ul>
+        <li>É <strong>preliminar</strong>: não é parecer contábil ou jurídico, não apura imposto e não troca a empresa de regime.</li>
+        <li>Não enxerga documentos, apurações reais, benefícios locais nem particularidades do contrato social — isso é a conferência com o contador.</li>
+        <li>Pagamento sem documento <strong>não entra</strong> em salário, custo ou crédito. Se existir, o caminho é regularizar, não otimizar em cima dele.</li>
+        <li>Custos de contabilidade e sistemas ficam fora da comparação e devem ser somados à parte.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Para o contador conferir</h2>
+      <ul>
+        <li>Os detalhes do cálculo trazem cenários, valores usados, estimativas editáveis e a conta de cada opção.</li>
+        <li>Pontos típicos de validação: enquadramento da atividade, separação de receitas com tratamento próprio, imposto local e benefícios, créditos das compras e perfil dos clientes.</li>
+        <li>O resumo baixável reúne resultado, premissas, prazos e bases legais para anexar à conversa com o cliente.</li>
+      </ul>
+      <p class="validation-line golden-status"></p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2>Termos que aparecem nos detalhes, sem mistério</h2>
+    <dl class="glossary">
+      <div><dt>Regime tributário</dt><dd>A forma como a empresa paga imposto: Simples Nacional, Lucro Presumido, Lucro Real ou MEI.</dd></div>
+      <div><dt>DAS</dt><dd>O boleto mensal único do Simples Nacional (e do MEI), que junta vários impostos numa guia só.</dd></div>
+      <div><dt>Anexo do Simples</dt><dd>A tabela de percentuais que vale para a atividade da empresa dentro do Simples. Tabelas diferentes, impostos diferentes.</dd></div>
+      <div><dt>Fator R</dt><dd>A relação entre o que a empresa gasta com equipe formal e o que fatura. Em algumas atividades, passar de 28% coloca a empresa numa tabela mais barata do Simples.</dd></div>
+      <div><dt>CPP</dt><dd>A contribuição patronal ao INSS sobre salários e retirada dos sócios. Em algumas atividades ela é paga fora do boleto do Simples.</dd></div>
+      <div><dt>Presunção</dt><dd>No Lucro Presumido, a lei presume uma margem de lucro sobre as vendas e cobra imposto sobre essa margem — mesmo que o lucro real seja outro.</dd></div>
+      <div><dt>IBS e CBS</dt><dd>Os novos impostos sobre consumo da reforma tributária, que entram a partir de 2027 e substituem gradualmente os atuais. Quem compra com nota pode aproveitar créditos.</dd></div>
+      <div><dt>ST / monofásico</dt><dd>Produtos cujo imposto já foi recolhido antes, na indústria ou no distribuidor. Eles precisam ser separados na conta para não pagar duas vezes.</dd></div>
+    </dl>
+  </div>
+
+  <div class="final-cta">
+    <div>
+      <h2>Quer ver o seu caso?</h2>
+      <p>Digite o CNPJ e responda a poucas perguntas. O resultado vem em reais por ano, pronto para conversar com o contador.</p>
+    </div>
+    <button type="button" class="btn" data-focus-cnpj>Começar meu diagnóstico →</button>
+  </div>
 </section>
 
 </main>
@@ -671,25 +958,20 @@ footer strong{color:var(--ink);font-weight:630}
     <div class="foot-grid">
       <div>
         <h3>Enquadraí · enquadrai.app</h3>
-        <p><strong>Enquadraí</strong> é o diagnóstico tributário para todo empresário, em <strong>enquadrai.app</strong>.</p>
-        <h3 style="margin-top:26px">Limites deste diagnóstico</h3>
-        <p>Diagnóstico <strong>preliminar</strong>: o cadastro vem da consulta real a uma fonte pública de CNPJ (BrasilAPI, Minha Receita ou CNPJ.ws — dados abertos da Receita Federal, base mensal) quando um CNPJ é informado; os perfis de exemplo são fictícios e rotulados, e faturamento/folha são declarados nas perguntas. Ele não é parecer contábil/jurídico, não apura tributos e não troca regime. A decisão final exige documentos, apurações reais e validação do contador.</p>
-        <p><strong>Pagamentos sem documento não entram</strong> em folha do Fator R, custo dedutível ou crédito de IBS/CBS — aqui eles só apareceriam como risco a regularizar.</p>
+        <p>Descubra se a sua empresa está pagando o imposto certo — em poucos minutos, em linguagem simples, com a conta aberta para o seu contador conferir.</p>
       </div>
       <div>
-        <h3>Como ler cada número</h3>
-        <ul>
-          <li><strong>Fato público:</strong> cadastro, CNAEs, situação e Simples/MEI da consulta à fonte pública indicada na tela da empresa (base mensal) — ou do perfil de exemplo, quando rotulado.</li>
-          <li><strong>Dado declarado:</strong> respostas do questionário (editáveis).</li>
-          <li><strong>Estimativa:</strong> DAS, híbrido, Presumido e piso do Real calculados no navegador.</li>
-          <li><strong>A validar:</strong> presunção por atividade, segregação ST/monofásico e exportação, equiparação/redução de saúde quando elegível, ISS/ICMS e benefícios locais.</li>
-        </ul>
+        <h3>Páginas</h3>
+        <div class="foot-links">
+          <button type="button" data-go="landing">Início</button>
+          <button type="button" data-nav-diagnostic>Diagnóstico</button>
+          <button type="button" data-go="how">Como funciona</button>
+          <button type="button" data-go="legal">Base legal e prazos</button>
+        </div>
       </div>
       <div>
-        <h3>Bases legais por regra</h3>
-        <div id="legal-basis-footer"></div>
-        <p>Regras conferidas em <strong>20/12/2026</strong> e versionadas por vigência. Antes de decidir, confira se houve regulamentação posterior.</p>
-        <p class="validation-line" id="golden-status"></p>
+        <h3>Importante</h3>
+        <p>Diagnóstico <strong>preliminar</strong>: mostra onde pode haver economia, mas não substitui a análise do seu contador sobre documentos e apurações reais. Nenhuma troca de regime deve ser feita só com base nesta estimativa.</p>
       </div>
     </div>
   </div>
@@ -878,66 +1160,66 @@ var SECTORS = {
   industria:   {label:"Indústria", anexo:"II", fatorR:false, localType:"ICMS", goods:true,
                 mix:[["Produtos industrializados","fabricação própria",8,12],["Revenda de mercadorias","produtos de terceiros",8,12],["Serviços","industrialização p/ terceiros, manutenção",32,32],["Exportação","vendas ao exterior",8,12]]},
   alimentacao: {label:"Alimentação / restaurante", anexo:"I", fatorR:false, localType:"ICMS/ISS", goods:true,
-                mix:[["Refeições e alimentos","consumo no local e delivery",8,12],["Bebidas","inclui itens monofásicos/ST",8,12],["Eventos e serviços","buffet, locação de espaço",32,32],["Outros","demais receitas",32,32]]},
+                mix:[["Refeições e alimentos","consumo no local e delivery",8,12],["Bebidas","cerveja, refrigerante e outras bebidas",8,12],["Eventos e serviços","buffet, locação de espaço",32,32],["Outros","demais receitas",32,32]]},
   servicos:    {label:"Serviços em geral", anexo:"III", fatorR:false, localType:"ISS", goods:false,
                 mix:[["Serviço principal","atividade-fim da empresa",32,32],["Serviços secundários","outras prestações",32,32],["Locação de bens móveis","equipamentos e veículos",32,32],["Outros","demais receitas",32,32]]},
-  intelectual: {label:"Tecnologia / serviços intelectuais", anexo:"V", fatorR:true, localType:"ISS", goods:false,
+  intelectual: {label:"Tecnologia e serviços especializados", anexo:"V", fatorR:true, localType:"ISS", goods:false,
                 mix:[["Software / SaaS","assinaturas e licenças",32,32],["Consultoria e projetos","serviços intelectuais",32,32],["Suporte e manutenção","contratos recorrentes",32,32],["Outros","treinamentos e demais",32,32]]},
-  liberal:     {label:"Profissional liberal / sociedade profissional", anexo:"V", fatorR:true, localType:"ISS", goods:false,
+  liberal:     {label:"Profissional liberal", anexo:"V", fatorR:true, localType:"ISS", goods:false,
                 mix:[["Honorários principais","atividade regulamentada",32,32],["Consultoria / pareceres","serviços intelectuais",32,32],["Outros serviços","demais prestações",32,32],["Outros","demais receitas",32,32]]},
   construcao:  {label:"Construção civil", anexo:"IV", fatorR:false, localType:"ISS", goods:false,
-                mix:[["Obras com material","empreitada com fornecimento",8,12],["Obras só mão de obra","empreitada de serviços",32,32],["Reformas e manutenção","serviços prediais; sem material relevante, 32%/32%",32,32],["Outros","demais receitas",32,32]]},
-  saude:       {label:"Saúde / SST", anexo:"III", fatorR:true, localType:"ISS", goods:false,
-                mix:[["Exames e diagnóstico","laboratoriais, imagem, ECG/EEG, audiometria…",32,32],["Consultas","atendimento médico/ocupacional consultivo",32,32],["PGR, PCMSO, perícias e consultoria SST","programas, laudos, perícias, consultoria",32,32],["Treinamentos e outros serviços","cursos, palestras e demais receitas",32,32]]},
+                mix:[["Obras com material","empreitada com fornecimento",8,12],["Obras só mão de obra","empreitada de serviços",32,32],["Reformas e manutenção","serviços prediais e reparos",32,32],["Outros","demais receitas",32,32]]},
+  saude:       {label:"Saúde e segurança do trabalho", anexo:"III", fatorR:true, localType:"ISS", goods:false,
+                mix:[["Exames e diagnóstico","laboratoriais, imagem, ECG/EEG, audiometria…",32,32],["Consultas","atendimento médico/ocupacional consultivo",32,32],["Programas de segurança e saúde ocupacional","PGR, PCMSO, laudos, perícias e consultoria",32,32],["Treinamentos e outros serviços","cursos, palestras e demais receitas",32,32]]},
   transporte:  {label:"Transporte", anexo:"III", fatorR:false, localType:"ICMS/ISS", goods:false,
                 mix:[["Transporte de cargas","fretes intermunicipais/interestaduais",8,12],["Transporte de passageiros","fretamento e linhas",16,12],["Logística e armazenagem","serviços acessórios",32,32],["Outros","demais receitas",32,32]]},
   educacao:    {label:"Educação", anexo:"III", fatorR:false, localType:"ISS", goods:false,
-                mix:[["Mensalidades / cursos","ensino regular e livre",32,32],["Treinamentos corporativos","capacitação de equipes",32,32],["Material e outros","venda de material; eventos a segregar",8,12],["Outros","demais receitas",32,32]]},
+                mix:[["Mensalidades / cursos","ensino regular e livre",32,32],["Treinamentos corporativos","capacitação de equipes",32,32],["Material e outros","venda de material, eventos e demais receitas",8,12],["Outros","demais receitas",32,32]]},
   mei:         {label:"MEI", anexo:"III", fatorR:false, localType:"ISS", goods:false,
-                mix:[["Serviços","prestação de serviços",32,32],["Comércio","venda de mercadorias",8,12],["Indústria artesanal","produção própria",8,12],["Outros","demais receitas; natureza a validar",32,32]]}
+                mix:[["Serviços","prestação de serviços",32,32],["Comércio","venda de mercadorias",8,12],["Indústria artesanal","produção própria",8,12],["Outros","demais receitas",32,32]]}
 };
 var REVENUE_TYPES = [["mercadorias","Mercadorias"],["industrializados","Produtos industrializados"],
   ["servicos","Serviços"],["locacao","Locação"],["misto","Misto"]];
 
 /* ---------- perfis de exemplo (todos fictícios) ---------- */
 var PROFILES = [
- {id:"clinica", label:"Clínica / SST", desc:"Exemplo fictício: exames + PGR/PCMSO, Fator R decisivo.",
+ {id:"clinica", label:"Clínica / SST", desc:"Exames e programas ocupacionais. O peso da equipe muda o imposto.",
   sector:"saude", revenueType:"servicos", fictitious:true,
   company:{name:"Clínica Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"8630-5/03", cnaeDesc:"Atividade médica ambulatorial restrita a consultas (CNAE ilustrativo)"},
   revenue:600000, payrollMonthly:15000, prolabore:5000, mix:[80,0,20,0], b2b:80, clientProfile:"maioria",
   purchasesMonthly:10000, cmvPct:10, margin:20, growthRevenue:10, growthPayroll:5,
   localRate:3, stPct:0, exportPct:0, ibsShareDAS:16.6, regularRate:10.5},
- {id:"varejo", label:"Loja de varejo", desc:"Comércio no Anexo I: margem, custo da mercadoria e ST mandam.",
+ {id:"varejo", label:"Loja de varejo", desc:"Loja que revende produtos. Margem e custo da mercadoria mandam.",
   sector:"comercio", revenueType:"mercadorias", fictitious:true,
   company:{name:"Loja Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"4781-4/00", cnaeDesc:"Comércio varejista de artigos do vestuário"},
   revenue:1200000, payrollMonthly:18000, prolabore:6000, mix:[85,10,5,0], b2b:20, clientProfile:"poucos",
   purchasesMonthly:62000, cmvPct:62, margin:12, growthRevenue:10, growthPayroll:5,
   localRate:4, stPct:25, exportPct:0, ibsShareDAS:22, regularRate:10.5},
- {id:"industria", label:"Pequena indústria", desc:"Anexo II, vendas B2B: créditos de IBS/CBS pesam na decisão.",
+ {id:"industria", label:"Pequena indústria", desc:"Fábrica que vende para outras empresas. Compras com nota pesam.",
   sector:"industria", revenueType:"industrializados", fictitious:true,
   company:{name:"Indústria Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"2511-0/00", cnaeDesc:"Fabricação de estruturas metálicas"},
   revenue:2400000, payrollMonthly:45000, prolabore:10000, mix:[80,10,5,5], b2b:85, clientProfile:"maioria",
   purchasesMonthly:96000, cmvPct:48, margin:15, growthRevenue:12, growthPayroll:8,
   localRate:5, stPct:10, exportPct:5, ibsShareDAS:22, regularRate:10.5},
- {id:"tecnologia", label:"Tecnologia / intelectual", desc:"Sujeita ao Fator R: folha elegível define Anexo III ou V.",
+ {id:"tecnologia", label:"Tecnologia / intelectual", desc:"Software e consultoria. O tamanho da equipe formal muda a tabela.",
   sector:"intelectual", revenueType:"servicos", fictitious:true,
   company:{name:"Tech Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"6201-5/01", cnaeDesc:"Desenvolvimento de programas de computador sob encomenda"},
   revenue:900000, payrollMonthly:20000, prolabore:5000, mix:[55,30,10,5], b2b:95, clientProfile:"maioria",
   purchasesMonthly:6000, cmvPct:5, margin:28, growthRevenue:25, growthPayroll:15,
   localRate:2, stPct:0, exportPct:10, ibsShareDAS:16.6, regularRate:10.5},
- {id:"construtora", label:"Construtora", desc:"Anexo IV: CPP patronal fica fora do DAS — some os dois.",
+ {id:"construtora", label:"Construtora", desc:"Obras com equipe própria. Parte do custo fica fora do boleto mensal.",
   sector:"construcao", revenueType:"servicos", fictitious:true,
   company:{name:"Construtora Exemplo LTDA (fictícia)", city:"Cidade/UF", cnae:"4120-4/00", cnaeDesc:"Construção de edifícios"},
   revenue:1800000, payrollMonthly:60000, prolabore:10000, mix:[60,25,10,5], b2b:70, clientProfile:"metade",
   purchasesMonthly:45000, cmvPct:35, margin:14, growthRevenue:8, growthPayroll:5,
   localRate:3, stPct:0, exportPct:0, ibsShareDAS:14, regularRate:10.5},
- {id:"restaurante", label:"Restaurante", desc:"Alimentação no Anexo I: CMV, bebidas monofásicas e folha.",
+ {id:"restaurante", label:"Restaurante", desc:"Refeições, delivery e bebidas. Custo dos ingredientes manda.",
   sector:"alimentacao", revenueType:"misto", fictitious:true,
   company:{name:"Restaurante Exemplo LTDA (fictício)", city:"Cidade/UF", cnae:"5611-2/01", cnaeDesc:"Restaurantes e similares"},
   revenue:720000, payrollMonthly:16000, prolabore:5000, mix:[70,20,5,5], b2b:10, clientProfile:"poucos",
   purchasesMonthly:20000, cmvPct:32, margin:10, growthRevenue:10, growthPayroll:6,
   localRate:3, stPct:15, exportPct:0, ibsShareDAS:22, regularRate:10.5},
- {id:"mei", label:"MEI", desc:"Triagem própria: DAS por atividade, R$ 81 mil em 2026 e R$ 110 mil em 2027.",
+ {id:"mei", label:"MEI", desc:"Quem trabalha por conta própria e está perto do limite do MEI.",
   sector:"mei", revenueType:"servicos", fictitious:true,
   company:{name:"Prestador Exemplo MEI (fictício)", city:"Cidade/UF", cnae:"8219-9/99", cnaeDesc:"Preparação de documentos e serviços especializados de apoio administrativo"},
   revenue:72000, payrollMonthly:0, prolabore:0, mix:[100,0,0,0], b2b:40, clientProfile:"metade",
@@ -1137,7 +1419,7 @@ function compute(s){
             ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
             [s.localType+" transição "+transitionYear+" ("+fmtNum(s.localRate*phase.localFactor)+"%)", brl(local)],
             ["CPP 20% s/ folha + 13º + pró-labore", brl(cpp)]],
-     caveat:"Piso conservador: sem RAT e contribuições a terceiros. Presunção ponderada pelo mix"+
+     caveat:"Estimativa conservadora, sem adicionais sobre a folha. Margem presumida média conforme a divisão do faturamento"+
        (excessRevenue>0 ? "; acréscimo legal aplicado só sobre "+brl(excessRevenue)+" acima de R$ 5 mi." : ".")});
   if (presSeg) scenarios.push(
     {id:"presSeg", name: isHealth(s) ? "Presumido c/ equiparação parcial" : "Presumido c/ segregação ST do tributo local", total:presSeg.total,
@@ -1145,14 +1427,14 @@ function compute(s){
             ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
             [s.localType+(isHealth(s)?"":" após ST")+" ("+transitionYear+")", brl(presSeg.components.local)],
             ["CPP 20% s/ folha + 13º + pró-labore", brl(cpp)]],
-     caveat: isHealth(s) ? "Equiparação só sobre exames — hipótese a validar (Anvisa, serviço elegível). Piso sem RAT/terceiros."
-                         : "Segregação ST aplicada ao ICMS/ISS local; IBS/CBS regular não foi zerado por premissa genérica. Validar por NCM/produto. Piso sem RAT/terceiros."});
+     caveat: isHealth(s) ? "Benefício só sobre exames — hipótese a confirmar (exigências específicas e serviço elegível), sem adicionais sobre a folha."
+                         : "Separação dos produtos já tributados aplicada ao imposto local; o novo imposto não foi zerado por estimativa genérica. Conferir produto a produto, sem adicionais sobre a folha."});
   scenarios.push(
     {id:"real", name:"Lucro Real (teste de viabilidade · "+transitionYear+")", total:realPiso,
      lines:[["CPP 20% s/ folha + "+s.localType, brl(cpp+local)],
             ["IBS/CBS líquido de créditos", brl(consumoRegularLiquido)],
             ["IRPJ + CSLL s/ margem", brl(irReal+csllReal)]],
-     caveat:"Piso simplificado, não é apuração. Só aprofundar se margem/créditos indicarem chance real."});
+     caveat:"Estimativa simplificada, não é a apuração completa. Só aprofundar se margem e créditos indicarem chance real."});
 
   var sorted = scenarios.slice().sort(function(a,b){return a.total-b.total;});
   var best = sorted[0];
@@ -1164,17 +1446,17 @@ function compute(s){
   var confScore = 3, confWhy = [];
   if (unknownCount>=2){ confScore--; confWhy.push(unknownCount+" respostas “não sei”"); }
   else if (unknownCount===1) confWhy.push("1 resposta “não sei”");
-  if (gap < 0.05){ confScore--; confWhy.push("cenários próximos entre si"); }
-  if (s.fatorRSubject && Math.abs(fatorR - RULES.fatorRLimiar) < 0.02){ confScore--; confWhy.push("Fator R perto do limiar de 28%"); }
-  if (s.genericCompany){ confScore--; confWhy.push("cadastro não confirmado"); }
+  if (gap < 0.05){ confScore--; confWhy.push("as opções estão muito próximas no custo"); }
+  if (s.fatorRSubject && Math.abs(fatorR - RULES.fatorRLimiar) < 0.02){ confScore--; confWhy.push("o peso dos salários está perto do ponto que muda a tabela"); }
+  if (s.genericCompany){ confScore--; confWhy.push("cadastro da empresa não confirmado"); }
   if (s.realData && s.situacaoCadastral && s.situacaoCadastral!=="ATIVA"){ confScore--; confWhy.push("situação cadastral "+s.situacaoCadastral.toLowerCase()+" na base pública"); }
-  if (s.realData && s.ibsRegimeConfirm==="nao-sei") confWhy.push("regime regular de IBS/CBS atual não confirmado");
-  if (s.stPct >= 20){ confScore--; confWhy.push("parcela relevante de ST/monofásico a segregar por produto"); }
-  if (s.exportPct > 0) confWhy.push("exportação com tratamento próprio a validar");
-  if (rev > RULES.simplesLimite) confWhy.push("receita acima do limite do Simples (R$ 4,8 mi)");
-  if (excessRevenue > 0) confWhy.push("acréscimo de presunção acima de R$ 5 mi aplicado");
+  if (s.realData && s.ibsRegimeConfirm==="nao-sei") confWhy.push("a forma de pagar o novo imposto ainda não foi confirmada");
+  if (s.stPct >= 20){ confScore--; confWhy.push("parte relevante das vendas já teve imposto recolhido antes"); }
+  if (s.exportPct > 0) confWhy.push("vendas para fora do Brasil têm regras próprias a conferir");
+  if (rev > RULES.simplesLimite) confWhy.push("faturamento acima do limite do Simples");
+  if (excessRevenue > 0) confWhy.push("faturamento alto muda a conta do Lucro Presumido");
   confScore = Math.max(1, Math.min(3, confScore));
-  if (!confWhy.length) confWhy.push("respostas completas e distância clara entre cenários");
+  if (!confWhy.length) confWhy.push("respostas completas e diferença clara entre as opções");
 
   var folhaMinima28 = rev*RULES.fatorRLimiar;
   var eligiblePerBase = payroll.baseAnnual > 0 ? payroll.eligible/payroll.baseAnnual : 1.37;
@@ -1247,7 +1529,7 @@ function transitionTimelineHTML(){
     '<div><b>2033</b><span>IBS/CBS plenos; ICMS/ISS extintos.</span></div>'+
   '</div>';
 }
-function calendarHTML(s, heading){
+function calendarHTML(s, heading, includeTimeline){
   var events = calendarEventsFor(s);
   return '<div class="card calendar-card"><h2>'+esc(heading)+'</h2>'+
     '<p class="sub">Datas versionadas e conferidas em 20/12/2026 para '+
@@ -1259,8 +1541,8 @@ function calendarHTML(s, heading){
         '<p>'+esc(ev.desc)+'</p><p class="basis">'+esc(ev.basis)+' · '+
         '<a href="'+esc(ev.url)+'" target="_blank" rel="noopener noreferrer">fonte oficial</a></p></div>'+
         '<span class="status '+st.cls+'">'+st.label+'</span></li>';
-    }).join("")+'</ul>'+transitionTimelineHTML()+
-    '<p class="hint">Premissas por ano do IBS/CBS são editáveis na sensibilidade do resultado; fatores de redução de ICMS/ISS seguem a transição legal.</p></div>';
+    }).join("")+'</ul>'+(includeTimeline===false?"":transitionTimelineHTML())+
+    '<p class="hint">As premissas por ano do IBS/CBS são editáveis nos detalhes do resultado; os fatores de redução de ICMS/ISS seguem a transição legal.</p></div>';
 }
 function legalBasisHTML(){
   return '<ul class="legal-list">'+RULES.legalBasis.map(function(item){
@@ -1268,6 +1550,20 @@ function legalBasisHTML(){
       '<p>'+esc(item.desc)+'</p><p class="validity">Vigência: '+esc(item.validity)+' · '+
       '<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">texto/fonte oficial</a></p></li>';
   }).join("")+'</ul>';
+}
+function renderLegalPage(){
+  document.getElementById("legal-deadlines").innerHTML =
+    calendarHTML({mei:false}, "Cronograma — Simples Nacional") +
+    calendarHTML({mei:true}, "Cronograma — MEI", false);
+  document.getElementById("legal-basis").innerHTML = legalBasisHTML();
+  document.getElementById("legal-timeline").innerHTML = transitionTimelineHTML();
+  document.getElementById("legal-version").textContent =
+    "Versão das regras: "+RULES.version+". Antes de decidir, confira se houve regulamentação posterior.";
+}
+function localTaxPlain(s){
+  if (s.localType==="ISS") return "ISS — imposto da cidade sobre serviços";
+  if (s.localType==="ICMS") return "ICMS — imposto do estado sobre mercadorias";
+  return "ICMS/ISS — impostos do estado e da cidade";
 }
 function presumptionText(s){
   var w = weightedPresumptions(s,false);
@@ -1445,8 +1741,8 @@ function meiText(rd){
   if (rd.opcaoMei===false) return "Não optante pelo MEI na base consultada.";
   return "Opção pelo MEI não informada na fonte.";
 }
-var IBS_CONFIRM_LABEL = {das:"dentro do DAS (sem regime regular)",
-  regular:"regime regular de IBS/CBS (híbrido)", "nao-sei":"não sei / a confirmar"};
+var IBS_CONFIRM_LABEL = {das:"junto no boleto mensal do Simples",
+  regular:"separado, com créditos das compras", "nao-sei":"não sei / a confirmar"};
 function isManualSource(rd){ return !!rd && rd.sourceLabel==="manual"; }
 function sourceName(rd){ return isManualSource(rd) ? "dados informados manualmente" : ((rd&&rd.sourceLabel)||"BrasilAPI"); }
 function sourceFull(rd){
@@ -1512,7 +1808,7 @@ function setCnpjLoading(on, sourceName_){
   var btn = document.getElementById("cnpj-submit");
   btn.disabled = on; cnpjInput.disabled = on;
   btn.setAttribute("aria-busy", on ? "true" : "false");
-  btn.textContent = on ? ("Consultando "+(sourceName_||"as fontes públicas")+"…") : "Consultar CNPJ e ver triagem →";
+  btn.textContent = on ? "Procurando sua empresa…" : "Começar meu diagnóstico →";
 }
 function showCnpjError(msg){
   var err = document.getElementById("cnpj-err");
@@ -1605,9 +1901,9 @@ function lookupCNPJ(digits){
       });
       var msg;
       if (allNotFound)
-        msg = "CNPJ não encontrado nas bases públicas consultadas (BrasilAPI, Minha Receita e CNPJ.ws — dados abertos da Receita Federal). Confira os dígitos — a base é mensal e pode não ter empresa recém-aberta. Você pode tentar de novo, informar os dados manualmente ou seguir com um perfil de exemplo.";
+        msg = "Não encontramos esse CNPJ nas bases públicas. Confira os números — empresas recém-abertas podem ainda não aparecer, porque a base é atualizada uma vez por mês. Você pode tentar de novo, preencher os dados você mesmo ou ver um exemplo.";
       else
-        msg = "Não foi possível consultar nenhuma das fontes públicas de CNPJ (BrasilAPI, Minha Receita e CNPJ.ws) neste navegador — falha de rede ou bloqueio do ambiente. Tente de novo, informe os dados da empresa manualmente ou siga com um perfil de exemplo.";
+        msg = "Não conseguimos consultar o CNPJ neste navegador agora. Tente de novo, preencha os dados da empresa você mesmo ou veja um exemplo.";
       showCnpjError(msg);
       return;
     }
@@ -1639,7 +1935,7 @@ function submitManualCNPJ(){
   hideManualError();
   var digits = cnpjInput.value.replace(/\D/g,"");
   if (digits.length!==14 || !validCNPJ(digits)){
-    showManualError("Informe primeiro um CNPJ válido no campo acima — os dados manuais são vinculados a ele.");
+    showManualError("Digite primeiro um CNPJ válido no campo acima.");
     return;
   }
   var jsonText = document.getElementById("m-json").value.trim();
@@ -1647,12 +1943,12 @@ function submitManualCNPJ(){
     var parsed;
     try { parsed = JSON.parse(jsonText); }
     catch(e){
-      showManualError("O JSON colado não é válido. Confira a cópia ou preencha os campos manualmente.");
+      showManualError("O texto colado não é um resultado de consulta válido. Confira a cópia ou preencha os campos acima.");
       return;
     }
     var data = (parsed && parsed.estabelecimento) ? normalizeCnpjWs(parsed) : parsed;
     if (!data || !data.razao_social){
-      showManualError("O JSON colado não traz razão social reconhecível (BrasilAPI, Minha Receita ou CNPJ.ws). Confira a cópia ou preencha os campos manualmente.");
+      showManualError("O texto colado não traz o nome da empresa de forma reconhecível. Confira a cópia ou preencha os campos acima.");
       return;
     }
     hideCnpjError();
@@ -1662,12 +1958,12 @@ function submitManualCNPJ(){
   var razao = document.getElementById("m-razao").value.trim();
   var cnaeDigits = document.getElementById("m-cnae").value.replace(/\D/g,"");
   if (!razao){
-    showManualError("Informe a razão social da empresa.");
+    showManualError("Informe o nome da empresa.");
     document.getElementById("m-razao").focus();
     return;
   }
   if (cnaeDigits.length!==7){
-    showManualError("Informe o CNAE principal com 7 dígitos (ex.: 5611-2/03) — é ele que define o setor e as perguntas.");
+    showManualError("Informe o código da atividade com 7 números (ex.: 5611-2/03) — é ele que define o tipo de empresa e as perguntas.");
     document.getElementById("m-cnae").focus();
     return;
   }
@@ -1697,37 +1993,74 @@ function submitManualCNPJ(){
   }, digits, "manual");
 }
 
-/* ---------- navegação ---------- */
+/* ---------- navegação em páginas (sem recarregar) ---------- */
+var PAGES = ["landing","company","triage","quiz","result","legal","how"];
 var SCREENS = [
-  {id:"landing", label:"CNPJ"}, {id:"company", label:"Empresa"}, {id:"triage", label:"Triagem"},
+  {id:"company", label:"Sua empresa"}, {id:"triage", label:"O que encontramos"},
   {id:"quiz", label:"Perguntas"}, {id:"result", label:"Resultado"}
 ];
 var current = "landing", visited = {landing:true};
+var diagnosticStarted = false, lastDiagnostic = "company";
+function isDiagnostic(id){ return SCREENS.some(function(x){ return x.id===id; }); }
 function renderStepper(){
+  var bar = document.querySelector(".stepper");
+  bar.classList.toggle("show", isDiagnostic(current));
   var el = document.getElementById("stepper");
   el.innerHTML = SCREENS.map(function(s,i){
     var cur = s.id===current, done = visited[s.id] && !cur;
     return '<button type="button" class="step-btn'+(done?" done":"")+'" data-step="'+s.id+'"'+
       (cur?' aria-current="step"':"")+(visited[s.id]?"":" disabled")+
-      ' aria-label="Etapa '+(i+1)+': '+s.label+'"><span class="n">'+(done?"✓":(i+1))+'</span><span class="lbl">'+s.label+'</span></button>';
+      ' aria-label="Passo '+(i+1)+' de '+SCREENS.length+': '+s.label+'"><span class="n">'+(done?"✓":(i+1))+'</span><span class="lbl">'+s.label+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(el.querySelectorAll("[data-step]"), function(b){
     b.addEventListener("click", function(){ go(b.getAttribute("data-step")); });
   });
 }
-function go(id){
-  current = id; visited[id] = true;
-  SCREENS.forEach(function(s){
-    document.getElementById("screen-"+s.id).classList.toggle("active", s.id===id);
+function renderMainNav(){
+  var active = isDiagnostic(current) ? "diagnostic" : current;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
+    if (b.getAttribute("data-nav")===active) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
   });
-  renderStepper();
+}
+function go(id){
+  if (PAGES.indexOf(id)<0) id = "landing";
+  current = id; visited[id] = true;
+  if (isDiagnostic(id)){ diagnosticStarted = true; lastDiagnostic = id; }
+  PAGES.forEach(function(page){
+    document.getElementById("screen-"+page).classList.toggle("active", page===id);
+  });
+  renderStepper(); renderMainNav();
   if (id==="result") initResult();
-  window.scrollTo({top:0, behavior:"smooth"});
+  if (id==="legal") renderLegalPage();
+  window.scrollTo({top:0, behavior:"auto"});
   var h = document.querySelector("#screen-"+id+" h1, #screen-"+id+" h2");
   if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
 }
-Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(b){
-  b.addEventListener("click", function(){ go(b.getAttribute("data-go")); });
+function goDiagnostic(){
+  if (diagnosticStarted){ go(lastDiagnostic); return; }
+  focusCnpj();
+}
+function focusCnpj(){
+  go("landing");
+  var input = document.getElementById("cnpj");
+  input.scrollIntoView({behavior:"smooth", block:"center"});
+  input.focus({preventScroll:true});
+}
+document.addEventListener("click", function(ev){
+  if (!ev.target.closest) return;
+  var goBtn = ev.target.closest("[data-go]");
+  if (goBtn){ go(goBtn.getAttribute("data-go")); return; }
+  if (ev.target.closest("[data-nav-diagnostic]")){ goDiagnostic(); return; }
+  if (ev.target.closest("[data-focus-cnpj]")){ focusCnpj(); return; }
+  var jumpBtn = ev.target.closest("[data-scroll-target]");
+  if (jumpBtn){
+    var target = document.getElementById(jumpBtn.getAttribute("data-scroll-target"));
+    if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+});
+window.addEventListener("beforeprint", function(){
+  Array.prototype.forEach.call(document.querySelectorAll("#screen-result details"), function(d){ d.open = true; });
 });
 
 /* ---------- perfis de exemplo ---------- */
@@ -1767,12 +2100,12 @@ function submitCNPJ(){
   var digits = cnpjInput.value.replace(/\D/g,"");
   if (digits.length!==14){
     cnpjInput.setAttribute("aria-invalid","true");
-    showCnpjError("Informe os 14 dígitos do CNPJ — ou escolha um perfil de exemplo abaixo.");
+    showCnpjError("Digite os 14 números do CNPJ — ou veja um exemplo abaixo, sem usar o seu.");
     return;
   }
   if (!validCNPJ(digits)){
     cnpjInput.setAttribute("aria-invalid","true");
-    showCnpjError("Dígitos verificadores inválidos — confira o CNPJ digitado antes de consultar.");
+    showCnpjError("Esse CNPJ parece ter algum número errado. Confira e tente de novo.");
     return;
   }
   lookupCNPJ(digits);
@@ -1806,34 +2139,45 @@ function sectorOptions(sel){
     return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+esc(SECTORS[k].label)+'</option>';
   }).join("");
 }
+function anexoPlain(){
+  return state.fatorRSubject
+    ? "Tabela III ou V do Simples, conforme o peso dos salários"
+    : "Tabela "+state.anexoBase+" do Simples";
+}
+function fatorPlain(){
+  return state.fatorRSubject
+    ? "Sim. Se os salários formais passarem de 28% do faturamento, a tabela fica mais barata (isso é o chamado Fator R)."
+    : "Não. Neste tipo de empresa, o tamanho da equipe não muda a tabela do Simples.";
+}
+function inferencePlain(rd){
+  var reason = rd.inferenceReason || "";
+  if (reason.indexOf("MEI")>=0) return "porque o cadastro mostra a opção pelo MEI";
+  if (reason.indexOf("Anexo IV")>=0)
+    return "pela atividade cadastrada; neste tipo de atividade, parte do custo da equipe fica fora do boleto mensal do Simples";
+  return "pela atividade principal cadastrada";
+}
 function renderCompany(){
   var intro = document.getElementById("company-intro"), body = document.getElementById("company-body");
   if (state.realData){ renderRealCompany(intro, body); return; }
   var sec = SECTORS[state.sector];
-  intro.innerHTML = state.genericCompany
-    ? "Este CNPJ é válido, mas <strong>não vamos inventar um cadastro real</strong>. Escolha o setor/atividade e ajuste os dados genéricos; no produto, aqui entraria a consulta cadastral com fonte e data-base."
-    : "Perfil de exemplo <strong>claramente fictício</strong>, com números plausíveis e editáveis para testar o fluxo do setor. Troque pelos dados da sua empresa nas perguntas.";
+  intro.innerHTML = "Você escolheu um <strong>exemplo fictício</strong> para ver como funciona. Confira o tipo de empresa e siga: nas perguntas, você pode trocar todos os valores pelos da sua empresa.";
   body.innerHTML =
-  '<div class="grid2"><div class="card"><h2>'+esc(state.company.name)+' '+
-    (state.genericCompany?'<span class="tag warn">Sem consulta real</span>':'<span class="tag">Fictício</span>')+'</h2>'+
-  '<p class="sub">'+(state.cnpjDigits ? 'CNPJ informado: <span class="mono">'+esc(maskCNPJ(state.cnpjDigits))+'</span>' : 'Sem CNPJ — perfil de demonstração.')+'</p>'+
+  '<div class="grid2"><div class="card"><h2>'+esc(state.company.name)+' <span class="tag">Exemplo fictício</span></h2>'+
+  '<p class="sub">Empresa inventada para demonstração — nenhum dado aqui é de uma empresa real.</p>'+
   '<div class="lead-grid">'+
-    '<div><label class="f" for="g-name">Razão social</label><input type="text" id="g-name" aria-label="Razão social" value="'+esc(state.company.name)+'"></div>'+
-    '<div><label class="f" for="g-city">Município / UF</label><input type="text" id="g-city" aria-label="Município e UF" value="'+esc(state.company.city)+'"></div>'+
-    '<div><label class="f" for="g-cnae">CNAE principal (ilustrativo)</label><input type="text" id="g-cnae" aria-label="CNAE principal ilustrativo" value="'+esc(state.company.cnae)+'" placeholder="0000-0/00"></div>'+
-    '<div><label class="f" for="g-sector">Setor / atividade</label><select id="g-sector">'+sectorOptions(state.sector)+'</select></div>'+
-    '<div><label class="f" for="g-regime">Regime atual (declarado)</label><select id="g-regime"><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>MEI</option><option>Não sei</option></select></div>'+
-  '</div>'+
-  '<div class="note"><b>Nota</b><span>'+(state.genericCompany
-    ? 'Sem cadastro confirmado, o grau de confiança do resultado cai um nível — como aconteceria com dado público desatualizado ou divergente.'
-    : 'Nenhum dado deste perfil é de uma empresa real. Os valores servem para navegar e testar a lógica do setor.')+'</span></div></div>'+
-  '<div class="card"><h2>Enquadramento provável</h2><p class="sub" id="g-cnae-desc">'+esc(state.company.cnaeDesc||"Informe o CNAE e o setor para ver o enquadramento provável.")+'</p><dl class="kv">'+
-    '<div><dt>Setor</dt><dd id="g-kv-sector">'+esc(sec.label)+'</dd></div>'+
-    '<div><dt>Anexo provável do Simples</dt><dd id="g-kv-anexo">Anexo '+state.anexoBase+(state.fatorRSubject?" × V (Fator R)":"")+'</dd></div>'+
-    '<div><dt>Fator R</dt><dd id="g-kv-fatorr">'+(state.fatorRSubject?"Aplica-se — folha decide o anexo":"Não se aplica a este setor")+'</dd></div>'+
-    '<div><dt>Presunção no Presumido</dt><dd id="g-kv-pres">'+presumptionText(state)+'<small>'+esc(presumptionDetailText(state))+'</small></dd></div>'+
-    '<div><dt>Tributo local predominante</dt><dd id="g-kv-local">'+state.localType+'</dd></div>'+
-    '<div><dt>Tipo principal de receita</dt><dd>'+esc((REVENUE_TYPES.filter(function(r){return r[0]===state.revenueType;})[0]||[])[1]||"")+'</dd></div>'+
+    '<div><label class="f" for="g-name">Nome da empresa</label><input type="text" id="g-name" value="'+esc(state.company.name)+'"></div>'+
+    '<div><label class="f" for="g-city">Cidade / estado</label><input type="text" id="g-city" value="'+esc(state.company.city)+'"></div>'+
+    '<div><label class="f" for="g-cnae">Código da atividade (CNAE)</label><input type="text" id="g-cnae" value="'+esc(state.company.cnae)+'" placeholder="0000-0/00">'+
+    '<p class="hint">Código ilustrativo da atividade principal.</p></div>'+
+    '<div><label class="f" for="g-sector">Tipo de empresa</label><select id="g-sector">'+sectorOptions(state.sector)+'</select></div>'+
+    '<div><label class="f" for="g-regime">Como paga imposto hoje</label><select id="g-regime"><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>MEI</option><option>Não sei</option></select></div>'+
+  '</div></div>'+
+  '<div class="card"><h2>O que isso sugere</h2><p class="sub" id="g-cnae-desc">'+esc(state.company.cnaeDesc||"")+'</p><dl class="kv">'+
+    '<div><dt>Tipo de empresa</dt><dd id="g-kv-sector">'+esc(sec.label)+'</dd></div>'+
+    '<div><dt>Tabela provável no Simples</dt><dd id="g-kv-anexo">'+esc(anexoPlain())+'<small>As tabelas do Simples são chamadas de “anexos”.</small></dd></div>'+
+    '<div><dt>O peso dos salários muda o imposto?</dt><dd id="g-kv-fatorr">'+esc(fatorPlain())+'</dd></div>'+
+    '<div><dt>Imposto da cidade/estado</dt><dd id="g-kv-local">'+esc(localTaxPlain(state))+'</dd></div>'+
+    '<div><dt>Principal fonte de receita</dt><dd>'+esc((REVENUE_TYPES.filter(function(r){return r[0]===state.revenueType;})[0]||[])[1]||"")+'</dd></div>'+
   '</dl></div></div>';
   ["g-name","g-city","g-cnae"].forEach(function(id){
     document.getElementById(id).addEventListener("input", function(e){
@@ -1844,38 +2188,35 @@ function renderCompany(){
   });
   document.getElementById("g-sector").addEventListener("change", function(e){
     applySector(e.target.value);
-    var s2 = SECTORS[state.sector];
-    document.getElementById("g-kv-sector").textContent = s2.label;
-    document.getElementById("g-kv-anexo").textContent = "Anexo "+state.anexoBase+(state.fatorRSubject?" × V (Fator R)":"");
-    document.getElementById("g-kv-fatorr").textContent = state.fatorRSubject?"Aplica-se — folha decide o anexo":"Não se aplica a este setor";
-    document.getElementById("g-kv-pres").innerHTML = presumptionText(state)+'<small>'+esc(presumptionDetailText(state))+'</small>';
-    document.getElementById("g-kv-local").textContent = state.localType;
+    document.getElementById("g-kv-sector").textContent = SECTORS[state.sector].label;
+    document.getElementById("g-kv-anexo").innerHTML = esc(anexoPlain())+'<small>As tabelas do Simples são chamadas de “anexos”.</small>';
+    document.getElementById("g-kv-fatorr").textContent = fatorPlain();
+    document.getElementById("g-kv-local").textContent = localTaxPlain(state);
     renderTriage(); renderQuestion();
   });
 }
 
-
-/* ---------- Empresa: dados reais da consulta (ou manuais) ---------- */
+/* ---------- Empresa: dados reais da consulta (ou informados) ---------- */
 function renderRealCompany(intro, body){
   var rd = state.realData, sec = SECTORS[state.sector];
   var ativa = rd.situacao==="ATIVA";
   intro.innerHTML = isManualSource(rd)
-    ? "Dados <strong>informados manualmente por você</strong> (a consulta automática não respondeu neste navegador), registrados em "+esc(rd.consultedAt)+". Confira se estão certos antes de seguir; faturamento e folha entram nas perguntas."
-    : "Dados reais consultados agora na <strong>"+esc(sourceFull(rd))+"</strong> (consulta em "+esc(rd.consultedAt)+"). Confira se é a empresa certa antes de seguir; faturamento e folha não vêm do CNPJ e entram nas perguntas.";
+    ? "Estes são os dados <strong>que você informou</strong>, registrados em "+esc(rd.consultedAt)+". Confira se estão certos antes de seguir."
+    : "Encontramos a empresa na <strong>"+esc(sourceName(rd))+"</strong> (consulta em "+esc(rd.consultedAt)+"). Confira se é a empresa certa antes de seguir.";
   var kv = [];
   if (rd.nomeFantasia && rd.nomeFantasia.toUpperCase()!==rd.razaoSocial.toUpperCase())
     kv.push(["Nome fantasia", esc(prettyName(rd.nomeFantasia))]);
-  kv.push(["Setor inferido", esc(sec.label)+"<small>"+esc(rd.inferenceReason)+"</small>"]);
-  kv.push(["Município / UF", esc(state.company.city||"Não informado")]);
-  if (rd.dataInicio) kv.push(["Início de atividade", esc(fmtDateBR(rd.dataInicio))]);
-  kv.push(["Porte", esc(porteLabel(rd.porte))]);
-  if (rd.naturezaJuridica) kv.push(["Natureza jurídica", esc(prettyName(rd.naturezaJuridica))]);
-  if (rd.capitalSocial!=null) kv.push(["Capital social", brl(rd.capitalSocial)]);
-  kv.push(["Simples Nacional", esc(simplesText(rd).replace(/\.$/,""))]);
+  kv.push(["Tipo de empresa", esc(sec.label)+"<small>"+esc(inferencePlain(rd))+"</small>"]);
+  kv.push(["Cidade / estado", esc(state.company.city||"Não informado")]);
+  if (rd.dataInicio) kv.push(["Aberta em", esc(fmtDateBR(rd.dataInicio))]);
+  kv.push(["Tamanho no cadastro", esc(porteLabel(rd.porte))]);
+  if (rd.naturezaJuridica) kv.push(["Tipo de empresa no cadastro", esc(prettyName(rd.naturezaJuridica))]);
+  if (rd.capitalSocial!=null) kv.push(["Capital social declarado", brl(rd.capitalSocial)]);
+  kv.push(["Está no Simples Nacional?", esc(simplesText(rd).replace(/\.$/,""))]);
   var mt = meiText(rd);
-  kv.push(["MEI", mt ? esc(mt.replace(/\.$/,"")) : "Não optante pelo MEI na base consultada"]);
-  kv.push(["IBS/CBS (regime regular)", "Não consta nesta fonte<small>confirme abaixo: dentro do DAS × híbrido</small>"]);
-  kv.push(["Fonte", esc(sourceName(rd))+(isManualSource(rd) ? "" : " — Receita Federal, base mensal")+"<small>"+(isManualSource(rd) ? "registrado em " : "consulta em ")+esc(rd.consultedAt)+"</small>"]);
+  kv.push(["É MEI?", mt ? esc(mt.replace(/\.$/,"")) : "Não consta como MEI na base consultada"]);
+  kv.push(["Novo imposto de 2027 (IBS/CBS)", "Não aparece neste cadastro<small>você confirma abaixo como a empresa vai pagar</small>"]);
+  kv.push(["Fonte", esc(sourceName(rd))+(isManualSource(rd) ? "" : " — dados abertos da Receita Federal")+"<small>"+(isManualSource(rd) ? "registrado em " : "consulta em ")+esc(rd.consultedAt)+"</small>"]);
   var cnaeItems = '<li><span class="code">'+esc(rd.cnaePrincipal.codigo)+'</span><span>'+esc(rd.cnaePrincipal.descricao)+'</span><span class="tag main">Principal</span></li>' +
     rd.cnaesSecundarios.map(function(c){
       return '<li><span class="code">'+esc(c.codigo)+'</span><span>'+esc(c.descricao)+'</span></li>';
@@ -1887,29 +2228,28 @@ function renderRealCompany(intro, body){
   '<dl class="kv">'+kv.map(function(row){
       return '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>';
     }).join("")+'</dl>'+
-  '<p class="source-line">Fonte: <b>'+esc(sourceFull(rd))+'</b>. Dados de sócios (QSA) não são exibidos.</p></div>'+
-  '<div class="card"><h2>Atividades (CNAEs)</h2><p class="sub">O CNAE sugere o enquadramento; quem decide é a atividade efetivamente exercida e o mix de receitas.'+
-    (rd.cnaesSecundarios.length ? ' '+rd.cnaesSecundarios.length+' CNAE(s) secundário(s) na consulta.' : ' Sem CNAEs secundários na consulta.')+'</p>'+
+  '<p class="source-line">Fonte: <b>'+esc(sourceFull(rd))+'</b>. Dados de sócios não são exibidos.</p></div>'+
+  '<div class="card"><h2>Atividades cadastradas</h2><p class="sub">Cada atividade tem um código, chamado CNAE. Ele sugere como a empresa é tributada, mas quem decide é o que a empresa realmente faz e vende.'+
+    (rd.cnaesSecundarios.length ? ' Além da principal, há '+rd.cnaesSecundarios.length+' atividade(s) secundária(s) no cadastro.' : ' Não há atividades secundárias no cadastro.')+'</p>'+
   '<ul class="cnae-list">'+cnaeItems+'</ul></div></div>'+
-  '<div class="card" style="margin-top:24px"><h2>Setor inferido e confirmações</h2>'+
-  '<p class="sub">Inferimos <strong>'+esc(sec.label)+'</strong> a partir de '+esc(rd.inferenceReason)+'. Corrija se a atividade efetiva for outra — questionário e motor se adaptam. Os números de partida (faturamento, folha, mix) vêm do perfil de exemplo “'+esc(rd.templateLabel)+'” e são ajustados nas perguntas; nenhum deles veio do CNPJ.</p>'+
+  '<div class="card" style="margin-top:24px"><h2>Confirme o tipo de empresa</h2>'+
+  '<p class="sub">Entendemos que é uma empresa de <strong>'+esc(sec.label)+'</strong>, '+esc(inferencePlain(rd))+'. Se na prática for outra coisa, corrija aqui — as perguntas se adaptam. Os valores iniciais das perguntas são de um exemplo parecido (“'+esc(rd.templateLabel)+'”); nenhum deles veio do CNPJ.</p>'+
   '<div class="lead-grid">'+
-    '<div><label class="f" for="r-sector">Setor / atividade</label><select id="r-sector">'+sectorOptions(state.sector)+'</select>'+
+    '<div><label class="f" for="r-sector">Tipo de empresa</label><select id="r-sector">'+sectorOptions(state.sector)+'</select>'+
     '<p class="hint" id="r-anexo-hint"></p></div>'+
-    '<div><label class="f" for="r-ibs">IBS/CBS hoje: dentro do DAS ou regime regular (híbrido)?</label>'+
+    '<div><label class="f" for="r-ibs">Sobre o novo imposto que começa em 2027, como a empresa vai pagar?</label>'+
     '<select id="r-ibs">'+
-      '<option value="nao-sei"'+(state.ibsRegimeConfirm==="nao-sei"?" selected":"")+'>Não sei / a confirmar</option>'+
-      '<option value="das"'+(state.ibsRegimeConfirm==="das"?" selected":"")+'>Dentro do DAS (sem opção pelo regime regular)</option>'+
-      '<option value="regular"'+(state.ibsRegimeConfirm==="regular"?" selected":"")+'>Regime regular de IBS/CBS (híbrido)</option>'+
+      '<option value="nao-sei"'+(state.ibsRegimeConfirm==="nao-sei"?" selected":"")+'>Não sei / ainda vou decidir</option>'+
+      '<option value="das"'+(state.ibsRegimeConfirm==="das"?" selected":"")+'>Junto no boleto mensal do Simples</option>'+
+      '<option value="regular"'+(state.ibsRegimeConfirm==="regular"?" selected":"")+'>Separado, aproveitando créditos das compras</option>'+
     '</select>'+
-    '<p class="hint">O regime regular de IBS/CBS atual <strong>não vem da consulta cadastral</strong> — é confirmação sua (ou do contador).'+
-+'</p></div>'+
+    '<p class="hint">Esse novo imposto (chamado IBS/CBS) <strong>não aparece na consulta do CNPJ</strong>. Se não souber, deixe “não sei” — comparamos as duas formas no resultado.</p></div>'+
   '</div></div>';
   function anexoHint(){
     document.getElementById("r-anexo-hint").textContent =
-      "Enquadramento provável: Anexo "+state.anexoBase+(state.fatorRSubject?" × V conforme o Fator R":"")+
-      " · presunção "+presumptionText(state)+" · tributo local: "+state.localType+
-      (state.mei?" · MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027":"")+". Premissas editáveis, a validar com o contador.";
+      "Provavelmente: "+anexoPlain()+" · "+localTaxPlain(state)+
+      (state.mei?" · limite do MEI de R$ 81 mil em 2026 e R$ 110 mil em 2027":"")+
+      ". São estimativas para conferir com o contador.";
   }
   anexoHint();
   document.getElementById("r-sector").addEventListener("change", function(e){
@@ -1922,64 +2262,79 @@ function renderRealCompany(intro, body){
   });
 }
 
-/* ---------- Triagem adaptativa ---------- */
+/* ---------- O que encontramos (resumo em linguagem simples) ---------- */
 function renderTriage(){
   var sec = SECTORS[state.sector], items = [];
   if (state.realData){
     var rd = state.realData;
-    items.push(["§","Consulta real: o que a fonte diz",
-      "Fonte: <strong>"+esc(sourceFull(rd))+"</strong> ("+(isManualSource(rd)?"registrado em ":"consulta em ")+esc(rd.consultedAt)+"). Situação cadastral: <strong>"+esc(rd.situacao||"não informada")+"</strong>. "+esc(simplesText(rd))+(meiText(rd)?" "+esc(meiText(rd)):"")]);
-    items.push(["?","IBS/CBS regular não vem dessa fonte",
-      "A base cadastral <strong>não informa</strong> se a empresa optou pelo regime regular de IBS/CBS (híbrido). Sua confirmação atual: <strong>"+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+"</strong> — ajuste na tela da empresa. Sem confirmação, o híbrido entra só como cenário comparado."]);
+    items.push(["✓","Encontramos a sua empresa",
+      (isManualSource(rd)
+        ? "Usamos os dados <strong>que você informou</strong> em "+esc(rd.consultedAt)+"."
+        : "Dados da <strong>"+esc(sourceName(rd))+"</strong>, consultados em "+esc(rd.consultedAt)+".")+
+      " No cadastro, a empresa está <strong>"+esc((rd.situacao||"sem situação informada").toLowerCase())+"</strong>. "+
+      esc(simplesText(rd))+(meiText(rd)?" "+esc(meiText(rd)):"")]);
+    items.push(["?","Uma informação não aparece no cadastro",
+      "A partir de 2027 entra um novo imposto sobre consumo (chamado IBS/CBS). O cadastro <strong>não mostra</strong> se a sua empresa vai pagá-lo junto no boleto mensal do Simples ou separado, aproveitando créditos das compras. Sua resposta atual: <strong>"+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+"</strong>. Se estiver em dúvida, não trave: comparamos as duas formas no resultado."]);
     if (rd.situacao && rd.situacao!=="ATIVA")
-      items.push(["!","Situação cadastral diferente de ATIVA",
-        "Na base consultada a empresa consta como <strong>"+esc(rd.situacao)+"</strong>. Regularize/confirme a situação antes de qualquer decisão de regime — o diagnóstico segue apenas como simulação."]);
+      items.push(["!","Atenção à situação da empresa",
+        "No cadastro ela consta como <strong>"+esc(rd.situacao)+"</strong>, e não ativa. Vale regularizar ou confirmar isso antes de qualquer decisão — por enquanto, trate o resultado como uma simulação."]);
     if (rd.opcaoSimples===false && !state.mei)
-      items.push(["!","Não optante pelo Simples na base consultada",
-        "O DAS comparado abaixo é <strong>cenário de referência/migração</strong>, não necessariamente o regime atual (provável Presumido/Real, a confirmar). A leitura de regime atual do resultado deve ser ajustada com o contador."]);
+      items.push(["!","Ela não consta no Simples Nacional",
+        "Então o boleto mensal do Simples entra na comparação como <strong>referência</strong> (quanto custaria se estivesse nele), e não necessariamente como a forma atual de pagar. Confirme a forma atual com o contador."]);
+  } else {
+    items.push(["✓","Exemplo fictício, valores editáveis",
+      "Esta empresa é inventada para demonstração. Nas perguntas, troque os valores pelos da sua empresa — aproximados já servem — ou volte e digite o seu CNPJ."]);
   }
   if (state.mei){
     var mei = meiInfo(state);
-    items.push(["◷","MEI: limite por ano e DAS por atividade",
-      "Limite de <b>R$ 81 mil em 2026</b> e <b>R$ 110 mil em 2027</b> (proporcional no ano de abertura). Com o mix atual ("+esc(mei.type)+"), o DAS-MEI de 2026 é <b>"+brl(mei.monthly)+"/mês</b>: INSS de "+brl(RULES.mei.inss2026)+" + ICMS/ISS fixos. Passou do limite, contratou além do permitido ou exerceu atividade não permitida: é <b>desenquadramento</b> — e a retroatividade muda a conta."]);
-    items.push(["!","Atividade permitida e empregados",
-      "Nem toda atividade pode ser MEI. Em 2026, o limite é de <b>um empregado</b> com salário mínimo ou piso da categoria; a LC nº 238/2026 prevê <b>até dois a partir de 2027</b> — confirme regulamentação/alcance antes de contratar o segundo."]);
+    items.push(["◷","MEI: limite de faturamento e boleto fixo",
+      "O MEI pode faturar até <b>R$ 81 mil em 2026</b> e <b>R$ 110 mil em 2027</b>. Para o seu tipo de atividade ("+esc(mei.type)+"), o boleto mensal de 2026 é de <b>"+brl(mei.monthly)+"</b>. Passar do limite, contratar além do permitido ou exercer atividade não permitida tira a empresa do MEI — e isso pode valer para trás, então vale planejar antes."]);
+    items.push(["!","Atividade e empregados têm limite",
+      "Nem toda atividade pode ser MEI. Em 2026 é permitido <b>um empregado</b>; a partir de 2027, a previsão é de até dois — confirme antes de contratar o segundo."]);
   } else if (state.fatorRSubject){
-    items.push(["R","Atividade sujeita ao Fator R",
-      "Neste setor ("+esc(sec.label.toLowerCase())+"), o Simples oscila entre <b>Anexo III e Anexo V</b> conforme o Fator R (folha elegível ÷ receita). O cálculo inclui estimativa editável de <b>13º, FGTS e CPP efetivamente recolhidos</b>, além de salários e pró-labore. Abaixo de <b>28%</b>, a mesma receita pode custar quase o dobro de DAS."]);
+    items.push(["R","O peso dos salários pode mudar o seu imposto",
+      "Em empresas de "+esc(sec.label.toLowerCase())+", se os salários formais (equipe registrada + retirada dos sócios + encargos recolhidos) passarem de <b>28% do faturamento</b>, a empresa cai numa tabela mais barata do Simples. Essa relação é o chamado <b>Fator R</b>. Abaixo de 28%, a mesma venda pode custar quase o dobro de imposto."]);
   } else {
-    items.push(["§","Sem Fator R neste setor — anexo "+state.anexoBase,
-      "Para "+esc(sec.label.toLowerCase())+", o enquadramento provável é o <b>Anexo "+state.anexoBase+"</b> e o Fator R <b>não</b> decide o DAS. O que manda aqui é "+(isGoods(state)?"<b>margem, custo da mercadoria/insumo, créditos e ST/monofásico</b>":"<b>margem, folha (CPP fora do Simples) e créditos</b>")+"."]);
+    items.push(["✓","O que mais pesa no seu caso",
+      "Para "+esc(sec.label.toLowerCase())+", o tamanho da equipe <b>não</b> muda a tabela do Simples ("+esc(anexoPlain())+"). O que mais influencia a conta é "+
+      (isGoods(state) ? "<b>quanto custa o que você vende, sua margem e as compras com nota</b>."
+                      : "<b>sua margem, o custo da equipe fora do Simples e as compras com nota</b>.")]);
   }
   if (state.anexoBase==="IV" && !state.mei)
-    items.push(["!","Anexo IV: CPP patronal fora do DAS",
-      "Na construção e demais atividades do Anexo IV, o <b>INSS patronal de 20%</b> sobre a folha é recolhido <b>fora</b> do DAS. Comparar só o DAS com outros regimes engana: o diagnóstico soma os dois."]);
+    items.push(["!","Parte do custo da equipe fica fora do boleto mensal",
+      "Neste tipo de atividade, a contribuição patronal ao INSS (20% sobre salários e retirada dos sócios, chamada CPP) é paga <b>fora</b> do boleto mensal do Simples. Comparar só o boleto engana — nosso resultado soma os dois."]);
   if (isHealth(state)){
-    items.push(["÷","Receitas que precisam de segregação",
-      "<b>Exames/diagnóstico</b> não têm o mesmo tratamento que <b>PGR, PCMSO, perícias, treinamentos e consultoria</b> — nem no Presumido, nem na redução de IBS/CBS. Por isso o questionário pede o mix."]);
-    items.push(["?","Equiparação hospitalar e redução de IBS/CBS: hipóteses",
-      "Exames complementares <b>podem</b> ter presunção de 8%/12% no Presumido (sociedade empresária, normas da Anvisa, serviço elegível; consulta simples não entra) e a redução de <b>60%</b> de IBS/CBS depende do serviço/NBS, não só do CNAE. Ambos entram como <b>hipótese a validar</b> — e só neste perfil de saúde."]);
+    items.push(["÷","Tipos de receita com tratamentos diferentes",
+      "<b>Exames e diagnóstico</b> não são tributados da mesma forma que <b>programas ocupacionais, perícias, treinamentos e consultoria</b>. Por isso vamos perguntar como o faturamento se divide."]);
+    items.push(["?","Um benefício possível, a confirmar",
+      "Exames podem ter uma tributação menor em outra forma de pagar imposto, e parte dos serviços de saúde pode ter desconto no novo imposto. Isso depende do serviço exato e de exigências específicas — entra no resultado como <b>possibilidade a validar com o contador</b>, não como certeza."]);
   }
   if (isGoods(state))
-    items.push(["÷","ST e monofásico mudam a base",
-      "Parcela da receita com <b>substituição tributária ou tributação monofásica</b> precisa de segregação por produto/NCM. No cenário segregado, o protótipo reduz o <b>ICMS/ISS local</b> dessa parcela e não zera o IBS/CBS regular por premissa genérica."]);
-  if (!state.mei) items.push(["%","Híbrido IBS/CBS: créditos e cliente decidem",
-    "Sair do DAS para o regime regular só compensa se <b>créditos das compras com nota</b> + <b>desconto evitado</b> junto a clientes do regime regular superarem o débito maior. Cliente pessoa física não valoriza crédito; cliente B2B do Presumido/Real, sim."]);
-  else items.push(["%","MEI não usa a opção de híbrido do Simples comum",
-    "O MEI permanece no DAS fixo do SIMEI; a comparação com Simples comum, híbrido, Presumido e Real é referência para desenquadramento/migração, não uma opção semestral do MEI."]);
-  items.push(["!","Ponto de conferência cadastral",
-    state.realData
-      ? "A consulta é deste estabelecimento ("+esc((state.realData.matrizFilial||"matriz/filial").toLowerCase())+" em <b>"+esc(state.company.city)+"</b>). Filiais em outros municípios, <b>"+state.localType+" local</b>, benefícios fiscais e alvará entram como pontos de conferência antes de qualquer decisão."
-      : "Filiais, <b>"+state.localType+" municipal/estadual</b>, benefícios fiscais e situação no Simples entram como pontos de conferência antes de qualquer decisão de regime."]);
-  items.push(["◷","Cronograma com datas, não texto genérico",
-    state.mei
-      ? "SIMEI até <b>29/01/2027</b>, DAS no <b>dia 20</b> e DASN-SIMEI até <b>31/05/2027</b>. O limite sobe para <b>R$ 110 mil em 2027</b>."
-      : "Para 2027, as opções já têm datas fechadas e o cancelamento vai até <b>20/12/2026</b>. A próxima janela do híbrido é <b>01 a 31/03/2027</b>, para o 2º semestre."]);
+    items.push(["÷","Produtos que já chegam com imposto recolhido",
+      "Alguns produtos já tiveram o imposto recolhido pela indústria ou pelo distribuidor (isso é chamado de substituição tributária ou tributação monofásica). Essa parte das vendas precisa ser separada na conta para não pagar duas vezes — vamos perguntar quanto ela representa."]);
+  if (!state.mei) items.push(["%","Clientes e compras com nota decidem o novo imposto",
+    "Pagar o novo imposto separado do boleto só compensa se os <b>créditos das compras com nota</b> e a <b>relação com os clientes</b> ajudarem. Cliente pessoa física não aproveita crédito; cliente empresa, sim — e pode pedir desconto se o seu crédito for pequeno."]);
+  else items.push(["%","MEI não entra na escolha do novo imposto separado",
+    "Quem é MEI continua no boleto fixo. A comparação com outras formas serve para decidir se vale continuar no MEI ou planejar a saída quando crescer."]);
+  items.push(["!","Cidade, estado e filiais também contam",
+    "O imposto local ("+esc(localTaxPlain(state))+"), benefícios da sua cidade/estado e filiais em outros lugares podem mudar a conclusão. São pontos para conferir com o contador antes de decidir."]);
   document.getElementById("triage-body").innerHTML = items.map(function(it){
     return '<article><span class="ic" aria-hidden="true">'+it[0]+'</span><div><h3>'+it[1]+'</h3><p>'+it[2]+'</p></div></article>';
   }).join("");
-  document.getElementById("triage-calendar").innerHTML =
-    calendarHTML(state, "Cronograma aplicável a este perfil");
+  var upcoming = calendarEventsFor(state).filter(function(ev){
+    return calendarStatus(ev).label!=="encerrado";
+  }).slice(0,3);
+  document.getElementById("triage-next").innerHTML =
+    '<div class="trust-band"><h3>Próximas datas para ficar de olho</h3>'+
+    (upcoming.length
+      ? '<ul class="plain-deadlines">'+upcoming.map(function(ev){
+          var st = calendarStatus(ev), pd = plainDeadline(ev);
+          return '<li><span class="when">'+esc(ev.when)+'</span><div><b>'+esc(pd.title)+'</b>'+
+            (st.label==="recorrente"?"":' <span class="status '+st.cls+'">'+st.label+'</span>')+
+            '<p>'+esc(pd.desc)+'</p></div></li>';
+        }).join("")+'</ul>'
+      : '<p>Nenhuma janela próxima para este perfil.</p>')+
+    '<div class="inline-links"><button type="button" class="text-link" data-go="legal">Ver todos os prazos e a base legal</button></div></div>';
 }
 
 /* ================================================================
@@ -1994,7 +2349,7 @@ function moneyField(id, value, suffix){
 function parseMoney(el){ return Math.max(0, parseInt(String(el.value).replace(/\D/g,""),10)||0); }
 function dontKnow(key, label){
   return '<label class="checkline" for="dk-'+key+'"><input type="checkbox" id="dk-'+key+'"'+(state.unknown[key]?" checked":"")+'>'+
-    '<span><strong>Não sei</strong> — '+label+'<small>Trabalhamos com premissa de exemplo e reduzimos o grau de confiança, em vez de fingir precisão.</small></span></label>';
+    '<span><strong>Não sei</strong> — '+label+'<small>Seguimos com uma estimativa e avisamos que o resultado fica menos certeiro.</small></span></label>';
 }
 function sliderRow(id, label, value, min, max, step, out, marks, disabled){
   return '<div class="slider-row"><div class="sl-head"><label for="'+id+'">'+label+'</label><output id="'+id+'-out">'+out+'</output></div>'+
@@ -2012,17 +2367,37 @@ function bindDK(key, ids){
     ids.forEach(function(id){ var el=document.getElementById(id); if (el) el.disabled = dk.checked; });
   });
 }
+function questionWhy(index){
+  var goods = isGoods(state);
+  var whys = [
+    "Cada tipo de atividade paga imposto de um jeito diferente. É isso que define quais perguntas vêm a seguir e quais opções vale a pena comparar.",
+    "O faturamento define a faixa de imposto da empresa"+(state.mei?" e se o limite do MEI foi respeitado":"")+". É o número que mais influencia a comparação.",
+    state.fatorRSubject
+      ? "No seu tipo de empresa, o peso dos salários pode colocar a empresa numa tabela mais barata do Simples. Por isso esse número é decisivo."
+      : "O custo da equipe entra no custo total de algumas formas de pagar imposto — sem ele, a comparação ficaria injusta.",
+    "Cada tipo de receita pode ser tributado de um jeito. A divisão muda a conta, principalmente fora do Simples.",
+    "Compra com nota pode virar crédito — um desconto — no novo imposto que começa em 2027."+(goods?" E o custo do que você vende define sua margem, que muda a melhor opção.":""),
+    "Cliente empresa pode aproveitar o crédito do novo imposto; cliente pessoa física, não. Isso muda o valor de pagar o novo imposto separado do boleto.",
+    "Se muitos clientes são empresas maiores, pagar o novo imposto separado pode valer mais a pena do que parece olhando só o seu custo.",
+    "Separar o que já foi tributado evita pagar duas vezes na conta. O imposto local ("+localTaxPlain(state)+") também pesa fora do Simples.",
+    "Empresa com margem apertada ou prejuízo pode se dar melhor numa forma de pagar imposto; empresa com margem folgada, em outra.",
+    state.fatorRSubject ? "Se as vendas crescerem sem a equipe acompanhar, a empresa pode perder a tabela mais barata do Simples. Queremos avisar antes."
+      : (state.mei ? "Para avisar se o limite do MEI pode ser estourado — e planejar a saída com calma."
+                   : "Para avisar se a empresa pode mudar de faixa ou se aproximar do limite do Simples.")
+  ];
+  return whys[index] || "";
+}
 function buildQuestions(){
   var sec = SECTORS[state.sector], goods = isGoods(state);
   return [
-  { title:"Qual é o setor e o tipo principal de receita?",
-    sub:"Isso define anexo provável, se o Fator R se aplica, a presunção no Presumido e quais perguntas vêm a seguir. Pré-preenchido pelo perfil — ajuste se preciso.",
+  { title:"O que a sua empresa faz, principalmente?",
+    sub:"Escolha o tipo que mais parece com a atividade real da empresa e de onde vem a maior parte do dinheiro. Já deixamos uma sugestão marcada — corrija se precisar.",
     render:function(){
-      return '<label class="f">Setor / atividade</label><div class="pills" role="group" aria-label="Setor">'+
+      return '<label class="f">Tipo de empresa</label><div class="pills" role="group" aria-label="Tipo de empresa">'+
         Object.keys(SECTORS).map(function(k){
           return '<button type="button" class="pill" data-sector="'+k+'" aria-pressed="'+(state.sector===k)+'">'+esc(SECTORS[k].label)+'</button>';
         }).join("")+'</div>'+
-        '<div style="height:18px"></div><label class="f">Tipo principal de receita</label><div class="pills" role="group" aria-label="Tipo de receita">'+
+        '<div style="height:18px"></div><label class="f">De onde vem a maior parte do dinheiro?</label><div class="pills" role="group" aria-label="Principal fonte de receita">'+
         REVENUE_TYPES.map(function(r){
           return '<button type="button" class="pill" data-revtype="'+r[0]+'" aria-pressed="'+(state.revenueType===r[0])+'">'+r[1]+'</button>';
         }).join("")+'</div>'+
@@ -2032,9 +2407,9 @@ function buildQuestions(){
       function hint(){
         var s2 = SECTORS[state.sector];
         document.getElementById("q-sector-hint").textContent =
-          "Enquadramento provável: Anexo "+state.anexoBase+(state.fatorRSubject?" × V conforme o Fator R":"")+
-          " · presunção "+presumptionText(state)+" · tributo local: "+state.localType+
-          (state.mei?" · MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027":"")+". Premissas editáveis, a validar com o contador.";
+          "Com isso, a empresa provavelmente cai na "+anexoPlain()+
+          (state.mei ? ", com limite de R$ 81 mil em 2026 e R$ 110 mil em 2027" : "")+
+          ". É uma estimativa para conferir com o contador.";
       }
       hint();
       Array.prototype.forEach.call(document.querySelectorAll("[data-sector]"), function(b){
@@ -2058,28 +2433,27 @@ function buildQuestions(){
       });
     },
     save:function(){ return true; } },
-  { title:"Qual foi o faturamento aproximado dos últimos 12 meses?",
-    sub:"Receita bruta (RBT12). Define a faixa do Simples"+(state.fatorRSubject?" e o denominador do Fator R":"")+(state.mei?" e se o limite do MEI foi respeitado":"")+". Valor de exemplo editável.",
+  { title:"Quanto a empresa faturou nos últimos 12 meses, mais ou menos?",
+    sub:"Some tudo o que entrou de vendas e serviços no último ano, antes de pagar despesas. Valor aproximado serve — pode arredondar.",
     render:function(){ return '<label class="f" for="q-revenue">Faturamento em 12 meses</label>'+moneyField("q-revenue",state.revenue,"/ 12 meses")+
-      '<p class="hint">'+(state.mei?"Limite do MEI: R$ 81 mil em 2026 e R$ 110 mil em 2027 (proporcional no ano de abertura)."
-        :"Faixas do Simples até o limite de R$ 4,8 mi. Acima de R$ 5 mi/ano, o Presumido recebe acréscimo legal nas presunções só sobre o excedente.")+'</p>'; },
-    save:function(){ state.revenue = parseMoney(document.getElementById("q-revenue")); return state.revenue>0 || "Informe um faturamento maior que zero para calcular."; } },
-  { title:"Qual é a folha formal mensal e o pró-labore?",
-    sub:"Salários CLT + autônomos formalizados, e o pró-labore declarado dos sócios. Só entra o que é formal e recolhido — pagamento sem documento não conta"+(state.fatorRSubject?" para o Fator R":"")+".",
+      '<p class="hint">'+(state.mei?"Lembrete: o limite do MEI é de R$ 81 mil em 2026 e R$ 110 mil em 2027."
+        :"O Simples Nacional vai até R$ 4,8 milhões por ano. Acima disso, comparamos as outras formas de pagar imposto.")+'</p>'; },
+    save:function(){ state.revenue = parseMoney(document.getElementById("q-revenue")); return state.revenue>0 || "Informe um faturamento maior que zero para a gente calcular."; } },
+  { title:"Quanto você paga por mês para a equipe e para os sócios?",
+    sub:"Salários de quem trabalha com registro e a retirada mensal dos sócios (o chamado pró-labore). Só conte o que é formal e recolhido — pagamento sem documento não entra na conta.",
     render:function(){
-      return '<div class="lead-grid"><div><label class="f" for="q-payroll">Folha formal (empregados)</label>'+moneyField("q-payroll",state.payrollMonthly,"/ mês")+'</div>'+
-        '<div><label class="f" for="q-prolabore">Pró-labore declarado</label>'+moneyField("q-prolabore",state.prolabore,"/ mês")+'</div></div>'+
-        '<p class="hint">O cálculo anualiza ×12 e estima 13º (8,33% da folha anual), FGTS (8% s/ salários + 13º) e CPP elegível (20% s/ folha + 13º + pró-labore) para o Fator R — premissas editáveis na sensibilidade. Só entra valor formal e recolhido.'+
-        (state.anexoBase==="IV"?' No Anexo IV, a CPP de 20% sobre essa folha é paga <strong>fora</strong> do DAS.':'')+'</p>';
+      return '<div class="lead-grid"><div><label class="f" for="q-payroll">Salários da equipe (com registro)</label>'+moneyField("q-payroll",state.payrollMonthly,"/ mês")+'</div>'+
+        '<div><label class="f" for="q-prolabore">Retirada dos sócios (pró-labore)</label>'+moneyField("q-prolabore",state.prolabore,"/ mês")+'</div></div>'+
+        '<p class="hint">Na conta, estimamos também 13º salário, FGTS e a contribuição ao INSS sobre esses valores. Você pode ajustar essas estimativas nos detalhes do resultado.'+
+        (state.anexoBase==="IV"?' No seu caso, parte desse custo é paga <strong>fora</strong> do boleto mensal do Simples — já somamos os dois.':'')+'</p>';
     },
     save:function(){ state.payrollMonthly = parseMoney(document.getElementById("q-payroll"));
       state.prolabore = parseMoney(document.getElementById("q-prolabore")); return true; } },
-  { title:"Como o faturamento se divide por tipo de receita?",
-    sub: isHealth(state) ? "O mix muda equiparação, redução de IBS/CBS e segregação no Presumido. Cada parcela mostra sua presunção IRPJ/CSLL."
-      : "O mix muda a presunção ponderada do Presumido, a segregação e os créditos. Cada parcela mostra sua presunção IRPJ/CSLL.",
+  { title:"De onde vem o dinheiro da empresa?",
+    sub:"Divida o faturamento entre os tipos de receita abaixo. Os percentuais precisam somar 100% — estimativa de cabeça serve.",
     render:function(){
       return sec.mix.map(function(r,i){
-        return '<div class="mixrow"><div class="ml"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+' · presunção '+r[2]+'%/'+r[3]+'%</span></div>'+
+        return '<div class="mixrow"><div class="ml"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'+
           '<div class="pct"><input type="number" min="0" max="100" step="1" id="mix-'+i+'" value="'+state.mix[i]+
           '" aria-label="Percentual de '+esc(r[0])+'"><i>%</i></div></div>';
       }).join("")+'<div class="mix-total" id="mix-total"></div>';
@@ -2097,42 +2471,42 @@ function buildQuestions(){
     save:function(){
       var t=0, m=[0,0,0,0];
       [0,1,2,3].forEach(function(i){ m[i]=Math.max(0,+document.getElementById("mix-"+i).value||0); t+=m[i]; });
-      if (t!==100) return "Os percentuais precisam somar 100% (agora somam "+t+"%).";
+      if (t!==100) return "Os percentuais precisam somar 100% (agora somam "+t+"%). Ajuste um deles e continue.";
       state.mix=m; return true;
     } },
-  { title: goods ? "Qual é o custo da mercadoria/insumo e quanto compra com nota?"
+  { title: goods ? "Quanto custa o que você vende — e quanto compra com nota?"
                  : "Quanto a empresa compra por mês com nota?",
-    sub: goods ? "CMV sobre a receita e compras creditáveis são as variáveis que mais mexem com margem, Presumido/Real e créditos do híbrido."
-               : "Fornecedores e prestadores PJ com documento: é a base dos créditos de IBS/CBS no híbrido. Compra sem nota não gera crédito.",
+    sub: goods ? "Primeiro, de cada R$ 100 vendidos, quanto vai para comprar a mercadoria ou os ingredientes. Depois, quanto a empresa compra por mês com nota fiscal."
+               : "Fornecedores e prestadores com nota ou documento. Compra sem nota não conta aqui.",
     render:function(){
-      return sliderRow("q-cmv", goods?"Custo da mercadoria/insumo (CMV)":"Custo direto / insumos", state.cmvPct, 0, 90, 1,
-          state.cmvPct+"% da receita", "<span>0%</span><span>90% da receita</span>")+
-        '<label class="f" for="q-purchases">Compras mensais com nota (creditáveis)</label>'+
+      return sliderRow("q-cmv", goods?"Custo dos produtos ou ingredientes":"Custo direto para prestar o serviço", state.cmvPct, 0, 90, 1,
+          state.cmvPct+"% do faturamento", "<span>0%</span><span>90% do faturamento</span>")+
+        '<label class="f" for="q-purchases">Compras por mês com nota</label>'+
         moneyField("q-purchases",state.purchasesMonthly,"/ mês")+
-        '<p class="hint">Crédito estimado: compras × alíquota regular de referência × 70% de aproveitamento (premissa editável no resultado).</p>'+
-        dontKnow("purchases","mantenho o valor de exemplo como premissa.");
+        '<p class="hint">Usamos uma estimativa prudente de quanto dessas compras vira crédito no novo imposto. Dá para ajustar nos detalhes do resultado.</p>'+
+        dontKnow("purchases","mantenho o valor de exemplo como estimativa.");
     },
-    after:function(){ bindRange("q-cmv",function(v){return v+"% da receita";}); bindDK("purchases",["q-purchases"]); },
+    after:function(){ bindRange("q-cmv",function(v){return v+"% do faturamento";}); bindDK("purchases",["q-purchases"]); },
     save:function(){ state.cmvPct = +document.getElementById("q-cmv").value;
       state.unknown.purchases = document.getElementById("dk-purchases").checked;
       if (!state.unknown.purchases) state.purchasesMonthly = parseMoney(document.getElementById("q-purchases")); return true; } },
-  { title:"Qual percentual das vendas é para empresas (B2B)?",
-    sub:"Cliente empresa do regime regular valoriza o crédito de IBS/CBS que você transfere. Cliente pessoa física, não.",
+  { title:"Você vende mais para empresas ou para pessoas?",
+    sub:"Arraste para o percentual das vendas que vai para outras empresas. O restante é venda para pessoa física.",
     render:function(){
       return sliderRow("q-b2b","Vendas para empresas",state.b2b,0,100,5,state.b2b+"%",
-          "<span>0% (só PF)</span><span>100% (só empresas)</span>", state.unknown.b2b)+
-        dontKnow("b2b","uso uma premissa intermediária.");
+          "<span>0% · só pessoas</span><span>100% · só empresas</span>", state.unknown.b2b)+
+        dontKnow("b2b","uso uma estimativa intermediária.");
     },
     after:function(){ bindRange("q-b2b",function(v){return v+"%";}); bindDK("b2b",["q-b2b"]); },
     save:function(){ state.unknown.b2b = document.getElementById("dk-b2b").checked;
       if (!state.unknown.b2b) state.b2b = +document.getElementById("q-b2b").value; return true; } },
-  { title:"Desses clientes empresas, quantos são do Presumido/Real ou do regime regular de IBS/CBS?",
-    sub:"São eles que aproveitam crédito cheio — e podem pedir desconto se o seu crédito (no DAS) for pequeno.",
+  { title:"Esses clientes empresas são maiores, fora do Simples?",
+    sub:"Empresas no Lucro Presumido ou no Lucro Real aproveitam o crédito do novo imposto por inteiro — e podem pedir desconto se o crédito que você transfere for pequeno.",
     render:function(){
       var opts=[["poucos","Poucos"],["metade","Cerca de metade"],["maioria","A maioria"],["naoSei","Não sei"]];
-      return '<div class="pills" role="group" aria-label="Perfil tributário dos clientes">'+opts.map(function(o){
+      return '<div class="pills" role="group" aria-label="Perfil dos clientes empresas">'+opts.map(function(o){
         return '<button type="button" class="pill" data-clientprofile="'+o[0]+'" aria-pressed="'+(state.clientProfile===o[0])+'">'+o[1]+'</button>';
-      }).join("")+'</div><p class="hint">“Não sei” entra como premissa intermediária e reduz a confiança.</p>';
+      }).join("")+'</div><p class="hint">“Não sei” entra como estimativa intermediária e deixa o resultado menos certeiro.</p>';
     },
     after:function(){
       Array.prototype.forEach.call(document.querySelectorAll("[data-clientprofile]"), function(b){
@@ -2145,19 +2519,19 @@ function buildQuestions(){
       });
     },
     save:function(){ state.unknown.clientProfile = state.clientProfile==="naoSei"; return true; } },
-  { title: goods ? "Quanto da receita é ST/monofásico? E o tributo local?"
-                 : "Há exportação? E qual é o "+state.localType+" predominante?",
-    sub: goods ? "Receita com substituição tributária ou monofásica já teve tributo recolhido na cadeia e precisa de segregação. O "+state.localType+" é premissa editável."
-               : "Exportação tem tratamento próprio (imunidade/isenções a validar) e o "+state.localType+" varia por município/estado — premissa editável.",
+  { title: goods ? "Algum produto já chega com o imposto recolhido?"
+                 : "Você vende para fora do Brasil?",
+    sub: goods ? "Alguns produtos já tiveram o imposto recolhido pela indústria ou pelo distribuidor (substituição tributária ou tributação monofásica). Essa parte das vendas entra separada na conta."
+               : "Venda para o exterior tem regras próprias. E o imposto da sua cidade/estado varia de lugar para lugar — deixamos uma estimativa que você pode ajustar.",
     render:function(){
       var html = "";
-      if (goods) html += sliderRow("q-st","Receita com ST / monofásico",state.stPct,0,100,1,state.stPct+"%",
-          "<span>0%</span><span>100% da receita</span>");
-      html += sliderRow("q-export","Receita de exportação",state.exportPct,0,100,1,state.exportPct+"%",
-          "<span>0%</span><span>100% da receita</span>");
-      html += '<div style="max-width:340px"><label class="f" for="q-local">'+state.localType+' efetivo predominante (premissa)</label>'+
+      if (goods) html += sliderRow("q-st","Vendas de produtos que já chegam com imposto recolhido",state.stPct,0,100,1,state.stPct+"%",
+          "<span>0%</span><span>100% das vendas</span>");
+      html += sliderRow("q-export","Vendas para fora do Brasil",state.exportPct,0,100,1,state.exportPct+"%",
+          "<span>0%</span><span>100% das vendas</span>");
+      html += '<div style="max-width:340px"><label class="f" for="q-local">Imposto da cidade/estado sobre as vendas (estimativa)</label>'+
         '<div class="money"><input type="number" id="q-local" min="0" max="25" step="0.1" value="'+state.localRate+'" inputmode="decimal"><span class="suffix">% s/ receita</span></div>'+
-        '<p class="hint">Confira a alíquota/benefício real do seu município/estado — benefício fiscal muda a conclusão e reduz a confiança até ser validado.</p></div>';
+        '<p class="hint">É o '+esc(state.localType)+' predominante. Se não souber, mantenha a estimativa — o contador confere o valor e possíveis benefícios da sua cidade/estado.</p></div>';
       return html;
     },
     after:function(){ bindRange("q-st",function(v){return v+"%";}); bindRange("q-export",function(v){return v+"%";}); },
@@ -2167,26 +2541,24 @@ function buildQuestions(){
       state.localRate = Math.max(0, Math.min(25, +document.getElementById("q-local").value||0));
       return true;
     } },
-  { title:"Qual é a margem operacional aproximada?",
-    sub:"Antes dos tributos sobre receita e folha. Alimenta o teste de viabilidade do Lucro Real — margem baixa ou prejuízo mudam o jogo.",
+  { title:"Depois dos custos, quanto sobra de cada R$ 100 vendidos?",
+    sub:"Pense na sobra da operação antes dos impostos sobre as vendas e a equipe. Se a empresa teve prejuízo, arraste para a esquerda do zero.",
     render:function(){
-      return sliderRow("q-margin","Margem operacional",state.margin,-10,60,1,state.margin+"%",
+      return sliderRow("q-margin","Sobra aproximada",state.margin,-10,60,1,state.margin+"%",
           "<span>prejuízo</span><span>60%</span>", state.unknown.margin)+
-        dontKnow("margin","uso a margem do perfil como premissa.");
+        dontKnow("margin","uso a margem do exemplo como estimativa.");
     },
     after:function(){ bindRange("q-margin",function(v){return v+"%";}); bindDK("margin",["q-margin"]); },
     save:function(){ state.unknown.margin = document.getElementById("dk-margin").checked;
       if (!state.unknown.margin) state.margin = +document.getElementById("q-margin").value; return true; } },
-  { title:"Como receita e folha devem crescer nos próximos 12 meses?",
-    sub: state.fatorRSubject ? "Projeta o Fator R: se a receita crescer sem a folha acompanhar, o Anexo III pode escapar."
-      : (state.mei ? "Projeta se o limite do MEI será estourado — e quando planejar o desenquadramento."
-                   : "Projeta faixa do Simples e proximidade do limite de R$ 4,8 mi."),
+  { title:"A empresa deve crescer no próximo ano?",
+    sub:"Uma projeção simples de vendas e de equipe para os próximos 12 meses. Se não tiver ideia, marque “não sei”.",
     render:function(){
-      return sliderRow("q-growth-rev","Crescimento da receita",state.growthRevenue,-20,100,1,state.growthRevenue+"%",
+      return sliderRow("q-growth-rev","Crescimento das vendas",state.growthRevenue,-20,100,1,state.growthRevenue+"%",
           "<span>−20%</span><span>+100%</span>", state.unknown.growth)+
-        sliderRow("q-growth-pay","Crescimento da folha formal",state.growthPayroll,-20,100,1,state.growthPayroll+"%",
+        sliderRow("q-growth-pay","Crescimento da equipe formal",state.growthPayroll,-20,100,1,state.growthPayroll+"%",
           "<span>−20%</span><span>+100%</span>", state.unknown.growth)+
-        dontKnow("growth","projeto sem crescimento e sinalizo a incerteza.");
+        dontKnow("growth","projeto sem crescimento e aviso a incerteza.");
     },
     after:function(){ bindRange("q-growth-rev",function(v){return v+"%";});
       bindRange("q-growth-pay",function(v){return v+"%";});
@@ -2203,16 +2575,18 @@ function renderQuestion(){
   var qs = buildQuestions(), total = qs.length;
   if (qIndex >= total) qIndex = total-1;
   var q = qs[qIndex];
-  document.getElementById("q-count").textContent = "Pergunta "+(qIndex+1)+" de "+total;
+  document.getElementById("q-count").textContent = "Pergunta "+(qIndex+1)+" de "+total+(qIndex<total-1 ? " · faltam "+(total-qIndex-1) : " · última");
   document.getElementById("q-progress").style.width = ((qIndex+1)/total*100)+"%";
   document.getElementById("q-progressbar").setAttribute("aria-valuemax", total);
   document.getElementById("q-progressbar").setAttribute("aria-valuenow", qIndex+1);
   document.getElementById("q-body").innerHTML =
-    '<p class="eyebrow">Pergunta '+(qIndex+1)+' de '+total+' · '+esc(SECTORS[state.sector].label)+'</p><h2 tabindex="-1" id="q-title">'+q.title+'</h2>'+
-    '<p class="sub">'+q.sub+'</p>'+q.render();
+    '<p class="eyebrow">Diagnóstico · passo 3 de 4 · '+esc(SECTORS[state.sector].label)+'</p><h2 tabindex="-1" id="q-title">'+q.title+'</h2>'+
+    '<p class="sub">'+q.sub+'</p>'+
+    '<details class="why"><summary>Por que perguntamos isso?</summary><p>'+questionWhy(qIndex)+'</p></details>'+
+    q.render();
   document.getElementById("q-err").classList.remove("show");
-  document.getElementById("q-back").textContent = qIndex===0 ? "← Triagem" : "← Voltar";
-  document.getElementById("q-next").textContent = qIndex===total-1 ? "Ver diagnóstico →" : "Continuar →";
+  document.getElementById("q-back").textContent = qIndex===0 ? "← O que encontramos" : "← Voltar";
+  document.getElementById("q-next").textContent = qIndex===total-1 ? "Ver meu resultado →" : "Continuar →";
   if (q.after) q.after();
   Array.prototype.forEach.call(document.querySelectorAll("#q-body .money input[type=text]"), function(inp){
     inp.addEventListener("input", function(){
@@ -2271,11 +2645,12 @@ function syncSensitivityUI(){
   pro.value = Math.min(80000, sens.prolabore);
   e.value = sens.mix[0];
   document.getElementById("s-exams-label").textContent =
-    "Parcela de "+SECTORS[state.sector].mix[0][0].toLowerCase()+" no faturamento";
-  document.getElementById("s-local-label").textContent = state.localType+" predominante (premissa editável)";
+    "Parte do faturamento que vem de "+SECTORS[state.sector].mix[0][0].toLowerCase();
+  document.getElementById("s-local-label").textContent =
+    "Imposto da cidade/estado ("+state.localType+") — estimativa";
   document.getElementById("s-phase").value = String(sens.transitionYear);
   document.getElementById("s-phase-hint").textContent =
-    RULES.transition[sens.transitionYear].note+" Trocar o ano reajusta alíquota regular e parcela do DAS; depois, edite livremente.";
+    RULES.transition[sens.transitionYear].note+" Trocar o ano reajusta as estimativas do novo imposto; depois, edite livremente.";
   document.getElementById("s-iss").value = sens.localRate;
   document.getElementById("s-ibsshare").value = Math.round(sens.ibsShareDAS*10)/10;
   document.getElementById("s-regular").value = sens.regularRate;
@@ -2318,6 +2693,55 @@ function syncSensitivityUI(){
   });
 });
 document.getElementById("s-reset").addEventListener("click", function(){ initResult(); });
+function plainScenarioName(sc, s){
+  if (sc.id==="mei") return "MEI — boleto mensal fixo";
+  if (sc.id==="das") return s.mei ? "Simples Nacional, se sair do MEI" : "Simples Nacional — boleto mensal";
+  if (sc.id==="outro") return "Simples Nacional em outra tabela";
+  if (sc.id==="hibrido") return "Simples com o novo imposto separado";
+  if (sc.id==="pres") return "Lucro Presumido";
+  if (sc.id==="presSeg") return isHealth(s)
+    ? "Lucro Presumido com benefício da saúde a confirmar"
+    : "Lucro Presumido separando produtos já tributados";
+  if (sc.id==="real") return "Lucro Real";
+  return sc.name;
+}
+function plainDeadline(ev){
+  var t = ev.title;
+  if (t.indexOf("Nova janela do híbrido")===0) return {title:"Nova janela para escolher o novo imposto separado",
+    desc:"Em março de 2027 dá para optar ou desistir de pagar o novo imposto separado, valendo para o segundo semestre do ano. O cancelamento dessa escolha vai até 31/05/2027."};
+  if (t.indexOf("PGDAS-D")===0) return {title:"Boleto mensal do Simples (DAS)",
+    desc:"Todo mês, a apuração e o pagamento do boleto vencem no dia 20 do mês seguinte ao das vendas, com prorrogação quando não há expediente bancário."};
+  if (t.indexOf("DEFIS")===0) return {title:"Declaração anual do Simples referente a 2026",
+    desc:"Entrega até 31/03/2027. Depois disso, as informações anuais passam a entrar na apuração mensal, sem declaração separada."};
+  if (t.indexOf("Opção pelo regime regular")===0) return {title:"Escolha do novo imposto separado — 1º semestre de 2027",
+    desc:"Quem escolheu paga o novo imposto separado do boleto de janeiro a junho de 2027. Quem não escolheu mantém tudo no boleto nesse semestre."};
+  if (t.indexOf("Cancelamento das opções")===0) return {title:"Cancelamento das escolhas para 2027",
+    desc:"Último prazo para cancelar, sem volta, a opção pelo Simples e/ou pelo novo imposto separado para 2027."};
+  if (t.indexOf("Regularização de pendências")===0) return {title:"Regularização de pendências",
+    desc:"Prazo para resolver pendências que impediriam entrar ou continuar no Simples em 2027."};
+  if (t.indexOf("Opção pelo Simples")===0) return {title:t,
+    desc:"Janela excepcional para entrar no Simples em 2027, com efeitos a partir de 01/01/2027. Empresas abertas no fim de 2026 têm regra própria."};
+  if (t.indexOf("Opção ou retorno ao SIMEI")===0) return {title:"Opção ou retorno ao MEI",
+    desc:"Janela de janeiro para entrar ou voltar ao MEI, se a atividade, o faturamento e os demais requisitos permitirem."};
+  if (t.indexOf("DAS-MEI")===0) return {title:"Boleto mensal do MEI",
+    desc:"Em 2026: R$ 82,05 (comércio/indústria), R$ 86,05 (serviços) ou R$ 87,05 (ambos), incluindo INSS e valores fixos de imposto local."};
+  if (t.indexOf("DASN-SIMEI")===0) return {title:"Declaração anual do MEI referente a 2026",
+    desc:"Declaração anual do MEI até o último dia de maio do ano seguinte."};
+  return {title:t, desc:ev.desc};
+}
+function plainDeadlinesHTML(s){
+  var upcoming = calendarEventsFor(s).filter(function(ev){
+    return calendarStatus(ev).label!=="encerrado";
+  }).slice(0,3);
+  if (!upcoming.length) return '<p style="color:var(--muted)">Nenhuma janela próxima para este perfil.</p>';
+  return '<ul class="plain-deadlines">'+upcoming.map(function(ev){
+    var st = calendarStatus(ev), pd = plainDeadline(ev);
+    return '<li><span class="when">'+esc(ev.when)+'</span><div><b>'+esc(pd.title)+'</b>'+
+      (st.label==="recorrente"?"":' <span class="status '+st.cls+'">'+st.label+'</span>')+
+      '<p>'+esc(pd.desc)+'</p></div></li>';
+  }).join("")+'</ul>'+
+  '<div class="inline-links"><button type="button" class="text-link" data-go="legal">Ver todos os prazos e a base legal</button></div>';
+}
 function renderResult(){
   var s = effectiveState(), r = compute(s);
   var current = r.scenarios[0];
@@ -2327,81 +2751,71 @@ function renderResult(){
   var overSimples = r.rev > RULES.simplesLimite, overMEI = s.mei && r.rev > r.mei.limit2026,
       overMEI2027 = s.mei && r.rev > r.mei.limit2027;
 
+  var validScenarios = r.scenarios.filter(function(sc){
+    if (overMEI && sc.id==="mei") return false;
+    if (overSimples && (sc.id==="das"||sc.id==="outro"||sc.id==="hibrido"||sc.id==="mei")) return false;
+    return true;
+  }).sort(function(a,b){ return a.total-b.total; });
+  var bestValid = validScenarios[0] || r.best;
+  var secondValid = validScenarios[1] || r.second;
+  var notInSimples = !!(state.realData && state.realData.opcaoSimples===false && !s.mei);
   var verdictTitle, verdictSub, ecoLabel, ecoValue, ecoSub;
   if (overMEI){
     verdictTitle = overMEI2027
-      ? "MEI provavelmente desenquadrado — planeje a migração para o Simples"
-      : "MEI estourou 2026, mas cabe no limite de 2027 — regularize antes de decidir";
-    verdictSub = "A receita informada ("+brl(r.rev)+") passa do limite de <strong>R$ 81 mil em 2026</strong>"+
-      (overMEI2027 ? " e também do limite de <strong>R$ 110 mil em 2027</strong>." :
-                     ", embora fique dentro do limite de <strong>R$ 110 mil em 2027</strong>.")+
-      " O efeito retroativo depende do excesso e do momento da comunicação — valide com o contador antes de continuar emitindo como MEI.";
-    ecoLabel = "Excesso sobre o limite de 2026"; ecoValue = brl(r.rev - r.mei.limit2026)+"/ano";
-    ecoSub = "DAS-MEI 2026 ("+r.mei.type+"): "+brl(r.mei.monthly)+"/mês";
+      ? "Atenção: você passou do limite do MEI"
+      : "Você passou do limite do MEI em 2026, mas cabe no de 2027";
+    verdictSub = "O faturamento informado ("+brl(r.rev)+") passa do limite de <strong>R$ 81 mil em 2026</strong>"+
+      (overMEI2027 ? " e também do limite de <strong>R$ 110 mil em 2027</strong>. É hora de planejar a saída do MEI para o Simples Nacional."
+                   : ", embora fique dentro do limite de <strong>R$ 110 mil em 2027</strong>.")+
+      " O que acontece com o excesso depende de quanto passou e de quando você comunica — fale com o contador antes de continuar emitindo como MEI.";
+    ecoLabel = "Quanto passou do limite de 2026"; ecoValue = brl(r.rev - r.mei.limit2026);
+    ecoSub = "boleto do MEI em 2026: "+brl(r.mei.monthly)+"/mês ("+r.mei.type+")";
   } else if (s.mei){
-    verdictTitle = "MEI provavelmente adequado — dentro do limite, DAS fixo imbatível";
-    verdictSub = "Com receita de "+brl(r.rev)+" (limites de <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>), o DAS-MEI de "+brl(r.mei.monthly)+"/mês para "+r.mei.type+" é menor que qualquer cenário do Simples comum abaixo. Projeção com o crescimento informado: "+brl(r.revProj)+".";
-    ecoLabel = "Vantagem do DAS fixo vs. Simples comum";
+    verdictTitle = "Boa notícia: o MEI parece ser a melhor opção por enquanto";
+    verdictSub = "Com faturamento de "+brl(r.rev)+" (limites de <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>), o boleto fixo de "+brl(r.mei.monthly)+"/mês sai mais barato que as outras opções. Com o crescimento informado, o faturamento iria a "+brl(r.revProj)+" — fique de olho no limite.";
+    ecoLabel = "Economia de continuar no MEI";
     ecoValue = brl(Math.max(0,r.dasAtual - r.meiAnual))+"/ano";
-    ecoSub = "vs. Simples comum Anexo "+r.anexoAtual+" de "+brl(r.dasAtual)+"/ano (referência de desenquadramento)";
+    ecoSub = "em comparação com o Simples Nacional, se um dia sair do MEI";
   } else if (overSimples){
-    verdictTitle = "Fora do Simples Nacional — compare Presumido e Real";
-    verdictSub = "A receita passa do limite de <strong>R$ 4,8 mi</strong>: o DAS abaixo é só referência de faixa, não opção vigente. A decisão real é entre Presumido e Real, com apuração completa.";
-    ecoLabel = "Melhor alternativa fora do Simples";
-    var fora = r.scenarios.filter(function(x){return x.id==="pres"||x.id==="presSeg"||x.id==="real";})
-                          .sort(function(a,b){return a.total-b.total;})[0];
-    ecoValue = brl(fora.total)+"/ano"; ecoSub = fora.name.toLowerCase();
+    verdictTitle = "Sua empresa passou do limite do Simples Nacional";
+    verdictSub = "O faturamento passa de <strong>R$ 4,8 milhões por ano</strong>, então o boleto mensal do Simples não é mais uma opção — ele aparece só como referência. A decisão real é entre <strong>Lucro Presumido</strong> e <strong>Lucro Real</strong>, com a apuração completa do contador.";
+    ecoLabel = "Vantagem da melhor opção válida";
+    ecoValue = brl(Math.max(0,secondValid.total - bestValid.total))+"/ano";
+    ecoSub = "sobre a próxima opção: "+plainScenarioName(secondValid,s).toLowerCase();
   } else if (r.best.id==="das"){
-    verdictTitle = "Regime provavelmente adequado: Simples Nacional, Anexo "+r.anexoAtual;
-    verdictSub = "Com a receita, a folha formal e o mix informados, o DAS integral"+(r.cppForaDAS?" (com a CPP fora do DAS somada)":"")+" é o cenário mais barato entre os comparados. O risco principal não é trocar de regime — é "+
-      (s.fatorRSubject ? (r.anexoAtual==="III" ? "perder o Anexo III se o Fator R cair abaixo de 28%." : "continuar no Anexo V sem folha formal suficiente para o Anexo III.")
-        : (s.mei ? "estourar o limite do MEI sem planejar o desenquadramento."
-                 : "a margem/compras mudarem a ponto de Presumido, Real ou híbrido passarem na frente."));
-    ecoLabel = "Vantagem sobre o 2º cenário";
+    verdictTitle = "Boa notícia: sua forma atual parece adequada";
+    verdictSub = "Com o faturamento, a equipe e as vendas informados, o <strong>Simples Nacional</strong> é a opção mais barata entre as comparadas"+(r.cppForaDAS?", já somando a parte do custo da equipe que fica fora do boleto mensal":"")+". O cuidado principal não é trocar — é "+
+      (s.fatorRSubject ? (r.anexoAtual==="III"
+          ? "manter o peso dos salários acima de 28% do faturamento, para não perder a tabela mais barata."
+          : "avaliar se uma equipe formal maior colocaria a empresa na tabela mais barata.")
+        : "acompanhar margem, compras e crescimento, que podem mudar essa conclusão.");
+    ecoLabel = "Vantagem sobre a próxima opção";
     ecoValue = brl(r.second.total - current.total)+"/ano";
-    ecoSub = "vs. "+r.second.name.toLowerCase();
+    ecoSub = "a próxima opção seria "+plainScenarioName(r.second,s).toLowerCase();
   } else if (saving > current.total*0.03){
-    verdictTitle = "Regime provavelmente inadequado — há alternativa mais barata a investigar";
-    verdictSub = "O cenário mais barato na simulação é <strong>"+esc(r.best.name)+"</strong>. Antes de decidir, valide as hipóteses marcadas (presunção, créditos, "+s.localType+", segregações) com o contador: parte da diferença pode depender de interpretação.";
+    verdictTitle = "Você pode estar pagando a mais — vale investigar";
+    verdictSub = "Na simulação, a opção mais barata é <strong>"+esc(plainScenarioName(r.best,s))+"</strong>. Antes de decidir, confirme os pontos marcados nos detalhes com o contador: parte da diferença pode depender de conferências específicas da sua empresa.";
     ecoLabel = "Economia potencial estimada";
     ecoValue = brl(saving)+"/ano";
-    ecoSub = "vs. DAS atual de "+brl(current.total)+"/ano";
+    ecoSub = "em comparação com a forma atual, de "+brl(current.total)+"/ano";
   } else {
-    verdictTitle = "Inconclusivo sem dados adicionais — cenários muito próximos";
-    verdictSub = "A diferença entre o DAS atual e a melhor alternativa é pequena diante das premissas. Aqui, precisão falsa seria pior que a dúvida: o próximo passo é apurar documentos reais com o contador.";
-    ecoLabel = "Diferença para a melhor alternativa";
+    verdictTitle = "Está muito perto para concluir — faltam dados";
+    verdictSub = "A diferença entre a forma atual e a melhor alternativa é pequena diante das estimativas. Aqui, fingir precisão seria pior que a dúvida: o próximo passo é conferir os documentos reais com o contador.";
+    ecoLabel = "Diferença encontrada";
     ecoValue = brl(Math.abs(saving))+"/ano";
-    ecoSub = "dentro da margem das premissas";
-  }
-
-  var decisiva, decisivaSub;
-  if (s.fatorRSubject){
-    decisiva = "Fator R "+pct(r.fatorR,1);
-    decisivaSub = "limiar de 28% entre Anexo III e V · diferença de "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano entre anexos";
-  } else if (isGoods(s)){
-    decisiva = "Margem "+s.margin+"% · CMV "+s.cmvPct+"%";
-    decisivaSub = "custo da mercadoria, créditos das compras"+(s.stPct?" e segregação ST/monofásico ("+s.stPct+"%)":"")+" decidem — Fator R não se aplica";
-  } else if (r.anexoAtual==="IV"){
-    decisiva = "CPP fora do DAS: "+brl(r.cpp)+"/ano";
-    decisivaSub = "folha formal de "+brl(r.folhaMes)+"/mês define o custo real do Anexo IV";
-  } else if (s.mei){
-    decisiva = "Receita vs. R$ 81 mil / R$ 110 mil";
-    decisivaSub = "DAS-MEI "+brl(r.mei.monthly)+"/mês ("+r.mei.type+") · projeção: "+brl(r.revProj);
-  } else {
-    decisiva = "Margem "+s.margin+"% · créditos";
-    decisivaSub = "compras com nota de "+brl(s.purchasesMonthly)+"/mês e perfil dos clientes decidem o híbrido";
+    ecoSub = "dentro da margem das estimativas";
   }
 
   var scenCards = r.scenarios.map(function(sc){
     var delta = sc.total - current.total;
     var dCls = sc.current ? "flat" : (delta < -1 ? "down" : (delta > 1 ? "up" : "flat"));
-    var dTxt = sc.current ? "Seu cenário atual de referência"
-      : (delta < -1 ? "− "+brl(-delta)+"/ano vs. atual" : (delta > 1 ? "+ "+brl(delta)+"/ano vs. atual" : "≈ igual ao atual"));
+    var dTxt = sc.current ? "É a sua forma atual de referência"
+      : (delta < -1 ? brl(-delta)+" a menos por ano que hoje" : (delta > 1 ? brl(delta)+" a mais por ano que hoje" : "Praticamente igual a hoje"));
     return '<article class="scen'+(sc.isBest?" best":"")+(sc.current?" current":"")+'">'+
       '<div class="flags">'+(sc.current?'<span class="tag">Atual</span>':"")+(sc.isBest?'<span class="tag best-tag">Menor custo</span>':"")+'</div>'+
-      '<h3>'+esc(sc.name)+'</h3>'+
+      '<h3>'+esc(plainScenarioName(sc,s))+'</h3><p class="hint" style="margin:0 0 4px">'+esc(sc.name)+'</p>'+
       '<p class="amount">'+brl(sc.total)+' <small>/ ano</small></p>'+
-      '<p class="per">'+brl(sc.total/12)+'/mês · '+pct(r.rev?sc.total/r.rev:0,1)+' da receita</p>'+
+      '<p class="per">'+brl(sc.total/12)+'/mês · '+pct(r.rev?sc.total/r.rev:0,1)+' do faturamento</p>'+
       '<p class="delta '+dCls+'">'+dTxt+'</p>'+
       '<ul>'+sc.lines.map(function(l){ return '<li><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></li>'; }).join("")+'</ul>'+
       (sc.caveat?'<p class="caveat">'+esc(sc.caveat)+'</p>':"")+'</article>';
@@ -2409,7 +2823,7 @@ function renderResult(){
 
   var maxTotal = Math.max.apply(null, r.scenarios.map(function(x){return x.total;})) || 1;
   var bars = r.scenarios.map(function(sc){
-    return '<div class="bar-row"><span class="bl">'+esc(sc.name)+'</span>'+
+    return '<div class="bar-row"><span class="bl">'+esc(plainScenarioName(sc,s))+(sc.current?' <span class="tag">hoje</span>':"")+(sc.isBest&&!sc.current?' <span class="tag best-tag">menor custo</span>':"")+'</span>'+
       '<div class="bar-track"><div class="bar-fill'+(sc.isBest?" best":(sc.current?" current":""))+'" style="width:'+Math.max(2,sc.total/maxTotal*100)+'%"></div></div>'+
       '<span class="bv">'+brl(sc.total)+'</span></div>';
   }).join("");
@@ -2420,161 +2834,164 @@ function renderResult(){
     var fatorPct = Math.min(60, r.fatorR*100);
     var distFolha = r.folhaElegivel - r.folhaMinima28;
     var fatorTxt = r.fatorR>=0.28
-      ? "Acima do limiar: a folha elegível supera o mínimo de 28% em <strong>"+brl(distFolha)+"/ano</strong>. Se a receita crescer sem a folha acompanhar, essa folga some."
-      : "Abaixo do limiar: faltam <strong>"+brl(-distFolha)+"/ano</strong> de folha elegível para alcançar 28% — só vale se for folha real e recolhida, nunca pagamento sem documento.";
-    decisiveCard = '<div class="card"><h2>Fator R: onde você está</h2>'+
+      ? "Acima do ponto de virada: os salários que contam superam o mínimo de 28% em <strong>"+brl(distFolha)+"/ano</strong>. Se a receita crescer sem a folha acompanhar, essa folga some."
+      : "Abaixo do ponto de virada: faltam <strong>"+brl(-distFolha)+"/ano</strong> de salários formais para alcançar 28% — só vale se for equipe real e recolhida, nunca pagamento sem documento.";
+    decisiveCard = '<div class="card"><h2>O peso dos salários (Fator R)</h2><p style="color:var(--muted);font-size:.95rem;margin-top:0">É a relação entre salários formais e faturamento. Acima de 28%, a tabela do Simples fica mais barata.</p>'+
       '<p class="big-num">'+pct(r.fatorR,2)+'</p>'+
       '<div class="meter"><div class="meter-track"><span class="thresh"></span><span class="dot" style="left:'+(fatorPct/60*100)+'%"></span></div>'+
-      '<div class="meter-labels"><span style="position:absolute;left:0">0%</span><span class="t28">28% · limiar III/V</span><span style="position:absolute;right:0">60%</span></div></div>'+
+      '<div class="meter-labels"><span style="position:absolute;left:0">0%</span><span class="t28">28% · ponto de virada</span><span style="position:absolute;right:0">60%</span></div></div>'+
       '<p style="color:var(--muted);font-size:.95rem">'+fatorTxt+'</p>'+
-      '<div class="statline"><span>Salários de empregados (12m)</span><b>'+brl(r.payroll.employeesAnnual)+'</b></div>'+
-      '<div class="statline"><span>Pró-labore declarado (12m)</span><b>'+brl(r.payroll.prolaboreAnnual)+'</b></div>'+
-      '<div class="statline"><span>13º estimado ('+fmtNum(s.thirteenthPct)+'% da folha anual)</span><b>'+brl(r.payroll.thirteenth)+'</b></div>'+
-      '<div class="statline"><span>FGTS elegível estimado ('+fmtNum(s.fgtsPct)+'%)</span><b>'+brl(r.payroll.fgts)+'</b></div>'+
-      '<div class="statline"><span>CPP elegível estimada ('+fmtNum(s.fatorRCppPct)+'%)</span><b>'+brl(r.payroll.cppEligible)+'</b></div>'+
-      '<div class="statline"><span>Folha elegível total</span><b>'+brl(r.folhaElegivel)+'</b></div>'+
-      '<div class="statline"><span>Folha elegível mínima p/ 28%</span><b>'+brl(r.folhaMinima28)+'</b></div>'+
-      '<div class="statline"><span>Base mensal equivalente p/ 28%</span><b>'+brl(r.folhaBaseMinima28/12)+'/mês</b></div>'+
-      '<div class="statline"><span>DAS Anexo '+r.anexoAtual+' ('+pct(r.eff.rate)+' · faixa '+r.eff.faixa+')</span><b>'+brl(r.dasBase)+'/ano</b></div>'+
-      (r.outro?'<div class="statline"><span>DAS Anexo '+r.outro.anexo+' ('+pct(r.outro.eff.rate)+')</span><b>'+brl(r.outro.total)+'/ano</b></div>':"")+
-      '<div class="statline"><span>Fator R projetado (crescimento informado)</span><b>'+pct(r.fatorRProj,1)+'</b></div>'+
-      '<div class="formula">Fator R = (salários + pró-labore + 13º + FGTS + CPP recolhidos) ÷ receita 12m<br>Alíq. efetiva = (RBT12 × nominal − parcela) ÷ RBT12</div></div>';
+      '<div class="statline"><span>Salários da equipe (12 meses)</span><b>'+brl(r.payroll.employeesAnnual)+'</b></div>'+
+      '<div class="statline"><span>Retirada dos sócios (12 meses)</span><b>'+brl(r.payroll.prolaboreAnnual)+'</b></div>'+
+      '<div class="statline"><span>13º salário estimado ('+fmtNum(s.thirteenthPct)+'% dos salários do ano)</span><b>'+brl(r.payroll.thirteenth)+'</b></div>'+
+      '<div class="statline"><span>FGTS estimado ('+fmtNum(s.fgtsPct)+'%)</span><b>'+brl(r.payroll.fgts)+'</b></div>'+
+      '<div class="statline"><span>INSS patronal estimado — CPP ('+fmtNum(s.fatorRCppPct)+'%)</span><b>'+brl(r.payroll.cppEligible)+'</b></div>'+
+      '<div class="statline"><span>Total de salários que contam</span><b>'+brl(r.folhaElegivel)+'</b></div>'+
+      '<div class="statline"><span>Mínimo para alcançar os 28%</span><b>'+brl(r.folhaMinima28)+'</b></div>'+
+      '<div class="statline"><span>Equivale a, por mês</span><b>'+brl(r.folhaBaseMinima28/12)+'/mês</b></div>'+
+      '<div class="statline"><span>Boleto do Simples na tabela atual (Anexo '+r.anexoAtual+', '+pct(r.eff.rate)+')</span><b>'+brl(r.dasBase)+'/ano</b></div>'+
+      (r.outro?'<div class="statline"><span>Boleto na outra tabela (Anexo '+r.outro.anexo+', '+pct(r.outro.eff.rate)+')</span><b>'+brl(r.outro.total)+'/ano</b></div>':"")+
+      '<div class="statline"><span>Peso dos salários projetado com o crescimento informado</span><b>'+pct(r.fatorRProj,1)+'</b></div>'+
+      '<div class="formula">Fator R = (salários + retirada dos sócios + 13º + FGTS + INSS recolhidos) ÷ faturamento de 12 meses</div></div>';
   } else {
-    decisiveCard = '<div class="card"><h2>Variáveis decisivas do setor</h2>'+
-      '<p style="color:var(--muted);font-size:.95rem;margin-top:0">Sem Fator R neste setor: o que decide é margem, custo, créditos'+(s.stPct?", segregação ST/monofásico":"")+' e o peso da folha fora do Simples.</p>'+
-      '<div class="statline"><span>Anexo / alíquota efetiva do DAS</span><b>'+r.anexoAtual+' · '+pct(r.eff.rate)+' (faixa '+r.eff.faixa+')</b></div>'+
-      '<div class="statline"><span>Margem operacional declarada</span><b>'+s.margin+'%</b></div>'+
-      '<div class="statline"><span>'+(isGoods(s)?"Custo da mercadoria/insumo (CMV)":"Custo direto / insumos")+'</span><b>'+s.cmvPct+'% da receita</b></div>'+
-      '<div class="statline"><span>Compras com nota (base de créditos)</span><b>'+brl(s.purchasesMonthly)+'/mês</b></div>'+
-      (s.stPct?'<div class="statline"><span>Receita ST/monofásica a segregar</span><b>'+s.stPct+'%</b></div>':"")+
-      (s.exportPct?'<div class="statline"><span>Receita de exportação</span><b>'+s.exportPct+'%</b></div>':"")+
-      '<div class="statline"><span>CPP 20% s/ folha (Presumido/Real'+(r.cppForaDAS?" e Anexo IV":"")+')</span><b>'+brl(r.cpp)+'/ano</b></div>'+
-      '<div class="statline"><span>Receita projetada em 12 meses</span><b>'+brl(r.revProj)+'</b></div>'+
-      '<div class="formula">Alíq. efetiva = (RBT12 × nominal − parcela) ÷ RBT12<br>Tabelas completas dos Anexos I a V no motor</div></div>';
+    decisiveCard = '<div class="card"><h2>O que mais influencia o seu caso</h2>'+
+      '<p style="color:var(--muted);font-size:.95rem;margin-top:0">Neste tipo de empresa, o tamanho da equipe não muda a tabela do Simples. O que decide é margem, custo e créditos das compras'+(s.stPct?", além dos produtos que já chegam com imposto recolhido":"")+'.</p>'+
+      '<div class="statline"><span>Tabela do Simples e percentual efetivo</span><b>Anexo '+r.anexoAtual+' · '+pct(r.eff.rate)+'</b></div>'+
+      '<div class="statline"><span>Sobra aproximada informada</span><b>'+s.margin+'%</b></div>'+
+      '<div class="statline"><span>'+(isGoods(s)?"Custo dos produtos ou ingredientes":"Custo direto do serviço")+'</span><b>'+s.cmvPct+'% do faturamento</b></div>'+
+      '<div class="statline"><span>Compras com nota (viram crédito)</span><b>'+brl(s.purchasesMonthly)+'/mês</b></div>'+
+      (s.stPct?'<div class="statline"><span>Vendas já tributadas antes (ST/monofásico)</span><b>'+s.stPct+'%</b></div>':"")+
+      (s.exportPct?'<div class="statline"><span>Vendas para fora do Brasil</span><b>'+s.exportPct+'%</b></div>':"")+
+      '<div class="statline"><span>INSS patronal de 20% sobre a equipe (CPP)</span><b>'+brl(r.cpp)+'/ano</b></div>'+
+      '<div class="statline"><span>Faturamento projetado em 12 meses</span><b>'+brl(r.revProj)+'</b></div>'+
+      '<div class="formula">Percentual efetivo do Simples calculado sobre o faturamento de 12 meses, na tabela da atividade</div></div>';
   }
 
   var hibridoVerdict = r.hibrido < r.dasAtual
-    ? "Nas premissas atuais, o híbrido sai <strong>"+brl(r.dasAtual-r.hibrido)+"/ano mais barato</strong> que o DAS integral do Simples comum, já contando os créditos estimados."
-    : "Nas premissas atuais, o híbrido custa <strong>"+brl(r.hibrido-r.dasAtual)+"/ano a mais</strong> que o DAS integral do Simples comum. Ele só venceria se créditos nas compras + desconto evitado junto aos clientes superassem esse valor (e o custo extra de conformidade).";
+    ? "Nas estimativas atuais, pagar o novo imposto separado sai <strong>"+brl(r.dasAtual-r.hibrido)+"/ano mais barato</strong> que manter tudo no boleto mensal do Simples, já contando os créditos estimados das compras."
+    : "Nas estimativas atuais, pagar o novo imposto separado custa <strong>"+brl(r.hibrido-r.dasAtual)+"/ano a mais</strong> que manter tudo no boleto mensal do Simples. Só valeria se os créditos das compras e o desconto evitado junto aos clientes superassem esse valor.";
 
   var risks = [];
   if (s.fatorRSubject){
     if (r.anexoAtual==="III" && r.fatorRProj<0.28)
-      risks.push(["!","Risco de cair para o Anexo V","Com o crescimento informado, o Fator R projetado é "+pct(r.fatorRProj,1)+" — abaixo de 28%. Na receita atual, cair de anexo custaria cerca de "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano."]);
+      risks.push(["!","Risco de perder a tabela mais barata","Com o crescimento informado, o peso dos salários iria a "+pct(r.fatorRProj,1)+" — abaixo dos 28%. No faturamento atual, cair de tabela custaria cerca de "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano."]);
     else if (r.anexoAtual==="III")
-      risks.push(["✓","Fator R projetado se mantém","Com o crescimento informado, o Fator R projetado é "+pct(r.fatorRProj,1)+". Mesmo assim, monitore mês a mês: a apuração é mensal, não anual.",true]);
+      risks.push(["✓","O peso dos salários se mantém","Com o crescimento informado, ele ficaria em "+pct(r.fatorRProj,1)+". Mesmo assim, acompanhe mês a mês: a conta é feita todo mês, não uma vez por ano.",true]);
     else
-      risks.push(["!","Anexo V vigente","Fator R de "+pct(r.fatorR,1)+": a receita está no Anexo V. Alcançar o III economizaria "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano de DAS, mas exige folha formal real — compare com o custo de formalizar."]);
+      risks.push(["!","Hoje a empresa está na tabela mais cara","O peso dos salários é de "+pct(r.fatorR,1)+", abaixo dos 28%. Alcançar a tabela mais barata economizaria "+brl(Math.abs((r.outro?r.outro.total:0)-r.dasBase))+"/ano de boleto, mas exige equipe formal de verdade — compare com o custo de formalizar."]);
   }
   if (s.mei)
-    risks.push([overMEI?"!":"◷", overMEI?"Desenquadramento do MEI":"Limite do MEI no horizonte",
-      overMEI ? "Receita acima de R$ 81 mil em 2026: verifique excesso, comunicação e retroatividade. Em 2027 o limite é R$ 110 mil; atividade permitida e empregados também entram na conferência."
-              : "Receita projetada de "+brl(r.revProj)+" com o crescimento informado. Compare com R$ 81 mil em 2026 e R$ 110 mil em 2027 antes de estourar — o efeito retroativo depende do excesso."]);
+    risks.push([overMEI?"!":"◷", overMEI?"Saída do MEI a tratar":"Limite do MEI no horizonte",
+      overMEI ? "Faturamento acima de R$ 81 mil em 2026: verifique o excesso e como comunicar. Em 2027 o limite é R$ 110 mil; atividade permitida e empregados também entram na conferência."
+              : "Faturamento projetado de "+brl(r.revProj)+" com o crescimento informado. Compare com R$ 81 mil em 2026 e R$ 110 mil em 2027 antes de passar do limite — o efeito pode valer para trás."]);
   if (r.anexoAtual==="IV")
-    risks.push(["!","CPP fora do DAS no Anexo IV","O DAS de "+brl(r.dasBase)+"/ano não inclui a CPP patronal de "+brl(r.cpp)+"/ano. Qualquer comparação que ignore isso subestima o custo do Simples neste setor."]);
+    risks.push(["!","Parte do custo fica fora do boleto mensal","O boleto de "+brl(r.dasBase)+"/ano não inclui a contribuição patronal ao INSS (CPP) de "+brl(r.cpp)+"/ano. Qualquer comparação que ignore isso subestima o custo do Simples neste caso."]);
   if (s.b2b>=50 && (s.clientProfile==="maioria"||s.clientProfile==="metade"))
-    risks.push(["!","Crédito pequeno ao cliente B2B","No DAS integral, o crédito de IBS/CBS transferido é de ~"+brl(r.parcelaDAS)+"/ano; no regime regular seria ~"+brl(r.debitoRegular)+". Clientes do regime regular podem pedir desconto de até parte dessa diferença (potencial estimado: "+brl(r.descontoEvitadoPotencial)+"/ano)."]);
+    risks.push(["!","Crédito pequeno para o cliente empresa","Mantendo tudo no boleto mensal, o crédito do novo imposto que você transfere ao cliente é de ~"+brl(r.parcelaDAS)+"/ano; pagando separado, seria ~"+brl(r.debitoRegular)+". Clientes empresas maiores podem pedir desconto de até parte dessa diferença (potencial estimado: "+brl(r.descontoEvitadoPotencial)+"/ano)."]);
   if (s.stPct>0)
-    risks.push(["?","Segregação ST/monofásico a validar","Os "+s.stPct+"% de receita ST/monofásica foram tratados como premissa agregada. O cenário segregado reduz só o tributo local; a segregação real é por produto/NCM e pode mudar DAS, Presumido e créditos."]);
+    risks.push(["?","Produtos já tributados: conferir produto a produto","Os "+s.stPct+"% de vendas já tributadas antes (ST/monofásico) entraram como uma estimativa geral. A separação real é feita produto a produto e pode mudar o resultado."]);
   if (s.exportPct>0)
-    risks.push(["?","Exportação a validar","Os "+s.exportPct+"% de exportação foram retirados da base de IBS/CBS e do tributo local como premissa. Imunidades, créditos acumulados e drawback exigem validação específica."]);
+    risks.push(["?","Vendas para fora do Brasil: conferir","Os "+s.exportPct+"% de vendas ao exterior foram retirados da base do novo imposto e do imposto local como estimativa. As regras próprias desse tipo de venda precisam de conferência específica."]);
   if (isHealth(s))
-    risks.push(["?","Equiparação e redução de IBS/CBS a validar","Equiparação hospitalar e redução de 60% dependem do serviço efetivo, de normas da Anvisa e do código NBS — nunca só do CNAE, e nunca generalizadas para outros setores."]);
+    risks.push(["?","Benefício da saúde: confirmar antes de contar com ele","A tributação menor para exames e o desconto de 60% no novo imposto dependem do serviço exato e de exigências específicas — nunca só do código da atividade."]);
   if (state.realData && state.realData.opcaoSimples===false && !s.mei)
-    risks.push(["!","DAS é referência, não regime atual confirmado","Na consulta cadastral a empresa não consta como optante pelo Simples. Trate o DAS como cenário de migração e confirme o regime atual (Presumido/Real) com o contador."]);
+    risks.push(["!","O Simples aqui é referência, não a forma atual","No cadastro, a empresa não consta no Simples Nacional. Trate o boleto mensal como comparação e confirme a forma atual de pagar com o contador."]);
   if (state.realData && state.ibsRegimeConfirm==="nao-sei")
-    risks.push(["?","Regime regular de IBS/CBS não confirmado","A consulta cadastral não traz essa opção. Se a empresa já estiver no híbrido, o cenário atual da comparação muda — confirme antes de decidir."]);
+    risks.push(["?","Forma de pagar o novo imposto não confirmada","A consulta do CNPJ não traz essa escolha. Se a empresa já tiver optado por pagar separado, a comparação de hoje muda — confirme antes de decidir."]);
   if (state.realData && state.ibsRegimeConfirm==="regular")
-    risks.push(["!","Empresa já no regime regular (híbrido), segundo sua confirmação","Nesse caso o cenário híbrido é o atual, e o DAS integral é a alternativa de voltar — leia os deltas ao contrário e valide créditos e prazos de opção/cancelamento."]);
+    risks.push(["!","Você confirmou: já paga o novo imposto separado","Nesse caso, essa é a forma atual, e voltar tudo para o boleto mensal é a alternativa — leia as diferenças ao contrário e confira créditos e prazos de mudança."]);
   if (r.unknownCount)
-    risks.push(["?","Respostas “não sei” ("+r.unknownCount+")","Premissas de exemplo substituíram dados que você não tinha. Cada uma que virar número real aumenta a confiança do diagnóstico."]);
-  risks.push(["§","Informalidade não é variável de otimização","Pagamento sem documento não entra em folha, custo ou crédito. Se existir, o caminho é regularizar com o contador — o diagnóstico apenas sinaliza o risco."]);
+    risks.push(["?","Respostas “não sei” ("+r.unknownCount+")","Estimativas substituíram dados que você não tinha. Cada uma que virar número real deixa o diagnóstico mais certeiro."]);
+  risks.push(["!","Pagamento sem documento não entra na conta","Ele não conta como salário, custo ou crédito. Se existir, o caminho é regularizar com o contador — o diagnóstico apenas sinaliza o risco."]);
 
   var mixLabels = SECTORS[s.sector].mix;
   document.getElementById("result-body").innerHTML =
-  '<div class="verdict"><p class="eyebrow">Conclusão em 30 segundos · '+esc(prettyName(state.company.name||"Empresa"))+' · '+esc(SECTORS[s.sector].label)+'</p>'+
+  '<div class="verdict"><p class="eyebrow">Resultado · '+esc(prettyName(state.company.name||"Empresa"))+' · '+esc(SECTORS[s.sector].label)+'</p>'+
     '<h2>'+verdictTitle+'</h2><p class="v-sub">'+verdictSub+'</p>'+
     '<div class="verdict-grid">'+
+      '<div class="vstat"><div class="k">'+(notInSimples?"Referência comparada":"Hoje, estimado")+'</div><div class="v">'+brl(current.total)+'/ano</div><div class="d">'+esc(plainScenarioName(current,s))+' · '+brl(current.total/12)+'/mês</div></div>'+
+      '<div class="vstat"><div class="k">Melhor opção encontrada</div><div class="v">'+brl(bestValid.total)+'/ano</div><div class="d">'+esc(plainScenarioName(bestValid,s))+' · '+brl(bestValid.total/12)+'/mês</div></div>'+
       '<div class="vstat"><div class="k">'+ecoLabel+'</div><div class="v accent">'+ecoValue+'</div><div class="d">'+ecoSub+'</div></div>'+
-      '<div class="vstat"><div class="k">Variável decisiva</div><div class="v">'+decisiva+'</div><div class="d">'+decisivaSub+'</div></div>'+
-      '<div class="vstat"><div class="k">Grau de confiança</div><div class="v">'+confLabel+'<span class="conf" aria-hidden="true">'+confDots+'</span></div><div class="d">'+esc(r.confWhy.join("; "))+'</div></div>'+
-    '</div></div>'+
+    '</div>'+
+    '<p class="verdict-confidence"><strong>Confiança da estimativa: '+confLabel.toLowerCase()+'.</strong> '+esc(r.confWhy.join("; "))+'. Valores estimados a partir das suas respostas — confirme com o contador antes de mudar.</p>'+
+  '</div>'+
 
   (s.mei || r.rev <= 110000 ?
-    '<div class="card chart-card"><h2>Triagem MEI (rotulada)</h2>'+
-    '<p class="sub">DAS-MEI de 2026 para <strong>'+esc(r.mei.type)+'</strong>: <strong>'+brl(r.mei.monthly)+'/mês</strong> ('+brl(r.meiAnual)+'/ano), composto por INSS de '+brl(RULES.mei.inss2026)+' (5% do salário mínimo de '+brl(RULES.mei.salarioMinimo2026)+') + ICMS/ISS fixos. Limites: <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>; receita informada de '+brl(r.rev)+' e projetada de '+brl(r.revProj)+'.</p>'+
-    '<div class="statline"><span>Situação em 2026</span><b>'+(overMEI?"Acima de R$ 81 mil — desenquadramento a tratar":"Dentro de R$ 81 mil")+'</b></div>'+
+    '<div class="card chart-card"><h2>Seu limite do MEI</h2>'+
+    '<p class="sub">Boleto mensal do MEI em 2026 para <strong>'+esc(r.mei.type)+'</strong>: <strong>'+brl(r.mei.monthly)+'/mês</strong> ('+brl(r.meiAnual)+'/ano), incluindo INSS de '+brl(RULES.mei.inss2026)+' e os valores fixos de imposto local. Limites: <strong>R$ 81 mil em 2026</strong> e <strong>R$ 110 mil em 2027</strong>. Faturamento informado: '+brl(r.rev)+'; projetado: '+brl(r.revProj)+'.</p>'+
+    '<div class="statline"><span>Situação em 2026</span><b>'+(overMEI?"Acima de R$ 81 mil — saída do MEI a tratar":"Dentro de R$ 81 mil")+'</b></div>'+
     '<div class="statline"><span>Situação frente a 2027</span><b>'+(overMEI2027?"Acima de R$ 110 mil":"Dentro de R$ 110 mil")+'</b></div>'+
-    '<div class="statline"><span>Conferências</span><b>atividade permitida · empregados · excesso retroativo</b></div></div>' : "")+
+    '<div class="statline"><span>Para conferir</span><b>atividade permitida · empregados · excesso</b></div></div>' : "")+
+
+  '<div class="card chart-card"><h2>Comparando as opções</h2>'+
+    '<p class="sub">Custo estimado por ano de cada forma de pagar imposto, incluindo os encargos da equipe quando eles fazem parte da conta. Contabilidade e sistemas ficam fora e devem ser somados à parte.</p>'+
+    '<div class="bars">'+bars+'</div></div>'+
+
+  '<div class="card chart-card"><h2>Próximos passos</h2><ol class="steps">'+
+    '<li><b>Leve este resultado ao seu contador antes de mudar qualquer coisa.</b><span>Baixe o resumo abaixo e leve também o boleto mensal atual, a folha da equipe e as notas de compra. É com os documentos reais que a estimativa vira decisão.</span></li>'+
+    (s.fatorRSubject
+      ? '<li><b>Acompanhe o peso dos salários mês a mês.</b><span>Se ele se aproximar dos 28% do faturamento, a tabela mais barata do Simples pode escapar sem aviso.</span></li>'
+      : s.mei
+        ? '<li><b>Acompanhe o limite do MEI mês a mês.</b><span>R$ 81 mil em 2026 e R$ 110 mil em 2027. Se for passar, planeje a saída com antecedência.</span></li>'
+        : '<li><b>Acompanhe faturamento, margem e compras.</b><span>Faturamento projetado de '+brl(r.revProj)+' — mudança de faixa, de custo ou de compras com nota pode inverter a comparação.</span></li>')+
+    (s.mei
+      ? '<li><b>Não confunda MEI com a escolha do novo imposto.</b><span>Pagar o novo imposto separado é uma escolha de quem está no Simples comum. No MEI, a decisão é continuar ou planejar a saída.</span></li>'
+      : '<li><b>Respeite as janelas de escolha do novo imposto.</b><span>As escolhas para 2027 tiveram datas próprias no fim de 2026; a próxima janela é em março de 2027, valendo para o segundo semestre. Veja os prazos abaixo.</span></li>')+
+    '<li><b>Transforme “não sei” em número.</b><span>Compras com nota e o perfil dos clientes são os dados que mais mudam a conta do novo imposto.</span></li>'+
+  '</ol>'+
+  '<h3 style="margin-top:28px">Prazos para ficar de olho</h3>'+plainDeadlinesHTML(s)+'</div>'+
+
+  '<details class="details-box"><summary>Ver detalhes do cálculo<small>Para você ou seu contador conferirem: cada opção por dentro, o que mais influencia, pontos de atenção e valores usados.</small></summary><div class="details-body">'+
 
   '<div class="scen-grid">'+scenCards+'</div>'+
 
-  '<div class="card chart-card"><h2>Comparação anual dos cenários</h2>'+
-    '<p class="sub">Tributos sobre receita + encargos patronais comparáveis, na mesma base. Custos de conformidade (contabilidade, sistemas) ficam fora e devem ser somados à parte.</p>'+
-    '<div class="bars">'+bars+'</div></div>'+
-
   '<div class="grid2" style="margin-top:22px">'+ decisiveCard +
-    '<div class="card"><h2>Híbrido '+r.transitionYear+': custo, créditos e cliente</h2>'+
+    '<div class="card"><h2>Novo imposto em '+r.transitionYear+': separado ou no boleto?</h2>'+
       '<p style="color:var(--muted);font-size:.95rem;margin-top:0">'+hibridoVerdict+'</p>'+
-      '<div class="statline"><span>Parcela IBS/CBS dentro do DAS (premissa: '+fmtNum(s.ibsShareDAS)+'% do DAS)</span><b>'+brl(r.parcelaDAS)+'</b></div>'+
-      '<div class="statline"><span>Débito no regime regular ('+pct(s.regularRate/100,1)+' de referência'+(isHealth(s)?'; '+pct(r.rateSaude,1)+' s/ saúde elegível':"")+')</span><b>'+brl(r.debitoRegular)+'</b></div>'+
+      '<div class="statline"><span>Parte do boleto mensal que é o novo imposto (estimativa: '+fmtNum(s.ibsShareDAS)+'% do boleto)</span><b>'+brl(r.parcelaDAS)+'</b></div>'+
+      '<div class="statline"><span>Novo imposto pagando separado ('+pct(s.regularRate/100,1)+' de referência'+(isHealth(s)?'; '+pct(r.rateSaude,1)+' sobre a parte de saúde com desconto':"")+')</span><b>'+brl(r.debitoRegular)+'</b></div>'+
       '<div class="statline"><span>Créditos estimados das compras com nota</span><b>− '+brl(Math.min(r.creditos,r.debitoRegular))+'</b></div>'+
-      '<div class="statline"><span>Benefício necessário p/ híbrido empatar</span><b>'+brl(Math.max(0,r.beneficioNecessario))+'</b></div>'+
-      '<div class="statline"><span>Crédito extra transferido ao cliente</span><b>+ '+brl(r.creditoExtraCliente)+'</b></div>'+
-      '<div class="statline"><span>Desconto evitado potencial (B2B '+s.b2b+'%)</span><b>até '+brl(r.descontoEvitadoPotencial)+'</b></div>'+
-      '<div class="formula">Híbrido vence se créditos + desconto evitado<br>&gt; benefício necessário + conformidade extra</div>'+
+      '<div class="statline"><span>Créditos e desconto necessários para empatar</span><b>'+brl(Math.max(0,r.beneficioNecessario))+'</b></div>'+
+      '<div class="statline"><span>Crédito a mais que o cliente receberia</span><b>+ '+brl(r.creditoExtraCliente)+'</b></div>'+
+      '<div class="statline"><span>Desconto que você poderia evitar ('+s.b2b+'% das vendas para empresas)</span><b>até '+brl(r.descontoEvitadoPotencial)+'</b></div>'+
+      '<div class="formula">Pagar separado vence se créditos + desconto evitado<br>for maior que o custo a mais</div>'+
       '<p class="hint">'+(isHealth(s)
-        ? "Saúde elegível assumida: "+Math.round(r.saudeElegivel*100)+"% da receita (exames + consultas) — a validar por serviço/NBS. "
-        : "Sem redução setorial aplicada: a redução de saúde só entra no perfil elegível. ")+
-        'Parcela do DAS e alíquota regular são premissas editáveis na sensibilidade. Compras com nota: '+brl(s.purchasesMonthly)+'/mês declarados.</p>'+
+        ? "Parte de saúde com desconto assumida: "+Math.round(r.saudeElegivel*100)+"% do faturamento (exames + consultas) — a confirmar serviço a serviço. "
+        : "Sem desconto setorial aplicado neste caso. ")+
+        'Os percentuais do novo imposto são estimativas editáveis nos ajustes abaixo. Compras com nota informadas: '+brl(s.purchasesMonthly)+'/mês.</p>'+
     '</div>'+
   '</div>'+
 
   '<div class="grid2" style="margin-top:22px">'+
-    '<div class="card"><h2>Riscos e inconsistências</h2><ul class="risks">'+
+    '<div class="card"><h2>Pontos de atenção</h2><ul class="risks">'+
       risks.map(function(x){ return '<li'+(x[3]?' class="ok"':'')+'><span class="ric" aria-hidden="true">'+x[0]+'</span><div><b>'+esc(x[1])+'.</b> <span>'+esc(x[2])+'</span></div></li>'; }).join("")+
     '</ul></div>'+
-    '<div class="card"><h2>Premissas usadas</h2>'+
-      '<div class="statline"><span>Setor · anexo provável</span><b>'+esc(SECTORS[s.sector].label)+' · Anexo '+r.anexoAtual+'</b></div>'+
+    '<div class="card"><h2>Valores e estimativas usados</h2>'+
+      '<div class="statline"><span>Tipo de empresa · tabela do Simples</span><b>'+esc(SECTORS[s.sector].label)+' · Anexo '+r.anexoAtual+'</b></div>'+
       (state.realData
-        ? '<div class="statline"><span>Fonte cadastral</span><b>'+esc(sourceName(state.realData))+(isManualSource(state.realData)?'':' · base mensal')+' · '+esc(state.realData.consultedAt)+'</b></div>'+
-          '<div class="statline"><span>Simples na fonte · IBS/CBS confirmado</span><b>'+esc(simplesText(state.realData).replace(/\.$/,""))+' · '+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+'</b></div>'
-        : '<div class="statline"><span>Fonte cadastral</span><b>'+"perfil fictício de exemplo"+'</b></div>')+
-      '<div class="statline"><span>Receita 12 meses (declarada)</span><b>'+brl(r.rev)+'</b></div>'+
-      '<div class="statline"><span>Empregados + pró-labore (mensal)</span><b>'+brl(s.payrollMonthly)+' + '+brl(s.prolabore)+'</b></div>'+
-      '<div class="statline"><span>Encargos Fator R (13º/FGTS/CPP)</span><b>'+fmtNum(s.thirteenthPct)+'% / '+fmtNum(s.fgtsPct)+'% / '+fmtNum(s.fatorRCppPct)+'%</b></div>'+
-      '<div class="statline"><span>Mix: '+esc(mixLabels.map(function(m){return m[0];}).join(" / "))+'</span><b>'+s.mix.join("% / ")+'%</b></div>'+
-      '<div class="statline"><span>'+(isGoods(s)?"CMV":"Custo direto")+' · margem</span><b>'+s.cmvPct+'% · '+s.margin+'%</b></div>'+
-      '<div class="statline"><span>Vendas B2B · perfil dos clientes</span><b>'+s.b2b+'% · '+esc({poucos:"poucos no regular",metade:"metade no regular",maioria:"maioria no regular",naoSei:"não sei"}[s.clientProfile])+'</b></div>'+
+        ? '<div class="statline"><span>Fonte dos dados da empresa</span><b>'+esc(sourceName(state.realData))+(isManualSource(state.realData)?'':' · base mensal')+' · '+esc(state.realData.consultedAt)+'</b></div>'+
+          '<div class="statline"><span>Simples no cadastro · novo imposto confirmado</span><b>'+esc(simplesText(state.realData).replace(/\.$/,""))+' · '+esc(IBS_CONFIRM_LABEL[state.ibsRegimeConfirm]||"não sei")+'</b></div>'
+        : '<div class="statline"><span>Fonte dos dados da empresa</span><b>exemplo fictício</b></div>')+
+      '<div class="statline"><span>Faturamento de 12 meses (informado)</span><b>'+brl(r.rev)+'</b></div>'+
+      '<div class="statline"><span>Salários + retirada dos sócios (por mês)</span><b>'+brl(s.payrollMonthly)+' + '+brl(s.prolabore)+'</b></div>'+
+      '<div class="statline"><span>Encargos estimados (13º/FGTS/INSS)</span><b>'+fmtNum(s.thirteenthPct)+'% / '+fmtNum(s.fgtsPct)+'% / '+fmtNum(s.fatorRCppPct)+'%</b></div>'+
+      '<div class="statline"><span>Divisão do faturamento: '+esc(mixLabels.map(function(m){return m[0];}).join(" / "))+'</span><b>'+s.mix.join("% / ")+'%</b></div>'+
+      '<div class="statline"><span>'+(isGoods(s)?"Custo dos produtos":"Custo direto")+' · sobra</span><b>'+s.cmvPct+'% · '+s.margin+'%</b></div>'+
+      '<div class="statline"><span>Vendas para empresas · clientes maiores</span><b>'+s.b2b+'% · '+esc({poucos:"poucos",metade:"cerca de metade",maioria:"a maioria",naoSei:"não sei"}[s.clientProfile])+'</b></div>'+
       '<div class="statline"><span>Compras com nota</span><b>'+brl(s.purchasesMonthly)+'/mês</b></div>'+
-      (s.stPct?'<div class="statline"><span>ST/monofásico · exportação</span><b>'+s.stPct+'% · '+s.exportPct+'%</b></div>'
-              :'<div class="statline"><span>Exportação</span><b>'+s.exportPct+'%</b></div>')+
-      '<div class="statline"><span>Crescimento receita / folha</span><b>'+s.growthRevenue+'% / '+s.growthPayroll+'%</b></div>'+
-      '<div class="statline"><span>'+s.localType+' base · fator '+r.transitionYear+'</span><b>'+fmtNum(s.localRate)+'% × '+fmtNum(r.phase.localFactor)+' = '+fmtNum(s.localRate*r.phase.localFactor)+'%</b></div>'+
-      '<div class="statline"><span>Presunção ponderada pelo mix</span><b>'+fmtNum(r.pres.weightedIR)+'% IRPJ · '+fmtNum(r.pres.weightedCSLL)+'% CSLL</b></div>'+
-      '<div class="statline"><span>Presunção efetiva c/ acréscimo &gt; R$ 5 mi</span><b>'+fmtNum(r.pres.effectiveIR)+'% / '+fmtNum(r.pres.effectiveCSLL)+'%</b></div>'+
-      '<div class="statline"><span>CPP</span><b>20% s/ empregados + 13º + pró-labore (sem RAT/terceiros)</b></div>'+
-      '<div class="statline"><span>IBS/CBS '+r.transitionYear+': parcela DAS · regular</span><b>'+fmtNum(s.ibsShareDAS)+'% · '+fmtNum(s.regularRate)+'% (premissas editáveis)</b></div>'+
-      '<p class="hint">Versão das regras: '+RULES.version+'. Fato público × dado declarado × estimativa × ponto a validar estão separados no rodapé.</p>'+
+      (s.stPct?'<div class="statline"><span>Já tributado antes · exterior</span><b>'+s.stPct+'% · '+s.exportPct+'%</b></div>'
+              :'<div class="statline"><span>Vendas para fora do Brasil</span><b>'+s.exportPct+'%</b></div>')+
+      '<div class="statline"><span>Crescimento de vendas / equipe</span><b>'+s.growthRevenue+'% / '+s.growthPayroll+'%</b></div>'+
+      '<div class="statline"><span>Imposto local ('+s.localType+') em '+r.transitionYear+'</span><b>'+fmtNum(s.localRate)+'% × '+fmtNum(r.phase.localFactor)+' = '+fmtNum(s.localRate*r.phase.localFactor)+'%</b></div>'+
+      '<div class="statline"><span>Margem presumida média (Lucro Presumido)</span><b>'+fmtNum(r.pres.weightedIR)+'% IRPJ · '+fmtNum(r.pres.weightedCSLL)+'% CSLL</b></div>'+
+      '<div class="statline"><span>Margem presumida efetiva</span><b>'+fmtNum(r.pres.effectiveIR)+'% / '+fmtNum(r.pres.effectiveCSLL)+'%</b></div>'+
+      '<div class="statline"><span>INSS patronal (CPP)</span><b>20% sobre salários + 13º + retirada dos sócios (piso, sem adicionais)</b></div>'+
+      '<div class="statline"><span>Novo imposto em '+r.transitionYear+': no boleto · separado</span><b>'+fmtNum(s.ibsShareDAS)+'% · '+fmtNum(s.regularRate)+'% (estimativas editáveis)</b></div>'+
+      '<p class="hint">Versão das regras: '+RULES.version+'. As normas por trás de cada regra estão na página de base legal.</p>'+
     '</div>'+
   '</div>'+
 
-  calendarHTML(s, "Cronograma e transição aplicáveis")+
-  '<div class="card chart-card"><h2>Bases legais por regra</h2>'+
-    '<p class="sub">Artigo, vigência e fonte oficial de cada regra usada no cálculo. Premissas editáveis continuam rotuladas como premissas — não são alíquotas legais.</p>'+
-    legalBasisHTML()+'</div>'+
-  '<div class="card chart-card"><h2>Próximos passos e prazos</h2><ol class="steps">'+
-    '<li><b>Validar com o contador antes de qualquer troca.</b><span>Leve este relatório, o PGDAS-D, a folha e as notas de compra. Presunção, segregações'+(isHealth(s)?", equiparação e NBS":"")+' e '+s.localType+' são os pontos de interpretação.</span></li>'+
-    (s.fatorRSubject
-      ? '<li><b>Monitorar o Fator R mês a mês.</b><span>Alerta quando a folga até 28% ficar menor que um mês de folha — é aí que o Anexo III escapa sem aviso.</span></li>'
-      : s.mei
-        ? '<li><b>Monitorar o limite do MEI mês a mês.</b><span>R$ 81 mil em 2026 e R$ 110 mil em 2027; SIMEI até 29/01/2027 e DASN-SIMEI até 31/05/2027.</span></li>'
-        : '<li><b>Monitorar faixa do Simples e margem.</b><span>Receita projetada de '+brl(r.revProj)+' — mudança de faixa, de CMV ou de compras com nota pode inverter a comparação.</span></li>')+
-    (s.mei
-      ? '<li><b>Não confundir MEI com Simples híbrido.</b><span>A opção semestral pelo regime regular é do Simples comum; no MEI, a decisão é permanecer no SIMEI ou planejar migração/desenquadramento.</span></li>'
-      : '<li><b>Respeitar a janela do híbrido.</b><span>Cancelamento das opções de 2027 até 20/12/2026; próxima opção/renúncia de 01 a 31/03/2027, com efeitos no 2º semestre e cancelamento até 31/05/2027.</span></li>')+
-    '<li><b>Transformar “não sei” em número.</b><span>Compras com nota e perfil tributário dos clientes são os dois dados que mais mudam a conta do híbrido.</span></li>'+
-  '</ol></div>';
+  '<div class="inline-links"><button type="button" class="text-link" data-go="legal">Ver a base legal e todos os prazos</button><button type="button" class="text-link" data-go="how">Como o diagnóstico funciona</button></div></div></details>';
   window.__lastResult = { s:s, r:r, verdictTitle:verdictTitle, confLabel:confLabel };
 }
 
@@ -2587,15 +3004,14 @@ document.getElementById("form-lead").addEventListener("submit", function(ev){
       err=document.getElementById("lead-err"), ok=document.getElementById("lead-ok");
   ok.classList.remove("show");
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-    err.textContent="Informe nome e um e-mail válido para demonstrar a captura."; err.classList.add("show"); return;
+    err.textContent="Informe seu nome e um e-mail válido."; err.classList.add("show"); return;
   }
   if (!consent){
-    err.textContent="Marque o consentimento — sem ele, nenhum contato seria feito."; err.classList.add("show"); return;
+    err.textContent="Marque a autorização para a gente poder entrar em contato."; err.classList.add("show"); return;
   }
   err.classList.remove("show");
-  ok.textContent = "Demonstração registrada na tela, "+name.split(" ")[0]+": no produto real, “"+
-    document.getElementById("lead-want").value+"” seria enviado para "+email+
-    " com consentimento registrado. Neste protótipo, nenhum dado saiu do navegador.";
+  ok.textContent = "Tudo certo, "+name.split(" ")[0]+" — nesta demonstração, “"+
+    document.getElementById("lead-want").value+"” seria enviado para "+email+". Neste protótipo, nenhum dado saiu do navegador.";
   ok.classList.add("show");
 });
 document.getElementById("btn-print").addEventListener("click", function(){
@@ -2657,11 +3073,12 @@ document.getElementById("btn-download").addEventListener("click", function(){
 window.__enquadraiGoldenTests = runGoldenTests();
 if (window.console && console.info)
   console.info("[Enquadraí] Golden tests:", window.__enquadraiGoldenTests);
-document.getElementById("legal-basis-footer").innerHTML = legalBasisHTML();
-document.getElementById("golden-status").innerHTML = window.__enquadraiGoldenTests.passed
-  ? "<b>Validação do motor:</b> 7/7 perfis e "+window.__enquadraiGoldenTests.checks+" verificações aprovadas."
-  : "<b>Validação do motor:</b> falhas nos golden tests — não usar os números sem revisar.";
-renderProfiles(); renderCompany(); renderTriage(); renderQuestion(); renderStepper();
+Array.prototype.forEach.call(document.querySelectorAll(".golden-status"), function(el){
+  el.innerHTML = window.__enquadraiGoldenTests.passed
+    ? "<b>Conferência das contas:</b> 7/7 perfis de exemplo e "+window.__enquadraiGoldenTests.checks+" verificações aprovadas."
+    : "<b>Conferência das contas:</b> falhas encontradas — não use os números sem revisar.";
+});
+renderProfiles(); renderCompany(); renderTriage(); renderQuestion(); renderStepper(); renderMainNav();
 document.getElementById("screen-landing").classList.add("active");
 </script>
 </body>
